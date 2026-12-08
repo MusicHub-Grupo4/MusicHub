@@ -1,0 +1,13 @@
+/bin
+/obj
+
+# Variaveis de ambiente
+# Ignora o arquivo de variaveis de ambiente
+.env
+
+#Permite o versionamento do arquivo de exemplo
+!.env.exemple
+
+# Configurações locais do VisualStudia e VSCode
+.vs/
+.vscode/
