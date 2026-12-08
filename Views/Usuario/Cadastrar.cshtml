@@ -1,0 +1,101 @@
+
+@model MusicHub_2DT.Models.Usuario
+
+@{
+    ViewData["Title"] = "Cadastro - MusicHub";
+}
+
+<link rel="stylesheet"
+      href="~/css/cadastro.css"
+      asp-append-version="true" />
+
+<h1>MusicHub</h1>
+
+<h2>Reviva a estética dos anos 2000</h2>
+
+<p>Crie sua conta para entrar no ritmo</p>
+
+<form asp-controller="Usuario"
+      asp-action="Cadastrar"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div>
+        <label asp-for="Email">Endereço de e-mail</label>
+        <input asp-for="Email"
+               type="email"
+               placeholder="nome@dominio.com"
+               required />
+
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label asp-for="Nome">Nome de usuário</label>
+        <input asp-for="Nome"
+               type="text"
+               placeholder="Seu nome de usuário"
+               required />
+
+        <span asp-validation-for="Nome"></span>
+    </div>
+
+    <div>
+        <label asp-for="Senha">Crie sua senha</label>
+        <input asp-for="Senha"
+               type="password"
+               placeholder="Digite sua senha"
+               required />
+
+        <span asp-validation-for="Senha"></span>
+    </div>
+
+    <div>
+        <label for="ConfirmarSenha">Confirme sua senha</label>
+        <input type="password"
+               id="ConfirmarSenha"
+               name="ConfirmarSenha"
+               placeholder="Confirme sua senha"
+               required />
+    </div>
+
+    <div>
+        <label asp-for="DataNascimento">
+            Data de nascimento
+        </label>
+
+        <input asp-for="DataNascimento"
+               type="date"
+               required />
+
+        <span asp-validation-for="DataNascimento"></span>
+    </div>
+
+    <div>
+        <input type="checkbox"
+               id="NivelAcesso"
+               name="NivelAcesso"
+               value="1" />
+
+        <label for="NivelAcesso">
+            ★ Ser um Artista
+        </label>
+
+        <p>
+            Ativar essa opção permite ao usuário publicar
+            músicas, álbuns, singles e EPs.
+        </p>
+    </div>
+
+    <button type="submit">Avançar</button>
+
+</form>
+
+<p>ou</p>
+
+<button type="button">Continue com Google</button>
+
+<button type="button">Continue com Apple</button>
