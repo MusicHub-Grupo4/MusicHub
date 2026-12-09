@@ -1,4 +1,4 @@
-
+using MusicHub_2DT.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -76,7 +76,7 @@ public class UsuarioController : Controller
         return View(usuarios);
     }
 
-    // =========================================
+        // =========================================
     // CADASTRAR USUARIO - GET
     // =========================================
 
@@ -84,7 +84,7 @@ public class UsuarioController : Controller
     [AllowAnonymous]
     public IActionResult Cadastrar()
     {
-        return View(new Usuario());
+        return View(new CadastroViewModel());
     }
 
     // =========================================
@@ -92,85 +92,63 @@ public class UsuarioController : Controller
     // =========================================
 
     [HttpPost]
-[AllowAnonymous]
-[ValidateAntiForgeryToken]
-public async Task<IActionResult> Cadastrar(
-    [Bind("Nome,Email,Senha,DataNascimento,NivelAcesso")]
-    Usuario model,
-    string ConfirmarSenha)
-{
-    if (model.Senha != ConfirmarSenha)
+    [AllowAnonymous]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cadastrar(CadastroViewModel model)
     {
-        ModelState.AddModelError(
-            "Senha",
-            "As senhas não coincidem."
-        );
-    }
-
-    ModelState.Remove("IdPlanoNavigation");
-
-    if (!ModelState.IsValid)
-    {
-        return View(model);
-    }
-
-    bool emailExiste = await _context.Usuario
-        .AnyAsync(u => u.Email == model.Email);
-
-    if (emailExiste)
-    {
-        ModelState.AddModelError(
-            "Email",
-            "Este e-mail já está cadastrado."
-        );
-
-        return View(model);
-    }
-
-    Usuario usuario = new Usuario
-    {
-        Nome = model.Nome,
-        Email = model.Email,
-        DataNascimento = model.DataNascimento,
-        NivelAcesso = model.NivelAcesso == 1 ? (byte)1 : (byte)0,
-        IdPlano = 0,
-        Ativo = true,
-        DataCadastro = DateTime.Now
-    };
-
-    usuario.Senha = _passwordHasher.HashPassword(
-        usuario,
-        model.Senha
-    );
-
-    _context.Usuario.Add(usuario);
-
-    await _context.SaveChangesAsync();
-
-    TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
-
-    return RedirectToAction("Index");
-}
-
-    // =========================================
-    // EDITAR USUARIO - GET
-    // =========================================
-
-    [HttpGet]
-    public async Task<IActionResult> Editar(int id)
-    {
-        var usuario = await _context.Usuario
-            .FirstOrDefaultAsync(u => u.IdUsuario == id);
-
-        if (usuario == null)
+        if (model.DataNascimento != null &&
+            (model.DataNascimento > DateOnly.FromDateTime(DateTime.Today) ||
+             model.DataNascimento < new DateOnly(1900, 1, 1)))
         {
-            return NotFound("Usuário não encontrado.");
+            ModelState.AddModelError(
+                "DataNascimento",
+                "Informe uma data de nascimento válida.");
         }
 
-        // Não envia o hash atual para o formulário
-        usuario.Senha = string.Empty;
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
 
-        return View(usuario);
+        bool emailExiste = await _context.Usuario
+            .AnyAsync(u => u.Email == model.Email);
+
+        if (emailExiste)
+        {
+            ModelState.AddModelError(
+                "Email",
+                "Este e-mail já está cadastrado.");
+
+            return View(model);
+        }
+
+        Usuario usuario = new Usuario
+        {
+            Nome = model.Nome,
+            Email = model.Email,
+            DataNascimento = model.DataNascimento!.Value,
+            NivelAcesso = model.SerArtista ? (byte)1 : (byte)0, // 1 = artista, 0 = usuário comum
+            IdPlano = 0,                                        // 0 = plano Free
+            Ativo = true,
+            DataCadastro = DateTime.Now
+        };
+
+        // A senha nunca vai em texto puro: só o hash é salvo
+        usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
+
+        _context.Usuario.Add(usuario);
+
+        await _context.SaveChangesAsync();
+
+        TempData["Sucesso"] = "Usuário cadastrado com sucesso!";
+
+        // Administrador volta para a lista; visitante vai para o login
+        if (User.IsInRole("Administrador"))
+        {
+            return RedirectToAction("Index");
+        }
+
+        return RedirectToAction("Index", "Login");
     }
 
     // =========================================
