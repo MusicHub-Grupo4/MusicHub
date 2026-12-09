@@ -1,0 +1,247 @@
+/* =========================================
+   1. SEÇÃO HERO (IMAGEM DE FUNDO PRINCIPAL)
+   ========================================= */
+.imagem-fundo {
+    min-height: 85vh;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 1) 100%),
+                url('../imgs/fundo1PLANOS.svg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+}
+
+.escolher-planos {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 35px;
+    color: var(--branco);
+}
+
+.escolher-planos h1 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.escolher-planos .subtitulo {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.frase-fim {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* =========================================
+   2. SEÇÃO RECURSOS DOS VIP
+   ========================================= */
+.parte-dois {
+    background-color: var(--preto);
+    padding: 60px 20px;
+}
+
+.fundo-preto {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.estrela {
+    width: 280px;
+    max-width: 100%;
+    height: auto;
+}
+
+.vantagens {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--branco);
+    font-size: 1.1rem;
+}
+
+.estrela-azul {
+    color: var(--azul-claro);
+    margin-right: 6px;
+}
+
+/* =========================================
+   3. SEÇÕES DOS PLANOS (FUNDOS E ALINHAMENTO)
+   ========================================= */
+.secao-plano {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.alinhar-direita {
+    justify-content: flex-end;
+}
+
+.alinhar-esquerda {
+    justify-content: flex-start;
+}
+
+.fundo-planos1 {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 1) 100%),
+                      url('../imgs/fundo_planos1.svg');
+}
+
+.fundo-planos2 {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 1) 100%),
+                      url('../imgs/Rectangle 87.svg');
+}
+
+.fundo-planos3 {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 1) 100%),
+                      url('../imgs/Rectangle 93 (1).svg');
+}
+
+.fundo-planos5 {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 20%, rgba(0, 0, 0, 1) 100%),
+                      url('../imgs/Rectangle 86.svg');
+}
+
+/* =========================================
+   4. CARD DE PLANO (GLASSMORPHISM)
+   ========================================= */
+.card-plano {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: rgba(15, 22, 34, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    padding: 40px 32px;
+    color: var(--branco);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Etiqueta azul no canto superior esquerdo do card */
+.badge-topo {
+    position: absolute;
+    top: -16px;
+    left: 0;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 6px 18px;
+    border-radius: 6px;
+}
+
+.titulo-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.titulo-1 h2 {
+    color: var(--azul-claro);
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.titulo-1 .preco {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.efeito {
+    color: #a0a0a0;
+    font-size: 0.85rem;
+}
+
+.linha {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.infos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* Botão do Card */
+.btn-plano-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 85%;
+    padding: 14px 20px;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-plano-card:hover:not(:disabled) {
+    background-color: var(--azul-claro);
+    transform: translateY(-2px);
+}
+
+.btn-plano-card:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.frase-final {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #9e9e9e;
+    line-height: 1.4;
+}
+
+/* =========================================
+   5. RESPONSIVIDADE (TELAS MENORES)
+   ========================================= */
+@media (max-width: 768px) {
+    .secao-plano {
+        justify-content: center;
+        padding: 60px 20px;
+    }
+
+    .escolher-planos h1 {
+        font-size: 1.7rem;
+    }
+}

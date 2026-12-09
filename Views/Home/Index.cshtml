@@ -2,7 +2,94 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/LandingPage.css">
+}
+
+<body>
+    <main>
+        <section class="inicio">
+            <div class="hero-content">
+                <h1>Onde a nostalgia dos anos 2000 encontra a música que acompanhou seus melhores momentos</h1>
+                <nav class="nav" aria-label="Acesso rápido">
+                    <a href="#" class="btn-outline">LOGIN</a>
+                    <a href="#" class="btn-primary">CADASTRAR</a>
+                </nav>
+            </div>
+        </section>
+
+        <section class="meio">
+            
+            <div class="meio-content">
+                <p>A gente lembra muito bem de como era massa esperar o clipe do seu artista favorito passar na TV,
+                    ficar ansioso esperando o download daquela faixa terminar e depois personalizar a capa da sua
+                    coletânea com canetinha colorida! A internet daquela época tinha uma magia diferente, né?</p>
+                <p>Reviva a era dos arquivos MP3, dos fones de ouvido e das músicas que marcaram uma geração. A trilha
+                    sonora dos anos 2000 está de volta.</p>
+            <div class="container-botao">
+                    <a href="#" class="btn-planos">EXPLORAR</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-vip">
+            <div class="conteudo-vip">
+                <h2>Saca só os nossos Planos VIPS!</h2>
+
+                <p class="texto">
+                    Quer navegar pelo site sem nenhuma propaganda chata cortando a sua música no meio do solo e ainda
+                    ostentar um perfil irado? Então você precisa virar VIP! ;)
+                    A gente achou esse papo de "plano premium" muito sem graça e ultrapassado, então criamos os Planos
+                    VIPs para quem quer navegar com estilo de verdade.
+                </p>
+
+                <p class="subtitulo"><strong>Se tornando VIP, você libera:</strong></p>
+
+                <ul class="beneficios-vip">
+                    <li>Ouça música sem anúncios</li>
+                    <li>Baixe suas músicas e ouça no modo offline</li>
+                    <li>Ouça suas músicas na ordem que quiser</li>
+                    <li>Áudio em alta qualidade</li>
+                    <li>Crie uma playlist com quem você quiser e ouçam juntos ao mesmo tempo</li>
+                    <li>Tenha controle total sobre a ordem das suas músicas</li>
+                    <li>Confira seus Insights de Stream — Sua Cápsula Sonora!</li>
+                </ul>
+
+                <p class="texto">
+                    É pra se sentir o verdadeiro DJ da galera! Escolha o Plano VIP que mais combina com você e venha ser
+                    patrão no nosso site :D
+                </p>
+
+                <div class="container-botao">
+                    <a href="#" class="btn-planos">PLANOS</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé Adicionado -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">Início</a>
+            <a href="#">Sobre nós</a>
+            <a href="#">Explore</a>
+            <p class="suporte">Suporte:<br>+55 (11) 94662-8267<br>musichub@suporte.com.br</p>
+        </div>
+        <span class="linhaDivisoria"></span>
+        <div class="footer-brand">
+            <img src="../../imgs/Logo.svg" alt="MusicHub Logo">
+            <p>© 2024 — MusicHub. Projeto Final.</p>
+        </div>
+        <span class="linhaDivisoria"></span>
+        <div class="footer-equipe">
+            <p>Davi Nogueira</p>
+            <p>Éric</p>
+            <p>Felipe Simon</p>
+            <p>Lucas Todesco</p>
+            <p>Victor Bueno</p>
+            <p>Vinicius Atanasio</p>
+        </div>
+    </footer>
+</body>
+
+</html>

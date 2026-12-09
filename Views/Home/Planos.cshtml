@@ -1,0 +1,163 @@
+﻿@{
+    ViewData["Title"] = "Planos";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Planos.css">
+}
+
+<main class="pagina-planos">
+    <!-- SEÇÃO 1: HERO / BANNER PRINCIPAL -->
+    <section class="imagem-fundo">
+        <div class="escolher-planos">
+            <h1>ESCOLHA SEU PLANO E SEJA UM VIP E DÊ O PLAY!</h1>
+
+            <p class="subtitulo">
+                Quer música sem parar? Então escolha o plano VIP que mais combina com você!<br />
+                Ouça MILHARES de músicas sem anúncios, direto do seu celular, computador, caixas de som e muito mais!
+            </p>
+
+            <div class="opcoes">
+                <p>Vários jeitos de pagar</p>
+                <p>Música sem limites</p>
+                <p>Sem anúncios atrapalhando sua vibe</p>
+                <p>Cancele quando quiser!</p>
+            </div>
+
+            <div class="frase-fim">
+                <p>
+                    Eai? Tá esperando oque?? Escolha seu plano, aperte o PLAY e deixe a música rolar!<br />
+                    Sua playlist. Seu estilo. Sua vibe ;)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: RECURSOS DOS VIP -->
+    <section class="parte-dois">
+        <div class="fundo-preto">
+            <img src="~/imgs/Estrela vip.svg" alt="Recursos dos VIP" class="estrela" />
+
+            <div class="vantagens">
+                <p><span class="estrela-azul">★</span> Ouça música sem anúncios</p>
+                <p><span class="estrela-azul">★</span> Baixe suas músicas e ouça no modo offline</p>
+                <p><span class="estrela-azul">★</span> Ouça suas músicas na ordem que quiser</p>
+                <p><span class="estrela-azul">★</span> Áudio em alta qualidade</p>
+                <p><span class="estrela-azul">★</span> Crie uma playlist com quem você quiser e ouçam juntos ao mesmo
+                    tempo</p>
+                    <p><span class="estrela-azul">★</span> Tenha controle total sobre a ordem das suas músicas</p>
+                    <p><span class="estrela-azul">★</span> Confira seus Insights de Stream — Sua Cápsula Sonora!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: PLANO SOLO -->
+        <section class="secao-plano fundo-planos1 alinhar-direita">
+            <div class="card-plano">
+                <span class="badge-topo">R$ 0 por 3 meses</span>
+
+                <div class="titulo-1">
+                    <h2>SOLO</h2>
+                    <span class="preco">R$ 0 por 3 meses</span>
+                    <p class="efeito">Depois é só R$ 23,90/mês</p>
+                </div>
+
+                <span class="linha"></span>
+
+                <div class="infos">
+                    <p><span class="estrela-azul">★</span> 1 conta VIP</p>
+                    <p><span class="estrela-azul">★</span> Cancele quando quiser</p>
+                    <p><span class="estrela-azul">★</span> Faça uma assinatura ou pague uma vez só</p>
+                </div>
+
+                <a asp-controller="Assinatura" asp-action="Checkout" asp-route-plano="Solo" class="btn-plano-card">
+                    Experimente 3 meses por R$0
+                </a>
+
+                <p class="frase-final">
+                    Somente VIP Individual. Grátis por 3 meses, depois R$ 23,90 por mês.
+                    Oferta disponível apenas para quem nunca foi um VIP. <u>Sujeita a Termos</u>. A
+                    oferta termina em 23 de setembro de 2026.
+                </p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: PLANO DUO -->
+        <section class="secao-plano fundo-planos2 alinhar-esquerda">
+            <div class="card-plano">
+                <div class="titulo-1">
+                    <h2>DUO</h2>
+                    <span class="preco">R$ 31,90/mês</span>
+                </div>
+
+                <span class="linha"></span>
+
+                <div class="infos">
+                    <p><span class="estrela-azul">★</span> 2 contas VIP</p>
+                    <p><span class="estrela-azul">★</span> Cancele quando quiser</p>
+                    <p><span class="estrela-azul">★</span> Faça uma assinatura ou pague uma vez só</p>
+                </div>
+
+                <button type="button" class="btn-plano-card" disabled>Plano indisponível</button>
+
+                <p class="frase-final">Para casais que moram juntos. <u>Sujeito a Termos</u>.</p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: PLANO FESTA -->
+        <section class="secao-plano fundo-planos3 alinhar-direita">
+            <div class="card-plano">
+                <div class="titulo-1">
+                    <h2>FESTA</h2>
+                    <span class="preco">R$ 40,90/mês</span>
+                </div>
+
+                <span class="linha"></span>
+
+                <div class="infos">
+                    <p><span class="estrela-azul">★</span> Até 6 contas VIPS</p>
+                    <p><span class="estrela-azul">★</span> Controles parentais para todos os membros do plano</p>
+                    <p><span class="estrela-azul">★</span> Membros do plano com menos de 16 têm acesso aos benefícios do
+                        Premium</p>
+                        <p><span class="estrela-azul">★</span> Cancele quando quiser</p>
+                        <p><span class="estrela-azul">★</span> Faça uma assinatura ou pague uma vez só</p>
+                    </div>
+
+                    <button type="button" class="btn-plano-card" disabled>Plano indisponível</button>
+
+                    <p class="frase-final">Para até 6 familiares que moram juntos. <u>Sujeito a Termos</u>.</p>
+                </div>
+            </section>
+
+            <!-- SEÇÃO 6: PLANO UNIVERSITÁRIO -->
+            <section class="secao-plano fundo-planos5 alinhar-esquerda">
+                <div class="card-plano">
+                    <span class="badge-topo">R$ 0 por 1 mês</span>
+
+                    <div class="titulo-1">
+                        <h2>Universitário</h2>
+                        <span class="preco">R$ 0 por 1 mês</span>
+                        <p class="efeito">Depois é só R$ 12,90/mês</p>
+                    </div>
+
+                    <span class="linha"></span>
+
+                    <div class="infos">
+                        <p><span class="estrela-azul">★</span> 1 conta VIP</p>
+                        <p><span class="estrela-azul">★</span> Cancele quando quiser</p>
+                        <p><span class="estrela-azul">★</span> Desconto para estudantes (que atendam aos critérios de
+                            qualificação)</p>
+                            <p><span class="estrela-azul">★</span> Faça uma assinatura ou pague uma vez só</p>
+                        </div>
+
+                        <button type="button" class="btn-plano-card" disabled>Plano indisponível</button>
+
+                        <p class="frase-final">
+                            R$ 0 por 1 mês, depois R$ 12,90 por mês. Oferta reservada para
+                            estudantes matriculados em instituições de ensino superior credenciadas
+                            e elegíveis. Oferta não disponível para usuários que já foram VIPS. Sujeito
+                            aos <u>Termos e Condições</u> do desconto para universitários do Music hub.
+                        </p>
+                    </div>
+                </section>
+            </main>

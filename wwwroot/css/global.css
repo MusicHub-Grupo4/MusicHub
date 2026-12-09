@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Murecho:wght@100..900&display=swap');
+
+/* =========================================
+   1. VARIÁVEIS E RESET
+   ========================================= */
+:root {
+    --azul-escuro: #1663CE;
+    --azul-claro: #5E92DB;
+    --texto: #26333D;
+    --textos-paginas: #535353;
+    --fundos: #E9F0EF;
+    --cor-bordas: #cccccc;
+    --branco: #FFFFFF;
+    --preto: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Murecho', sans-serif;
+}
+
+/* =========================================
+   2. TIPOGRAFIA GLOBAL
+   ========================================= */
+h1 {
+    font-size: 2em;
+}
+
+p {
+    font-size: 1em;
+}
+
+/* =========================================
+   3. BOTÕES GLOBAIS
+   ========================================= */
+.btn-planos {
+    padding: 5px 15px;
+    background-color: var(--azul-claro);
+    color: var(--branco);
+    font-weight: bold;
+    font-size: 1em;
+    text-decoration: none;
+    border-radius: 5px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   4. HEADER BASE (COMUM A TODOS OS PERFIS)
+   ========================================= */
+header {
+    background-color: var(--preto);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+/* =========================================
+   5. HEADER DESLOGADO (VISITANTE)
+   ========================================= */
+.btns {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btns a {
+    text-decoration: none;
+    color: var(--branco);
+    font-size: 0.85em;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 20px;
+    padding: 8px 24px;
+}
+
+.btn-planos-head {
+    background-color: var(--azul-claro);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--branco);
+}
+
+.btn-primary {
+    background-color: var(--azul-escuro);
+}
+
+/* =========================================
+   6. HEADER LOGADO (OUVINTE, ARTISTA E ADMIN)
+   ========================================= */
+.header-logado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Compensa a altura do header fixo na primeira seção da página */
+body:has(.header-logado) > section:first-of-type {
+    padding-top: 57px;
+}
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    font-size: 1em;
+    gap: 20px;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.area-busca {
+    display: flex;
+    gap: 10px;
+}
+
+.area-busca input {
+    background: none;
+    border: none;
+    color: var(--branco);
+}
+
+.area-busca input::placeholder {
+    color: var(--azul-claro);
+}
+
+.area-busca input:focus {
+    outline: none;
+}
