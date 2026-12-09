@@ -209,7 +209,7 @@ VALUES
 ('Pop'),
 ('Eletronica'),
 ('MPB'),
-('Forró'),
+('Forrï¿½'),
 ('Trap');
 
 -- =============================================
@@ -220,15 +220,15 @@ INSERT INTO Album (IdUsuario, Nome)
 VALUES
 (
     (SELECT IdUsuario FROM Usuario WHERE Email = 'travis@email.com'),
-    'Astroworld' -- Gerará IdAlbum = 1
+    'Astroworld' -- Gerarï¿½ IdAlbum = 1
 ),
 (
     (SELECT IdUsuario FROM Usuario WHERE Email = 'matue@email.com'),
-    'Maquina do Tempo' -- Gerará IdAlbum = 2
+    'Maquina do Tempo' -- Gerarï¿½ IdAlbum = 2
 ),
 (
     (SELECT IdUsuario FROM Usuario WHERE Email = 'kayne@email.com'),
-    'Graduation' -- Gerará IdAlbum = 3
+    'Graduation' -- Gerarï¿½ IdAlbum = 3
 );
 
 -- =============================================
@@ -264,7 +264,7 @@ VALUES
 (4, 7, 2, '777-666', 180, 1,
  'https://exemplo.com/777666.mp3', 'https://exemplo.com/maquinadotempo.jpg'),
 
-(4, 7, 2, 'É SAL', 180, 2,
+(4, 7, 2, 'ï¿½ SAL', 180, 2,
  'https://exemplo.com/esal.mp3', 'https://exemplo.com/maquinadotempo.jpg'),
 
 (4, 7, 2, 'ANTES', 180, 3,
@@ -286,13 +286,13 @@ VALUES
 INSERT INTO Playlist
 (IdUsuario, Nome, Descricao, CapaUrl, Publica)
 VALUES
-(1, 'Minhas Favoritas', 'Minhas músicas favoritas',
+(1, 'Minhas Favoritas', 'Minhas mï¿½sicas favoritas',
  'https://exemplo.com/favoritas.jpg', 1),
 
-(6, 'Sertanejo', 'Minhas músicas sertanejas',
+(6, 'Sertanejo', 'Minhas mï¿½sicas sertanejas',
  'https://exemplo.com/sertanejo.jpg', 0),
 
-(7, 'Treino', 'Músicas para treinar',
+(7, 'Treino', 'Mï¿½sicas para treinar',
  'https://exemplo.com/treino.jpg', 1);
 
  -- =============================================
@@ -360,7 +360,7 @@ BEGIN
         ROLLBACK TRANSACTION;
 
         THROW 50001,
-        'Somente artistas e administradores podem publicar álbuns.',
+        'Somente artistas e administradores podem publicar ï¿½lbuns.',
         1;
     END
 END;
@@ -441,7 +441,7 @@ FROM Album A
 INNER JOIN Usuario U
     ON A.IdUsuario = U.IdUsuario;
 
--- CONSULTAR ALBUNS E ARTISTAS(sem data lançamento)
+-- CONSULTAR ALBUNS E ARTISTAS(sem data lanï¿½amento)
 SELECT
     A.IdAlbum,
     A.Nome AS Album,
