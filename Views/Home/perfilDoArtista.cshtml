@@ -1,0 +1,685 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MusicHub - Músicas para Todos os Gostos</title>
+    <link rel="stylesheet" href="~/styles/global.css">
+    <style>
+        :root {
+            --margem: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100%;
+            background: #000;
+            color: #fff;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        small {
+            color: #9a9a9a;
+            font-size: 13px;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px var(--margem);
+            background: #000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container-link {
+            display: flex;
+            align-items: center;
+        }
+
+        .navegacao {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .area-busca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #1f1f1f;
+            padding: 8px 16px;
+            border-radius: 20px;
+            width: 340px;
+        }
+
+        .area-busca input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-planos {
+            padding: 8px 18px;
+            border: 1px solid #fff;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        /* HERO */
+        .perfil {
+            position: relative;
+            height: 480px;
+            overflow: hidden;
+            background:
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.95)),
+                url("/imgs/banner-evanescense.png") center/cover no-repeat;
+        }
+
+        .perfil-conteudo {
+            position: absolute;
+            left: var(--margem);
+            right: var(--margem);
+            bottom: 30px;
+            display: flex;
+            align-items: flex-end;
+            gap: 36px;
+        }
+
+        .avatar {
+            flex: none;
+            width: 230px;
+            height: 230px;
+            border: 4px solid #1a1a1a;
+            border-radius: 50%;
+            background: url("/imgs/foto-perfil-Evanescense.svg") center/cover;
+        }
+
+        .handle-row {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            font-size: 18px;
+        }
+
+        .handle {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .verified {
+            color: #4c8dff;
+            font-size: 15px;
+        }
+
+        .listeners {
+            margin: 6px 0 14px;
+            color: #cfcfcf;
+            font-size: 15px;
+        }
+
+        .bio {
+            max-width: 520px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .bio a {
+            text-decoration: underline;
+        }
+
+        .redes-sociais {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .btn-seguir {
+            padding: 9px 28px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #1f1f1f;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .social {
+            font-size: 20px;
+            color: #ddd;
+        }
+
+        /* CONTEÚDO */
+        .content {
+            width: 100%;
+            padding: 20px var(--margem) 80px;
+        }
+
+        .content section {
+            margin-top: 48px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .section-head a {
+            font-size: 14px;
+            color: #9a9a9a;
+            text-decoration: none;
+        }
+
+        /* POPULARES */
+        .tracks {
+            list-style: none;
+        }
+
+        .tracks li {
+            display: grid;
+            grid-template-columns: 40px 64px 1fr 220px 180px 80px;
+            align-items: center;
+            height: 78px;
+            font-size: 17px;
+        }
+
+        .track-num {
+            font-size: 18px;
+        }
+
+        .track-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 4px;
+        }
+
+        .track-name {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-left: 6px;
+            font-weight: 600;
+        }
+
+        .track-plays {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .track-icons {
+            font-size: 18px;
+            letter-spacing: 22px;
+            color: #ddd;
+            text-align: right;
+        }
+
+        .track-time {
+            text-align: right;
+            color: #ddd;
+        }
+
+        /* CAPAS */
+        .thumb-1,
+        .thumb-2,
+        .thumb-3,
+        .thumb-5 {
+            background: url("/imgs/capa-album-fallen.svg") center/cover;
+        }
+
+        .thumb-4 {
+            background: url("/imgs/capa-album-theOpenDoor.svg") center/cover;
+        }
+
+        /* ÁREA CENTRAL */
+        .media-sections {
+            width: 95%;
+            max-width: none;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .legenda {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        /* DISCOGRAFIA */
+        .albums {
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .albums .cover {
+            aspect-ratio: 1;
+            border-radius: 6px;
+        }
+
+        .album-1 {
+            background: url("/imgs/discografia-theOpenDoor.svg") center/cover;
+        }
+
+        .album-2 {
+            background: url("/imgs/discografia-Security.svg") center/cover;
+        }
+
+        .album-3 {
+            background: url("/imgs/discografia-evansecense.svg") center/cover;
+        }
+
+        .album-4 {
+            background: url("/imgs/discografia-anywhereButHome.svg") center/cover;
+        }
+
+        .album-5 {
+            background: url("/imgs/discografia-theBitterTruth.svg") center/cover;
+        }
+
+        .album-6 {
+            background: url("/imgs/discografia-AfterLife.svg") center/cover;
+        }
+
+        .album-7 {
+            background: url("/imgs/capa-album-fallen.svg") center/cover;
+        }
+
+        /* VIDEOCLIPES */
+        .videos {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .videos .cover {
+            aspect-ratio: 16/9;
+            border-radius: 6px;
+        }
+
+        .video-1 {
+            background: url("/imgs/clipe-whoWillFollow.svg") center/cover;
+        }
+
+        .video-2 {
+            background: url("/imgs/clipe=BringMeToLife.png") center/cover;
+        }
+
+        .video-3 {
+            background: url("/imgs/clipe-goingUnder.svg") center/cover;
+        }
+
+        .video-4 {
+            background: url("/imgs/clipe-callMeWhenYouSober.svg") center/cover;
+        }
+
+        /* SHOWS */
+        .shows {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px 40px;
+        }
+
+        .show {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .show h3 {
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .show p {
+            color: #d0d0d0;
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .star {
+            flex: none;
+            width: 110px;
+            height: 110px;
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #3b4fd6;
+            clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .star span {
+            font-size: 13px;
+        }
+
+        .star b {
+            font-size: 26px;
+        }
+
+        /* SOBRE */
+        .about {
+            width: 90%;
+            height: 340px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+            border-radius: 10px;
+            background:
+                linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .65)),
+                url("/imgs/banner-evanescense.png") center/cover;
+        }
+
+        .about p {
+            max-width: 900px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a asp-controller="Home" asp-action="Index" class="container-link">
+            <img src="~/imgs/Logo.svg" alt="Logo do site">
+        </a>
+
+        <div class="navegacao">
+            <a asp-controller="Home" asp-action="Index" class="container-link">
+                <img src="~/imgs/Inicio.svg" alt="icone de home">
+            </a>
+            <div class="area-busca">
+                <img src="~/imgs/Component.svg" alt="lupa que fica no campo de pesquisa">
+                <input type="text" placeholder="Eai? Ta afim de ouvir oque?">
+            </div>
+            <a href="" class="container-link">
+                <img src="~/imgs/bussola.svg" alt="icone de bussula">
+            </a>
+            <a href="" class="container-link">
+                <img src="~/imgs/Vector (2).svg" alt="icone de plalist">
+            </a>
+        </div>
+
+        <div class="info">
+            <div class="container-botao">
+                <a asp-controller="Home" asp-action="Planos" class="btn-planos">PLANOS</a>
+            </div>
+            <a href="" class="container-link">
+                <img src="~/imgs/Foto perfil.svg" alt="foto de perfil">
+            </a>
+            <a href="" class="container-link">
+                <img src="~/imgs/Config.svg" alt="icone de configuração">
+            </a>
+        </div>
+    </header>
+
+    <div class="page">
+
+        <section class="perfil">
+            <div class="perfil-conteudo">
+                <div class="avatar"></div>
+                <div class="hero-info">
+                    <div class="handle-row">
+                        <span class="handle">&#64;evanescence <span class="verified">✔</span></span>
+                        <span>★ 1M Seguidores</span>
+                        <span>♥ 80 Seguindo</span>
+                    </div>
+                    <p class="listeners">27.121.295 ouvintes mensais</p>
+                    <p class="bio">
+                        New Album "Sanctuary" OUT NOW!<br>
+                        2026 World Tour - Tickets On Sale Now:<br>
+                        <a href="#">linktr.ee/Evanescence</a>
+                    </p>
+                    <div class="redes-sociais">
+                        <button class="btn-seguir">Seguindo</button>
+                        <span class="social">𝕏</span>
+                        <span class="social">♪</span>
+                        <span class="social">P</span>
+                        <span class="social">◎</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="content">
+
+            <section>
+                <h2>Populares</h2>
+
+                <ol class="tracks">
+
+                    <li>
+                        <span class="track-num">1</span>
+                        <span class="track-thumb thumb-1"></span>
+                        <span class="track-name">
+                            Bring Me To Life
+                            <small>Clipe</small>
+                        </span>
+                        <span class="track-plays">2.154.470.316</span>
+                        <span class="track-icons">▤ ♡ ⤴</span>
+                        <span class="track-time">3:55</span>
+                    </li>
+
+                    <li>
+                        <span class="track-num">2</span>
+                        <span class="track-thumb thumb-2"></span>
+                        <span class="track-name">
+                            Going Under
+                            <small>Clipe</small>
+                        </span>
+                        <span class="track-plays">615.872.368</span>
+                        <span class="track-icons">▤ ♡ ⤴</span>
+                        <span class="track-time">3:34</span>
+                    </li>
+
+                    <li>
+                        <span class="track-num">3</span>
+                        <span class="track-thumb thumb-3"></span>
+                        <span class="track-name">
+                            My Immortal
+                            <small>Clipe</small>
+                        </span>
+                        <span class="track-plays">682.020.748</span>
+                        <span class="track-icons">▤ ♡ ⤴</span>
+                        <span class="track-time">4:22</span>
+                    </li>
+
+                    <li>
+                        <span class="track-num">4</span>
+                        <span class="track-thumb thumb-4"></span>
+                        <span class="track-name">
+                            Call Me When You're Sober
+                            <small>Clipe</small>
+                        </span>
+                        <span class="track-plays">283.122.202</span>
+                        <span class="track-icons">▤ ♡ ⤴</span>
+                        <span class="track-time">3:34</span>
+                    </li>
+
+                    <li>
+                        <span class="track-num">5</span>
+                        <span class="track-thumb thumb-5"></span>
+                        <span class="track-name">
+                            Everybody's Fool
+                            <small>Clipe</small>
+                        </span>
+                        <span class="track-plays">225.820.696</span>
+                        <span class="track-icons">▤ ♡ ⤴</span>
+                        <span class="track-time">3:15</span>
+                    </li>
+
+                </ol>
+            </section>
+
+            <div class="media-sections">
+                <section>
+                    <div class="section-head">
+                        <h2>Discografia</h2>
+                        <a href="#">Ver mais</a>
+                    </div>
+
+                    <div class="grid albums">
+                        <div>
+                            <div class="cover album-7"></div>
+                            <div class="legenda">Fallen<small>2003</small></div>
+                        </div>
+
+                        <div>
+                            <div class="cover album-1"></div>
+                            <div class="legenda">The Open Door<small>2006</small></div>
+                        </div>
+
+                        <div>
+                            <div class="cover album-2"></div>
+                            <div class="legenda">Security<small>2026</small></div>
+                        </div>
+
+                        <div>
+                            <div class="cover album-3"></div>
+                            <div class="legenda">Evanescence<small>2011</small></div>
+                        </div>
+
+                        <div>
+                            <div class="cover album-4"></div>
+                            <div class="legenda">Anywhere But Home<small>2004</small></div>
+                        </div>
+
+                        <div>
+                            <div class="cover album-5"></div>
+                            <div class="legenda">The Bitter Truth<small>2021</small></div>
+                        </div>
+
+                        <div>
+                            <div class="cover album-6"></div>
+                            <div class="legenda">Afterlife<small>2025</small></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section>
+                <div class="section-head">
+                    <h2>Videoclipes</h2><a href="#">Ver mais</a>
+                </div>
+                <div class="grid videos">
+                    <div>
+                        <div class="cover video-1"></div>
+                        <div class="legenda">Who Will You Follow<small>Evanescence</small></div>
+                    </div>
+                    <div>
+                        <div class="cover video-2"></div>
+                        <div class="legenda">Bring Me To Life<small>Evanescence</small></div>
+                    </div>
+                    <div>
+                        <div class="cover video-3"></div>
+                        <div class="legenda">Going Under<small>Evanescence</small></div>
+                    </div>
+                    <div>
+                        <div class="cover video-4"></div>
+                        <div class="legenda">Call Me When You're Sober<small>Evanescence</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-head">
+                    <h2>Shows</h2><small></small>
+                </div>
+                <div class="shows">
+                    <article class="show">
+                        <div class="star"><span>set</span><b>8</b></div>
+                        <div>
+                            <h3>Leeds</h3>
+                            <p>Evanescence, Poppy e K.Flay<br>qui., 8 de set. 18:00<br>Leeds First Direct Bank Arena, Leeds, GB</p>
+                        </div>
+                    </article>
+                    <article class="show">
+                        <div class="star"><span>set</span><b>10</b></div>
+                        <div>
+                            <h3>Manchester</h3>
+                            <p>Evanescence, Poppy e K.Flay<br>qui., 10 de set. 18:30<br>Co-op Live</p>
+                        </div>
+                    </article>
+                    <article class="show">
+                        <div class="star"><span>set</span><b>11</b></div>
+                        <div>
+                            <h3>Birmingham</h3>
+                            <p>Evanescence, Poppy e K.Flay<br>sex., 11 de set. 18:00<br>Utilita Arena Birmingham</p>
+                        </div>
+                    </article>
+                    <article class="show">
+                        <div class="star"><span>set</span><b>13</b></div>
+                        <div>
+                            <h3>London</h3>
+                            <p>Evanescence, Poppy e K.Flay<br>dom., 13 de set. 18:00<br>The O2</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Sobre</h2>
+                <div class="about">
+                    <p>
+                        When Evanescence stormed onto the scene in the early 2000s, they introduced a sound that captured the
+                        world’s attention. Their debut album Fallen became one of the most critically and commercially
+                        successful releases of the 21st century, earning two Grammy Awards and achieving diamond certification
+                        in the United States. Hit singles “Bring Me to Life” and “My Immortal” propelled the band into the
+                        spotlight, while 2006’s follow-up, The Open Door, deepened an unwavering connection with fans.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
