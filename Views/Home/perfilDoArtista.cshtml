@@ -1,14 +1,20 @@
+
+@model MusicHub_2DT.ViewModels.PerfilDoArtistaViewModel
+
 @{
-    Layout = null;
+    Layout = "_Layout";
+    ViewData["Title"] = "Perfil do Artista";
 }
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MusicHub - Músicas para Todos os Gostos</title>
+    <title>MusicHub - Perfil do Artista</title>
     <link rel="stylesheet" href="~/styles/global.css">
+
     <style>
         :root {
             --margem: 24px;
@@ -37,7 +43,6 @@
             font-size: 13px;
         }
 
-        /* HEADER */
         header {
             display: flex;
             align-items: center;
@@ -231,6 +236,8 @@
             width: 52px;
             height: 52px;
             border-radius: 4px;
+            background-position: center;
+            background-size: cover;
         }
 
         .track-name {
@@ -267,7 +274,7 @@
         }
 
         .thumb-4 {
-            background: url("/imgs/capa-album-theOpenDoor.svg") center/cover;
+            background: url("/imgs/discografia-theOpenDoor.svg") center/cover;
         }
 
         /* ÁREA CENTRAL */
@@ -298,34 +305,8 @@
         .albums .cover {
             aspect-ratio: 1;
             border-radius: 6px;
-        }
-
-        .album-1 {
-            background: url("/imgs/discografia-theOpenDoor.svg") center/cover;
-        }
-
-        .album-2 {
-            background: url("/imgs/discografia-Security.svg") center/cover;
-        }
-
-        .album-3 {
-            background: url("/imgs/discografia-evansecense.svg") center/cover;
-        }
-
-        .album-4 {
-            background: url("/imgs/discografia-anywhereButHome.svg") center/cover;
-        }
-
-        .album-5 {
-            background: url("/imgs/discografia-theBitterTruth.svg") center/cover;
-        }
-
-        .album-6 {
-            background: url("/imgs/discografia-AfterLife.svg") center/cover;
-        }
-
-        .album-7 {
-            background: url("/imgs/capa-album-fallen.svg") center/cover;
+            background-position: center;
+            background-size: cover;
         }
 
         /* VIDEOCLIPES */
@@ -426,59 +407,31 @@
 
 <body>
 
-    <header>
-        <a asp-controller="Home" asp-action="Index" class="container-link">
-            <img src="~/imgs/Logo.svg" alt="Logo do site">
-        </a>
-
-        <div class="navegacao">
-            <a asp-controller="Home" asp-action="Index" class="container-link">
-                <img src="~/imgs/Inicio.svg" alt="icone de home">
-            </a>
-            <div class="area-busca">
-                <img src="~/imgs/Component.svg" alt="lupa que fica no campo de pesquisa">
-                <input type="text" placeholder="Eai? Ta afim de ouvir oque?">
-            </div>
-            <a href="" class="container-link">
-                <img src="~/imgs/bussola.svg" alt="icone de bussula">
-            </a>
-            <a href="" class="container-link">
-                <img src="~/imgs/Vector (2).svg" alt="icone de plalist">
-            </a>
-        </div>
-
-        <div class="info">
-            <div class="container-botao">
-                <a asp-controller="Home" asp-action="Planos" class="btn-planos">PLANOS</a>
-            </div>
-            <a href="" class="container-link">
-                <img src="~/imgs/Foto perfil.svg" alt="foto de perfil">
-            </a>
-            <a href="" class="container-link">
-                <img src="~/imgs/Config.svg" alt="icone de configuração">
-            </a>
-        </div>
-    </header>
-
     <div class="page">
 
         <section class="perfil">
             <div class="perfil-conteudo">
-                <div class="avatar"></div>
+
+                <div class="avatar"
+                     style="background-image: url('@(Model.Artista.FotoUrl ?? "/imgs/foto-perfil-Evanescense.svg")')">
+                </div>
+
                 <div class="hero-info">
                     <div class="handle-row">
-                        <span class="handle">&#64;evanescence <span class="verified">✔</span></span>
-                        <span>★ 1M Seguidores</span>
-                        <span>♥ 80 Seguindo</span>
+                        <span class="handle">
+                            &#64;@Model.Artista.Nome
+                            <span class="verified">✔</span>
+                        </span>
                     </div>
-                    <p class="listeners">27.121.295 ouvintes mensais</p>
+
+                    <p class="listeners">Perfil de artista</p>
+
                     <p class="bio">
-                        New Album "Sanctuary" OUT NOW!<br>
-                        2026 World Tour - Tickets On Sale Now:<br>
-                        <a href="#">linktr.ee/Evanescence</a>
+                        @Model.Artista.Biografia
                     </p>
+
                     <div class="redes-sociais">
-                        <button class="btn-seguir">Seguindo</button>
+                        <button class="btn-seguir">Seguir</button>
                         <span class="social">𝕏</span>
                         <span class="social">♪</span>
                         <span class="social">P</span>
@@ -495,65 +448,35 @@
 
                 <ol class="tracks">
 
-                    <li>
-                        <span class="track-num">1</span>
-                        <span class="track-thumb thumb-1"></span>
-                        <span class="track-name">
-                            Bring Me To Life
-                            <small>Clipe</small>
-                        </span>
-                        <span class="track-plays">2.154.470.316</span>
-                        <span class="track-icons">▤ ♡ ⤴</span>
-                        <span class="track-time">3:55</span>
-                    </li>
+                    @{
+                        int numeroMusica = 1;
+                    }
 
-                    <li>
-                        <span class="track-num">2</span>
-                        <span class="track-thumb thumb-2"></span>
-                        <span class="track-name">
-                            Going Under
-                            <small>Clipe</small>
-                        </span>
-                        <span class="track-plays">615.872.368</span>
-                        <span class="track-icons">▤ ♡ ⤴</span>
-                        <span class="track-time">3:34</span>
-                    </li>
+                    @foreach (var musica in Model.Musicas.OrderBy(m => m.NumeroFaixa ?? int.MaxValue))
+                    {
+                        <li>
+                            <span class="track-num">@numeroMusica</span>
 
-                    <li>
-                        <span class="track-num">3</span>
-                        <span class="track-thumb thumb-3"></span>
-                        <span class="track-name">
-                            My Immortal
-                            <small>Clipe</small>
-                        </span>
-                        <span class="track-plays">682.020.748</span>
-                        <span class="track-icons">▤ ♡ ⤴</span>
-                        <span class="track-time">4:22</span>
-                    </li>
+                            <span class="track-thumb"
+                                  style="background-image: url('@(musica.CapaUrl ?? "/imgs/capa-album-fallen.svg")')">
+                            </span>
 
-                    <li>
-                        <span class="track-num">4</span>
-                        <span class="track-thumb thumb-4"></span>
-                        <span class="track-name">
-                            Call Me When You're Sober
-                            <small>Clipe</small>
-                        </span>
-                        <span class="track-plays">283.122.202</span>
-                        <span class="track-icons">▤ ♡ ⤴</span>
-                        <span class="track-time">3:34</span>
-                    </li>
+                            <span class="track-name">
+                                @musica.Titulo
+                                <small>@Model.Artista.Nome</small>
+                            </span>
 
-                    <li>
-                        <span class="track-num">5</span>
-                        <span class="track-thumb thumb-5"></span>
-                        <span class="track-name">
-                            Everybody's Fool
-                            <small>Clipe</small>
-                        </span>
-                        <span class="track-plays">225.820.696</span>
-                        <span class="track-icons">▤ ♡ ⤴</span>
-                        <span class="track-time">3:15</span>
-                    </li>
+                            <span class="track-plays"></span>
+
+                            <span class="track-icons">▤ ♡ ⤴</span>
+
+                            <span class="track-time">
+                                @TimeSpan.FromSeconds(musica.DuracaoSegundos).ToString(@"m\:ss")
+                            </span>
+                        </li>
+
+                        numeroMusica++;
+                    }
 
                 </ol>
             </section>
@@ -566,99 +489,93 @@
                     </div>
 
                     <div class="grid albums">
-                        <div>
-                            <div class="cover album-7"></div>
-                            <div class="legenda">Fallen<small>2003</small></div>
-                        </div>
 
-                        <div>
-                            <div class="cover album-1"></div>
-                            <div class="legenda">The Open Door<small>2006</small></div>
-                        </div>
+                        @foreach (var album in Model.Albuns)
+                        {
+                            <div>
+                                <div class="cover"
+                                     style="background-image: url('@(album.CapaUrl ?? "/imgs/capa-album-fallen.svg")')">
+                                </div>
 
-                        <div>
-                            <div class="cover album-2"></div>
-                            <div class="legenda">Security<small>2026</small></div>
-                        </div>
+                                <div class="legenda">
+                                    @album.Nome
 
-                        <div>
-                            <div class="cover album-3"></div>
-                            <div class="legenda">Evanescence<small>2011</small></div>
-                        </div>
+                                    <small>
+                                        @(album.DataLancamento?.Year.ToString() ?? "Data não informada")
+                                    </small>
+                                </div>
+                            </div>
+                        }
 
-                        <div>
-                            <div class="cover album-4"></div>
-                            <div class="legenda">Anywhere But Home<small>2004</small></div>
-                        </div>
-
-                        <div>
-                            <div class="cover album-5"></div>
-                            <div class="legenda">The Bitter Truth<small>2021</small></div>
-                        </div>
-
-                        <div>
-                            <div class="cover album-6"></div>
-                            <div class="legenda">Afterlife<small>2025</small></div>
-                        </div>
                     </div>
                 </section>
             </div>
 
             <section>
                 <div class="section-head">
-                    <h2>Videoclipes</h2><a href="#">Ver mais</a>
+                    <h2>Videoclipes</h2>
+                    <a href="#">Ver mais</a>
                 </div>
+
                 <div class="grid videos">
                     <div>
                         <div class="cover video-1"></div>
-                        <div class="legenda">Who Will You Follow<small>Evanescence</small></div>
+                        <div class="legenda">Who Will You Follow<small>@Model.Artista.Nome</small></div>
                     </div>
+
                     <div>
                         <div class="cover video-2"></div>
-                        <div class="legenda">Bring Me To Life<small>Evanescence</small></div>
+                        <div class="legenda">Bring Me To Life<small>@Model.Artista.Nome</small></div>
                     </div>
+
                     <div>
                         <div class="cover video-3"></div>
-                        <div class="legenda">Going Under<small>Evanescence</small></div>
+                        <div class="legenda">Going Under<small>@Model.Artista.Nome</small></div>
                     </div>
+
                     <div>
                         <div class="cover video-4"></div>
-                        <div class="legenda">Call Me When You're Sober<small>Evanescence</small></div>
+                        <div class="legenda">Call Me When You're Sober<small>@Model.Artista.Nome</small></div>
                     </div>
                 </div>
             </section>
 
             <section>
                 <div class="section-head">
-                    <h2>Shows</h2><small></small>
+                    <h2>Shows</h2>
+                    <small></small>
                 </div>
+
                 <div class="shows">
                     <article class="show">
                         <div class="star"><span>set</span><b>8</b></div>
                         <div>
                             <h3>Leeds</h3>
-                            <p>Evanescence, Poppy e K.Flay<br>qui., 8 de set. 18:00<br>Leeds First Direct Bank Arena, Leeds, GB</p>
+                            <p>@Model.Artista.Nome, Poppy e K.Flay<br>qui., 8 de set. 18:00<br>Leeds First Direct Bank Arena, Leeds, GB</p>
                         </div>
                     </article>
+
                     <article class="show">
                         <div class="star"><span>set</span><b>10</b></div>
                         <div>
                             <h3>Manchester</h3>
-                            <p>Evanescence, Poppy e K.Flay<br>qui., 10 de set. 18:30<br>Co-op Live</p>
+                            <p>@Model.Artista.Nome, Poppy e K.Flay<br>qui., 10 de set. 18:30<br>Co-op Live</p>
                         </div>
                     </article>
+
                     <article class="show">
                         <div class="star"><span>set</span><b>11</b></div>
                         <div>
                             <h3>Birmingham</h3>
-                            <p>Evanescence, Poppy e K.Flay<br>sex., 11 de set. 18:00<br>Utilita Arena Birmingham</p>
+                            <p>@Model.Artista.Nome, Poppy e K.Flay<br>sex., 11 de set. 18:00<br>Utilita Arena Birmingham</p>
                         </div>
                     </article>
+
                     <article class="show">
                         <div class="star"><span>set</span><b>13</b></div>
                         <div>
                             <h3>London</h3>
-                            <p>Evanescence, Poppy e K.Flay<br>dom., 13 de set. 18:00<br>The O2</p>
+                            <p>@Model.Artista.Nome, Poppy e K.Flay<br>dom., 13 de set. 18:00<br>The O2</p>
                         </div>
                     </article>
                 </div>
@@ -666,13 +583,10 @@
 
             <section>
                 <h2>Sobre</h2>
+
                 <div class="about">
                     <p>
-                        When Evanescence stormed onto the scene in the early 2000s, they introduced a sound that captured the
-                        world’s attention. Their debut album Fallen became one of the most critically and commercially
-                        successful releases of the 21st century, earning two Grammy Awards and achieving diamond certification
-                        in the United States. Hit singles “Bring Me to Life” and “My Immortal” propelled the band into the
-                        spotlight, while 2006’s follow-up, The Open Door, deepened an unwavering connection with fans.
+                        @Model.Artista.Biografia
                     </p>
                 </div>
             </section>

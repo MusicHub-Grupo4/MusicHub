@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-// using MusicHub_2DT.Data;
-// using MusicHub_2DT.Models;
+using MusicHub_2DT.Data;
+using MusicHub_2DT.Models;
 
 // Carrega as variaveis de ambiente do arquivo .env
 // a ordem é importante -> precisamos carregar as variaveis de ambiente(env) antes de inicializar as configuraçoes da aplicação
@@ -15,11 +15,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-//! builder.Services.AddDbContext<AppDbContext>(options =>
-//     options.UseSqlServer(
-//         builder.Configuration.GetConnectionString("ConexaoPadrao")
-//     )
-// );
+ builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("ConexaoPadrao")
+    )
+);
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
