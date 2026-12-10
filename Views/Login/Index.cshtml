@@ -1,0 +1,54 @@
+@model LoginViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Entrar";
+    ViewData["ClassePagina"] = "pagina-login";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/conta.css">
+}
+
+<main class="pagina pagina-login">
+<h1>Relembrou os velhos tempos?</h1>
+<p class="subtitulo">Bem vindo de volta! Loga ai e bora curtir!</p>
+
+<form asp-controller="Login" asp-action="Index" method="post" class="cartao cartao-login">
+    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <p class="sucesso">@TempData["Sucesso"]</p>
+    }
+    <div asp-validation-summary="ModelOnly" class="erro"></div>
+
+    <div class="campo">
+        <label asp-for="Email">Endereço de e-mail</label>
+        <input asp-for="Email" placeholder="nome@dominio.com" autocomplete="email" />
+        <span asp-validation-for="Email" class="erro"></span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Senha">Insira sua senha</label>
+        <div class="campo-senha">
+            <input asp-for="Senha" type="password" placeholder="Insira sua senha" autocomplete="current-password" />
+            <button type="button" class="botao-olho" data-alvo="Senha" aria-label="Mostrar ou esconder a senha">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+            </button>
+        </div>
+        <span asp-validation-for="Senha" class="erro"></span>
+        <a href="#" class="esqueci-senha">Esqueceu? Clique aqui para enviarmos um e-mail de confirmação ;)</a>
+    </div>
+
+    <button type="submit" class="botao-principal">Avançar</button>
+</form>
+
+<partial name="_BotoesSociais" />
+
+<p class="chamada">Não tem uma conta ainda? Tá perdendo tempo! Crie uma ai.</p>
+<a asp-controller="Usuario" asp-action="Cadastrar" class="botao-cadastrar">Cadastrar</a>
+</main>
+<script src="~/js/conta.js" asp-append-version="true"></script>

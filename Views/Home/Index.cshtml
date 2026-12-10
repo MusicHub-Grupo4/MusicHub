@@ -12,8 +12,8 @@
             <div class="hero-content">
                 <h1>Onde a nostalgia dos anos 2000 encontra a música que acompanhou seus melhores momentos</h1>
                 <nav class="nav" aria-label="Acesso rápido">
-                    <a href="#" class="btn-outline">LOGIN</a>
-                    <a href="#" class="btn-primary">CADASTRAR</a>
+                    <a asp-controller="Login" asp-action="Index" class="btn-outline">LOGIN</a>
+                    <a asp-controller="Usuario" asp-action="Cadastrar" class="btn-primary">CADASTRAR</a>
                 </nav>
             </div>
         </section>
@@ -61,7 +61,7 @@
                 </p>
 
                 <div class="container-botao">
-                    <a href="#" class="btn-planos">PLANOS</a>
+                    <a asp-controller="Home" asp-action="Planos" class="btn-planos">PLANOS</a>
                 </div>
             </div>
         </section>
@@ -83,7 +83,7 @@
         <span class="linhaDivisoria"></span>
         <div class="footer-equipe">
             <p>Davi Nogueira</p>
-            <p>Éric</p>
+            <p>Eric Tsuruta</p>
             <p>Felipe Simon</p>
             <p>Lucas Todesco</p>
             <p>Victor Bueno</p>
