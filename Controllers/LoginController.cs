@@ -32,7 +32,12 @@ public class LoginController : Controller
     {
         if (User.Identity?.IsAuthenticated == true)
         {
-            return RedirectToAction("Index", "Home");
+            if (User.IsInRole("Administrador"))
+            {
+                return RedirectToAction("Listagem", "Usuario");
+            }
+
+            return RedirectToAction("Index", "Plano");
         }
 
         // Guarda a página que o usuário tentou abrir antes de logar
@@ -107,13 +112,13 @@ public class LoginController : Controller
             CookieAuthenticationDefaults.AuthenticationScheme,
             new ClaimsPrincipal(identidade));
 
-        // Volta para a página que ele queria; senão, vai para a Home
-        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+        // Redireciona conforme o perfil do usuário
+        if (perfil == "Administrador")
         {
-            return LocalRedirect(returnUrl);
+            return RedirectToAction("Listagem", "Usuario");
         }
 
-        return RedirectToAction("Index", "Home");
+        return RedirectToAction("Index", "Plano");
     }
 
     // =========================================

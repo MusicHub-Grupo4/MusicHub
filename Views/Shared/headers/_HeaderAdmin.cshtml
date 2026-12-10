@@ -1,30 +1,30 @@
-@model List<Usuario>
-<img src="../../imgs/Logo.svg" alt="MusicHub Logo">
-
-<nav class="barra-centro">
-    <a asp-controller="Home" asp-action="Index">
-         <img src="../imgs/Inicio.svg" alt="icone de home" >
+<header class="barra-superior">
+    <a class="barra-logo" asp-controller="Home" asp-action="Index">
+        <img src="~/img/LogoMusicHub1.png" alt="MusicHub" />
+        <span>MusicHub</span>
     </a>
 
-    <div class="barra-busca">
-        <img src="../imgs/Component.svg" alt="lupa que fica no campo de pesquisa">
-        <input type="text" placeholder="Eai? Ta afim de ouvir oque?" />
-    </div>
+    <nav class="barra-centro">
+        <a asp-controller="Home" asp-action="Index"><img src="~/img/inicio.svg" alt="Início" /></a>
 
-    <a href="#"><img src="../imgs/bussola.svg" alt="icone de bussula"></a>
-    <a href="#"><img src="../imgs/Vector.svg" alt="icone de plalist"></a>
+        <div class="barra-busca">
+            <img src="~/img/busca.svg" alt="" />
+            <input type="text" placeholder="Eai? Ta afim de ouvir oque?" />
+        </div>
 
-    @if (User.IsInRole("Administrador"))
-    {
-        <a asp-controller="Usuario" asp-action="Index">
-            <img src="@Url.Content(Usuario.)" alt="listagem usuarios">
+        <a href="#"><img src="~/img/bussola.svg" alt="Explorar" /></a>
+        <a href="#"><img src="~/img/biblioteca.svg" alt="Biblioteca" /></a>
+
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-controller="Usuario" asp-action="Listagem">
+                <img src="~/imgs/usuarios.svg" alt="Usuários" />
             </a>
-    }
-</nav>
+        }
+    </nav>
 
-<div class="barra-direita">
-   <img src="../../imgs/Foto perfil.svg" alt="foto de perfil">
-    <a href="#">
-        <img src="../imgs/ConfiguracaoIcon.svg" alt="Configurações" />
-        </a>
-</div>
+    <div class="barra-direita">
+        <img class="foto-perfil" src="~/img/foto-perfil.png" alt="Perfil" />
+        <a href="#"><img src="~/img/config.svg" alt="Configurações" /></a>
+    </div>
+</header>

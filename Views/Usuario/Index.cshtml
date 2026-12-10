@@ -19,20 +19,40 @@
         <div class="aviso aviso-erro">@TempData["Erro"]</div>
     }
 
-    <form class="usuarios-busca" method="get" asp-action="Index">
+    <form class="usuarios-busca" method="get" asp-action="Listagem">
         <input type="text" name="busca" value="@ViewBag.Busca" placeholder="Buscar por nome ou e-mail" />
         <button type="submit">Buscar</button>
     </form>
 
     @foreach (var usuario in Model)
     {
-        var foto = string.IsNullOrEmpty(usuario.FotoUrl) ? "/img/foto-perfil.png" : usuario.FotoUrl;
+
+        var foto = usuario.FotoUrl;
+
+        //caso nao tenha foto, recebe iniciais
+        var partesNome = (usuario.Nome ?? "")
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var iniciais = partesNome.Length >= 2
+            ? $"{partesNome[0][0]}{partesNome[^1][0]}".ToUpper()
+            : partesNome.Length == 1
+                ? partesNome[0].Substring(0, Math.Min(2, partesNome[0].Length)).ToUpper()
+                : "?";
+
         var nivel = usuario.NivelAcesso switch { 2 => "Administrador", 1 => "Artista", _ => "Usuário" };
         var plano = usuario.IdPlano == 1 ? "Premium" : "Free";
         var ativo = usuario.Ativo == true;
 
         <div class="usuario-card">
-            <img class="usuario-foto" src="@foto" alt="Foto de @usuario.Nome" />
+            @if (!string.IsNullOrWhiteSpace(foto))
+            {
+                <img class="usuario-foto" src="@foto" alt="Foto de @usuario.Nome" />
+            }
+            else
+            {
+                <div class="usuario-iniciais">
+                    @iniciais
+                </div>
+            }
 
             <div class="usuario-info">
                 <span class="usuario-nome">@usuario.Nome</span>

@@ -54,3 +54,23 @@ body { background: #0f0f0f; color: #fff; font-family: 'Murecho', sans-serif; }
 .usuario-editar { color: #5e92db; font-size: 12px; font-weight: 700; text-decoration: none; }
 
 .usuario-desativar { background: none; border: none; color: #f87171; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+.usuario-iniciais {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: #2859b8;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
