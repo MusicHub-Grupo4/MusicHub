@@ -1,11 +1,16 @@
 @model CadastroViewModel
 @{
-    Layout = "_LayoutConta";
+    Layout = "_Layout";
     ViewData["Title"] = "Criar conta";
     ViewData["ClassePagina"] = "pagina-cadastro";
 
     string hoje = DateTime.Today.ToString("yyyy-MM-dd");
 }
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/conta.css">
+}
+<main class="pagina pagina-cadastro">
 
 <h1>Reviva a estética dos anos 2000</h1>
 <p class="subtitulo">Crie sua conta para entrar no ritmo</p>
@@ -71,5 +76,7 @@
 
     <button type="submit" class="botao-principal">Avançar</button>
 </form>
-
 <partial name="_BotoesSociais" />
+</main>
+
+<script src="~/js/conta.js" asp-append-version="true"></script>
