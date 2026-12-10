@@ -26,12 +26,12 @@ public class PerfilDoArtistaController : Controller
         {
             return NotFound();
         }
-
-        var viewModel = new PerfilDoArtistaViewModel
+        
+var viewModel = new PerfilDoArtistaViewModel
         {
             Artista = artista,
             Albuns = artista.Album.ToList(),
-            Musicas = artista.Musica.ToList()
+            Musicas = artista.Musica.Take(5).ToList()
         };
 
         return View("~/Views/Home/perfilDoArtista.cshtml", viewModel);
