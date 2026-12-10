@@ -76,7 +76,7 @@ public class UsuarioController : Controller
         return View(usuarios);
     }
 
-        // =========================================
+    // =========================================
     // CADASTRAR USUARIO - GET
     // =========================================
 
@@ -154,6 +154,20 @@ public class UsuarioController : Controller
     // =========================================
     // EDITAR USUARIO - POST
     // =========================================
+
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var usuario = await _context.Usuario.FindAsync(id);
+
+        if (usuario == null)
+        {
+            return NotFound("Usuário não encontrado.");
+        }
+
+        return View(usuario);
+    }
+
 
     [HttpPost]
     [ValidateAntiForgeryToken]
