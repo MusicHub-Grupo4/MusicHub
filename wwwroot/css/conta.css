@@ -1,3 +1,6 @@
+/* ==========================================================================
+   1. Variáveis e Base
+   ========================================================================== */
 :root {
     --fonte: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     --azul-botao: #1662d6;
@@ -8,7 +11,9 @@
     --erro: #ff8a8a;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -20,9 +25,24 @@ body {
     font-family: var(--fonte);
 }
 
+/* ==========================================================================
+   2. Fundos e Estrutura da Página
+   ========================================================================== */
 /* 🖼️ SUBSTITUA os arquivos em wwwroot/img/ */
-.pagina-login    { background-image: url("/img/fundo-login.jpg");    background-position: center bottom; }
-.pagina-cadastro { background-image: url("/img/fundo-cadastro.jpg"); background-position: center top; }
+.pagina-login {
+    background-image: url("../imgs/Pagina\ de\ login.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.pagina-cadastro {
+    background-image: url("../imgs/pagina\ de\ cadastro.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
 
 .pagina {
     display: flex;
@@ -33,14 +53,24 @@ body {
     text-align: center;
 }
 
-/* Logo */
+/* ==========================================================================
+   3. Logo e Títulos
+   ========================================================================== */
 .logo {
     display: flex;
     align-items: center;
     gap: 18px;
 }
-.logo img { height: 140px; width: auto; }
-.logo span { font-size: 48px; font-weight: 700; }
+
+.logo img {
+    height: 140px;
+    width: auto;
+}
+
+.logo span {
+    font-size: 48px;
+    font-weight: 700;
+}
 
 h1 {
     margin: 48px 0 0;
@@ -54,7 +84,22 @@ h1 {
     font-weight: 300;
 }
 
-/* Cartão e campos */
+/* Ajustes de títulos na página de cadastro */
+.pagina-cadastro h1 {
+    margin: 24px 0 0;
+    font-size: clamp(28px, 3.6vw, 40px);
+    line-height: 1.2;
+}
+
+.pagina-cadastro .subtitulo {
+    margin: 6px 0 28px;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* ==========================================================================
+   4. Cartões
+   ========================================================================== */
 .cartao {
     width: 100%;
     padding: 36px 20px 30px;
@@ -62,20 +107,46 @@ h1 {
     border-radius: 6px;
     text-align: left;
 }
-.cartao-login    { max-width: 474px; padding: 36px 44px 30px; }
-.cartao-cadastro { max-width: 735px; }
 
-.grade {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px 56px;
-    margin-bottom: 28px;
+.cartao-login {
+    max-width: 474px;
+    padding: 36px 44px 30px;
 }
 
-.campo { margin-bottom: 22px; }
-.grade .campo { margin-bottom: 0; }
+.cartao-cadastro {
+    max-width: 780px;
+    padding: 38px 56px 34px;
+    background: rgba(32, 72, 145, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(91, 155, 255, 0.25);
+    border-radius: 10px;
+}
 
-label { display: block; margin-bottom: 6px; font-size: 15px; }
+/* ==========================================================================
+   5. Formulário e Campos
+   ========================================================================== */
+.grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 48px;
+    align-items: start;
+    margin-bottom: 32px;
+}
+
+.campo {
+    margin-bottom: 22px;
+}
+
+.grade .campo {
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+}
 
 input[type="text"],
 input[type="email"],
@@ -92,16 +163,30 @@ input[type="date"] {
     font-size: 16px;
     color-scheme: dark;
 }
-input::placeholder { color: #7d7d7d; }
-input:focus-visible { outline: 2px solid #5b9bff; outline-offset: 1px; }
 
-.campo-senha { position: relative; }
-.campo-senha input { padding-right: 52px; }
+input::placeholder {
+    color: #7d7d7d;
+}
+
+input:focus-visible {
+    outline: 2px solid #5b9bff;
+    outline-offset: 1px;
+}
+
+.campo-senha {
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 52px;
+}
 
 .botao-olho {
     position: absolute;
-    top: 0; right: 0;
-    width: 52px; height: 56px;
+    top: 0;
+    right: 0;
+    width: 52px;
+    height: 56px;
     display: grid;
     place-items: center;
     background: none;
@@ -109,7 +194,11 @@ input:focus-visible { outline: 2px solid #5b9bff; outline-offset: 1px; }
     color: var(--texto);
     cursor: pointer;
 }
-.botao-olho:focus-visible { outline: 2px solid #5b9bff; border-radius: 6px; }
+
+.botao-olho:focus-visible {
+    outline: 2px solid #5b9bff;
+    border-radius: 6px;
+}
 
 .esqueci-senha {
     display: block;
@@ -118,40 +207,108 @@ input:focus-visible { outline: 2px solid #5b9bff; outline-offset: 1px; }
     color: var(--texto);
     text-decoration: none;
 }
-.esqueci-senha:hover { text-decoration: underline; }
 
-/* Mensagens */
-.erro { display: block; margin-top: 4px; font-size: 13px; color: var(--erro); }
-.sucesso { margin-bottom: 18px; font-size: 15px; color: #9be7a6; }
+.esqueci-senha:hover {
+    text-decoration: underline;
+}
 
-/* Opção "Ser um Artista" */
-.opcao-artista { padding-top: 18px; }
+/* Ajustes de campos no cartão de cadastro */
+.cartao-cadastro label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cartao-cadastro input[type="text"],
+.cartao-cadastro input[type="email"],
+.cartao-cadastro input[type="password"],
+.cartao-cadastro input[type="date"] {
+    height: 50px;
+    padding: 0 14px;
+    background: rgba(0, 0, 0, 0.88);
+    border: 1.5px solid var(--azul-borda);
+    font-size: 15px;
+}
+
+.cartao-cadastro .campo-senha input {
+    padding-right: 48px;
+}
+
+.cartao-cadastro .botao-olho {
+    width: 48px;
+    height: 100%;
+}
+
+/* ==========================================================================
+   6. Mensagens de Validação
+   ========================================================================== */
+.erro {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--erro);
+}
+
+.sucesso {
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: #9be7a6;
+}
+
+/* ==========================================================================
+   7. Opção "Ser um Artista"
+   ========================================================================== */
+.opcao-artista {
+    padding-top: 26px;
+}
+
 .artista-titulo {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
     margin: 0;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
 }
+
 .artista-titulo input {
     position: absolute;
     opacity: 0;
-    width: 1px; height: 1px;
-}
-.artista-titulo svg { fill: #d9d9d9; transition: fill 0.15s; }
-.artista-titulo input:checked + svg { fill: #ffd24a; }
-.artista-titulo input:focus-visible + svg { outline: 2px solid #5b9bff; outline-offset: 3px; }
-.artista-descricao {
-    margin: 6px 0 0 32px;
-    font-size: 13px;
-    line-height: 1.4;
-    color: var(--texto-suave);
+    width: 1px;
+    height: 1px;
 }
 
-/* Botões */
+.artista-titulo svg {
+    flex-shrink: 0;
+    fill: #d9d9d9;
+    transition: fill 0.15s;
+}
+
+.artista-titulo input:checked + svg {
+    fill: #ffd24a;
+}
+
+.artista-titulo input:focus-visible + svg {
+    outline: 2px solid #5b9bff;
+    outline-offset: 3px;
+}
+
+.artista-descricao {
+    margin: 6px 0 0 32px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #a9b8d9;
+}
+
+/* ==========================================================================
+   8. Botões e Ações Sociais
+   ========================================================================== */
 .botao-principal {
     display: block;
-    width: 202px; height: 56px;
+    width: 202px;
+    height: 56px;
     margin: 0 auto;
     background: var(--azul-botao);
     color: var(--texto);
@@ -161,19 +318,44 @@ input:focus-visible { outline: 2px solid #5b9bff; outline-offset: 1px; }
     font-size: 18px;
     font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
-.botao-principal:hover { background: #1b6ff0; }
-.botao-principal:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-.ou { margin: 22px 0 14px; font-size: 20px; }
+.botao-principal:hover {
+    background: #1b6ff0;
+}
 
-.botoes-sociais { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.botao-principal:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.cartao-cadastro .botao-principal {
+    width: 210px;
+    height: 50px;
+    border-radius: 6px;
+    font-size: 17px;
+}
+
+.ou {
+    margin: 22px 0 14px;
+    font-size: 20px;
+}
+
+.botoes-sociais {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+}
+
 .botao-social {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    width: 250px; height: 44px;
+    width: 250px;
+    height: 44px;
     background: #fff;
     color: #000;
     border: 0;
@@ -183,9 +365,17 @@ input:focus-visible { outline: 2px solid #5b9bff; outline-offset: 1px; }
     font-weight: 700;
     cursor: pointer;
 }
-.botao-social:focus-visible { outline: 2px solid #5b9bff; outline-offset: 3px; }
 
-.chamada { margin: 36px 0 10px; font-size: 22px; font-weight: 300; }
+.botao-social:focus-visible {
+    outline: 2px solid #5b9bff;
+    outline-offset: 3px;
+}
+
+.chamada {
+    margin: 36px 0 10px;
+    font-size: 22px;
+    font-weight: 300;
+}
 
 .botao-cadastrar {
     padding: 4px 22px;
@@ -197,13 +387,38 @@ input:focus-visible { outline: 2px solid #5b9bff; outline-offset: 1px; }
     text-decoration: none;
     text-transform: uppercase;
 }
-.botao-cadastrar:hover { background: #1b6ff0; }
 
-/* Celular e telas estreitas */
+.botao-cadastrar:hover {
+    background: #1b6ff0;
+}
+
+/* ==========================================================================
+   9. Responsividade (Celular e Telas Estreitas)
+   ========================================================================== */
 @media (max-width: 760px) {
-    .grade { grid-template-columns: 1fr; gap: 18px; }
-    .cartao-login { padding: 28px 20px; }
-    .logo img { height: 90px; }
-    .logo span { font-size: 36px; }
-    .botoes-sociais { gap: 14px; }
+    .grade {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cartao-login,
+    .cartao-cadastro {
+        padding: 28px 20px;
+    }
+
+    .opcao-artista {
+        padding-top: 4px;
+    }
+
+    .logo img {
+        height: 90px;
+    }
+
+    .logo span {
+        font-size: 36px;
+    }
+
+    .botoes-sociais {
+        gap: 14px;
+    }
 }
