@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MusicHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/conta.css" asp-append-version="true" />
+</head>
+<body class="@ViewData["ClassePagina"]">
+    <main class="pagina">
+        <div class="logo">
+            @* 🖼️ SUBSTITUA: wwwroot/img/icone-musichub.png (seu LogoMusicHub1.png) *@
+            <img src="~/img/icone-musichub.png" alt="" />
+            <span>MusicHub</span>
+        </div>
+        @RenderBody()
+    </main>
+
+    <script src="~/js/conta.js" asp-append-version="true"></script>
+</body>
+</html>

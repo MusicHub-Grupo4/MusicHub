@@ -1,0 +1,82 @@
+@model CadastroViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Criar conta";
+    ViewData["ClassePagina"] = "pagina-cadastro";
+
+    string hoje = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/conta.css">
+}
+<main class="pagina pagina-cadastro">
+
+<h1>Reviva a estética dos anos 2000</h1>
+<p class="subtitulo">Crie sua conta para entrar no ritmo</p>
+
+<form asp-controller="Usuario" asp-action="Cadastrar" method="post" class="cartao cartao-cadastro">
+    <div asp-validation-summary="ModelOnly" class="erro"></div>
+
+    <div class="grade">
+        <div class="campo">
+            <label asp-for="Email">Endereço de e-mail</label>
+            <input asp-for="Email" type="email" placeholder="nome@dominio.com"
+                   maxlength="180" autocomplete="email" required />
+            <span asp-validation-for="Email" class="erro"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="Nome">Nome de usuário</label>
+            <input asp-for="Nome" type="text" maxlength="120" autocomplete="username" required />
+            <span asp-validation-for="Nome" class="erro"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="Senha">Crie sua senha</label>
+            <div class="campo-senha">
+                <input asp-for="Senha" type="password" placeholder="1234@@"
+                       maxlength="100" autocomplete="new-password" required />
+                <button type="button" class="botao-olho" data-alvo="Senha" aria-label="Mostrar ou esconder a senha">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </div>
+            <span asp-validation-for="Senha" class="erro"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="DataNascimento">Data de nascimento</label>
+            <input asp-for="DataNascimento" type="date"
+                   min="1900-01-01" max="@hoje" required />
+            <span asp-validation-for="DataNascimento" class="erro"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="ConfirmarSenha">Confirme sua senha</label>
+            <input asp-for="ConfirmarSenha" type="password" maxlength="100"
+                   autocomplete="new-password" required />
+            <span asp-validation-for="ConfirmarSenha" class="erro"></span>
+        </div>
+
+        <div class="campo opcao-artista">
+            <label class="artista-titulo">
+                <input type="checkbox" id="SerArtista" name="SerArtista" value="true"
+                       checked="@Model.SerArtista" />
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z" />
+                </svg>
+                Ser um Artista
+            </label>
+            <p class="artista-descricao">( Ativar essa opção permite ao usuário publicar músicas, albuns, singles e eps)</p>
+        </div>
+    </div>
+
+    <button type="submit" class="botao-principal">Avançar</button>
+</form>
+<partial name="_BotoesSociais" />
+</main>
+
+<script src="~/js/conta.js" asp-append-version="true"></script>
