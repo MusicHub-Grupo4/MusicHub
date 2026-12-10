@@ -8,9 +8,18 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            if (User.IsInRole("Administrador"))
+            {
+                return RedirectToAction("Listagem", "Usuario");
+            }
+
+            return RedirectToAction("Index", "Plano");
+        }
+
         return View();
     }
-
     public IActionResult Planos()
     {
         return View();

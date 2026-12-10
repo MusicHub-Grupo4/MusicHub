@@ -17,7 +17,9 @@
 
         @if (User.IsInRole("Administrador"))
         {
-            <a asp-controller="Usuario" asp-action="Index"><img src="~/img/usuarios.svg" alt="Usuários" /></a>
+            <a asp-controller="Usuario" asp-action="Listagem">
+                <img src="~/imgs/usuarios.svg" alt="Usuários" />
+            </a>
         }
     </nav>
 
