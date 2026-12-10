@@ -20,7 +20,7 @@
     <header>
 
         
-        @if (User.IsInRole("Admin"))
+        @if (User.IsInRole("Administrador"))
         {
             <partial name="Headers/_HeaderAdmin" />
         }
@@ -28,7 +28,7 @@
         {
             <partial name="Headers/_HeaderArtista" />
         }
-        else if (User.IsInRole("Ouvinte"))
+        else if (User.IsInRole("Usuario"))
         {
             <partial name="Headers/_HeaderOuvinte" />
         }
