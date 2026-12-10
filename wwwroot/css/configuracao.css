@@ -1,0 +1,473 @@
+/* ÍCONES (o @import precisa ficar no topo) */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
+
+
+/* PÁGINA */
+
+body:has(.perfil) {
+    background-color: #000;
+}
+
+.perfil {
+    --destaque: #114b9c;
+    --avatar: clamp(200px, 25vw, 415px);
+
+    min-height: 100vh;
+    padding-bottom: 100px;
+    background-color: #000;
+    color: #fff;
+}
+
+.perfil * {
+    box-sizing: border-box;
+}
+
+.perfil input,
+.perfil textarea {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.perfil input:focus-visible,
+.perfil textarea:focus-visible {
+    outline: 2px solid #4d8be0;
+}
+
+.perfil textarea {
+    width: 100%;
+    height: 100%;
+    resize: none;
+}
+
+.perfil h2 {
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+
+/* CAPA */
+
+.capa {
+    position: relative;
+    height: clamp(320px, 36vw, 540px);
+    background-color: var(--preto);
+}
+
+.capa > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* BOTÕES DE LÁPIS */
+
+.lapis {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgba(128, 128, 128, 0.75);
+    color: #fff;
+    cursor: pointer;
+}
+
+.lapis.azul {
+    width: 40px;
+    height: 40px;
+    background-color: var(--destaque);
+}
+
+.lapis-capa,
+.lapis-foto {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    font-size: 1.4em;
+}
+
+.lapis-capa {
+    right: 25px;
+    bottom: 15px;
+}
+
+.lapis-foto {
+    right: 6%;
+    bottom: 3%;
+}
+
+
+/* IDENTIDADE (foto, nome, bio e música) */
+
+.identidade {
+    display: grid;
+    grid-template-columns: var(--avatar) 1fr;
+    gap: 30px 50px;
+    padding: 0 60px;
+}
+
+
+/* FOTO */
+
+.perfil .area-foto {
+    position: relative;
+    z-index: 1;
+    width: var(--avatar);
+    height: var(--avatar);
+    margin-top: calc(var(--avatar) * -0.61);
+}
+
+.foto {
+    width: 400px;
+    height: 400px;
+    border: 5px solid var(--preto);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* BALÃO */
+
+.balao {
+    position: absolute;
+    bottom: calc(100% - 62px);
+    left: 74%;
+    width: 338px;
+    padding: 3px;
+    border: 2px solid #666;
+    border-radius: 10px;
+    background-color: #c4c4c4;
+    color: #444;
+}
+
+.balao::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 55px;
+    width: 100px;
+    height: 70px;
+    background-color: #c4c4c4;
+    clip-path: polygon(0 0, 100% 0, 8% 100%, 0 90%);
+}
+
+.balao-texto,
+.balao-sentimento {
+    position: relative;
+    background-color: #d6d6d6;
+    font-size: 1.5em;
+}
+
+.balao-texto {
+    height: 180px;
+    padding: 10px;
+    border-radius: 24px 24px 16px 16px;
+}
+
+.balao-sentimento {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    padding: 0 10px;
+    border-radius: 10px;
+}
+
+.balao-sentimento strong {
+    color: #d6246e;
+}
+
+.balao-sentimento input {
+    flex: 1;
+    min-width: 0;
+    padding-right: 40px;
+}
+
+.contador {
+    position: absolute;
+    right: 12px;
+    bottom: 5px;
+    color: #777;
+    font-size: 12px;
+}
+
+
+/* NOME E USUÁRIO */
+
+.nomes {
+    padding-top: 15px;
+}
+
+.linha-nome {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+}
+
+.linha-nome input {
+    max-width: 100%;
+    field-sizing: content;
+}
+
+.linha-nome .lapis {
+    margin-left: 10px;
+    font-size: 14px;
+}
+
+.nome {
+    font-size: 3em;
+}
+
+.arroba {
+    font-size: 2.2em;
+}
+
+
+/* BIO */
+
+.bio {
+    position: relative;
+    height: 188px;
+    padding: 15px 10px 25px 35px;
+    border-radius: 10px;
+    background-color: #141414;
+    color: #bbb;
+    font-size: 1.8em;
+}
+
+
+.bio .contador {
+    font-size: 12px;
+}
+
+
+/* MÚSICA E REDES SOCIAIS */
+
+.musica-redes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 725px;
+}
+
+.tocando {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-right: 20px;
+    border-radius: 32px 8px 8px 32px;
+    background-color: #1a1a1a;
+    font-size: 0.85em;
+}
+
+.tocando img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.tocando span,
+.tocando strong {
+    display: block;
+}
+
+.redes {
+    display: flex;
+    gap: 20px;
+    font-size: 2.4em;
+}
+
+.redes a {
+    color: #ccc;
+}
+
+
+/* INFORMAÇÕES PESSOAIS E SENHA */
+
+.dados,
+.senha {
+    margin-top: 60px;
+    padding: 0 60px;
+}
+
+.campos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.campo > div {
+    display: flex;
+    gap: 20px;
+}
+
+.perfil .campo input {
+    width: 300px;
+    max-width: 65vw;
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid #fff;
+    border-radius: 10px;
+}
+
+.senha {
+    max-width: 600px;
+}
+
+.senha h3 {
+    font-size: 1.5em;
+    font-weight: 400;
+}
+
+.senha p {
+    margin-bottom: 18px;
+    color: #ccc;
+    font-size: 0.95em;
+}
+
+
+/* BOTÕES */
+
+.perfil .botao {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--destaque);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.perfil .salvar {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 2;
+}
+
+.perfil .salvar[hidden] {
+    display: none;
+}
+
+
+/* PLAYLISTS, ARTISTAS E ÁLBUNS */
+
+.colecao {
+    margin-top: 60px;
+    padding: 0 110px;
+}
+
+.itens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.itens figure,
+.perfil .adicionar {
+    width: 150px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+.itens img,
+.adicionar span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background-color: #1a1a1a;
+    object-fit: cover;
+    font-size: 2.5em;
+    font-weight: 300;
+}
+
+.quadrado img,
+.quadrado .adicionar span {
+    border-radius: 10px;
+}
+
+.perfil .mensagem-erro {
+    color: #ff6b6b;
+}
+
+
+/* TELAS MENORES */
+
+@media (max-width: 850px) {
+
+    .identidade {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 20px;
+    }
+
+    .perfil .area-foto {
+        height: auto;
+    }
+
+    .foto {
+        height: var(--avatar);
+    }
+
+    .lapis-foto {
+        top: calc(var(--avatar) - 65px);
+        bottom: auto;
+    }
+
+    .balao {
+        position: relative;
+        bottom: auto;
+        left: 0;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .balao::after {
+        display: none;
+    }
+
+    .dados,
+    .senha,
+    .colecao {
+        padding: 0 20px;
+    }
+
+   
+}

@@ -1,0 +1,117 @@
+@model PerfilViewModel
+
+@{
+    ViewData["Title"] = Model.Nome;
+    ViewData["BodyClass"] = "pagina-perfil";
+
+    var secoes = new[]
+    {
+        (Titulo: "Playlists criadas", Itens: Model.Playlists, Formato: "redondo"),
+        (Titulo: "Artistas favoritos", Itens: Model.Artistas, Formato: "redondo"),
+        (Titulo: "Álbuns favoritos", Itens: Model.Albuns, Formato: "quadrado")
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/perfil.css" asp-append-version="true">
+}
+
+<main class="perfil">
+
+    <!-- CAPA -->
+    <header class="capa">
+        <img src="@Url.Content(Model.CaminhoCapa ?? "~/imgs/capa-padrao.jpg")" alt="Capa do perfil">
+    </header>
+
+    <section class="identidade">
+        <div class="coluna-esquerda">
+            <!-- FOTO E BALÃO -->
+            <div class="area-foto">
+                <img class="foto" src="@Url.Content(Model.CaminhoFoto ?? "~/img/foto-padrao.png")" alt="Foto de @Model.Nome">
+
+                @if (!string.IsNullOrWhiteSpace(Model.Status) || !string.IsNullOrWhiteSpace(Model.Sentimento))
+                {
+                    <div class="balao">
+                        @if (!string.IsNullOrWhiteSpace(Model.Status))
+                        {
+                            <p class="balao-texto">@Model.Status</p>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Sentimento))
+                        {
+                            <p class="balao-sentimento">
+                                <strong>Feeling:</strong> @Model.Sentimento
+                            </p>
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- NOME E USUÁRIO -->
+            <div class="nomes">
+                <h1 class="nome">@Model.Nome</h1>
+                <span class="arroba">@@@Model.NomeUsuario</span>
+            </div>
+
+            <!-- BIO -->
+            @if (!string.IsNullOrWhiteSpace(Model.Bio))
+            {
+                <p class="bio">@Model.Bio</p>
+            }
+        </div>
+
+        <!-- MÚSICA E REDES -->
+        <div class="musica-redes">
+            @if (!string.IsNullOrEmpty(Model.MusicaTitulo))
+            {
+                <div class="tocando">
+                    <img src="@Url.Content(Model.MusicaCapa ?? "~/img/foto-padrao.png")" alt="Capa de @Model.MusicaTitulo">
+                    <div class="tocando-info">
+                        <span class="tocando-label">Está ouvindo:</span>
+                        <strong>@Model.MusicaTitulo</strong>
+                        <span class="tocando-artista">@Model.MusicaArtista</span>
+                    </div>
+                </div>
+            }
+
+            <nav class="redes" aria-label="Redes sociais">
+                @if (!string.IsNullOrEmpty(Model.LinkX))
+                {
+                    <a href="@Model.LinkX" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                }
+                @if (!string.IsNullOrEmpty(Model.LinkTikTok))
+                {
+                    <a href="@Model.LinkTikTok" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                }
+                @if (!string.IsNullOrEmpty(Model.LinkPinterest))
+                {
+                    <a href="@Model.LinkPinterest" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                }
+                @if (!string.IsNullOrEmpty(Model.LinkInstagram))
+                {
+                    <a href="@Model.LinkInstagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                }
+            </nav>
+        </div>
+    </section>
+
+    <!-- PLAYLISTS, ARTISTAS E ÁLBUNS -->
+    @foreach (var secao in secoes)
+    {
+        if (secao.Itens.Any())
+        {
+            <section class="colecao @secao.Formato">
+                <h2>@secao.Titulo</h2>
+                <div class="itens">
+                    @foreach (var item in secao.Itens)
+                    {
+                        <figure>
+                            <img src="@Url.Content(item.CaminhoImagem)" alt="@item.Nome">
+                            <figcaption>@item.Nome</figcaption>
+                        </figure>
+                    }
+                </div>
+            </section>
+        }
+    }
+
+</main>
