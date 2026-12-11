@@ -1,0 +1,516 @@
+
+/* =========================================
+   FONTE MURECHO
+========================================= */
+
+@font-face {
+    font-family: 'Murecho';
+    src: url('../fonts/Murecho-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+.mh-header {
+    width: 100%;
+    height: 64px;
+    padding: 0 15px;
+
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+
+    position: relative;
+    z-index: 100;
+
+    background-color: #000000;
+    color: #FFFFFF;
+
+    font-family: 'Murecho', sans-serif;
+
+    box-sizing: border-box;
+}
+
+/* =========================================
+   LOGO MUSICHUB
+========================================= */
+
+.mh-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-width: 145px;
+
+    color: #FFFFFF;
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    transition: color 0.2s ease;
+}
+
+.mh-logo img {
+    width: 40px;
+    height: 32px;
+
+    object-fit: contain;
+
+    transition: transform 0.2s ease;
+}
+
+.mh-logo:hover {
+    color: #5E92DB;
+}
+
+.mh-logo:hover img {
+    transform: scale(1.08);
+}
+
+/* =========================================
+   ÍCONES DE NAVEGAÇÃO
+========================================= */
+
+.mh-icon {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    flex-shrink: 0;
+
+    border-radius: 6px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.mh-icon img {
+    width: 24px;
+    height: 24px;
+
+    object-fit: contain;
+
+    transition: transform 0.2s ease;
+}
+
+/* HOVER */
+
+.mh-icon:hover {
+    background-color: #151E2D;
+
+    transform: translateY(-2px);
+
+    filter: drop-shadow(0 0 5px #5E92DB66);
+}
+
+.mh-icon:hover img {
+    transform: scale(1.08);
+}
+
+/* =========================================
+   PÁGINA ATUAL
+========================================= */
+
+.mh-icon.active {
+    background-color: #14243A;
+}
+
+.mh-icon.active::before {
+    content: "";
+
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+
+    width: 18px;
+    height: 2px;
+
+    transform: translateX(-50%);
+
+    background-color: #5E92DB;
+    border-radius: 5px;
+}
+
+/* =========================================
+   TOOLTIP DOS ÍCONES
+========================================= */
+
+.mh-icon[title]::after {
+    content: attr(title);
+
+    position: absolute;
+
+    top: calc(100% + 12px);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 6px 10px;
+
+    background-color: #151414;
+
+    border: 1px solid #262626CC;
+    border-radius: 5px;
+
+    color: #FFFFFF;
+
+    font-family: 'Murecho', sans-serif;
+    font-size: 11px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition: opacity 0.2s ease;
+
+    z-index: 200;
+}
+
+.mh-icon:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+.mh-icon:focus-visible,
+.mh-logo:focus-visible,
+.mh-right a:focus-visible {
+    outline: 2px solid #5E92DB;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   BARRA DE BUSCA
+========================================= */
+
+.mh-search {
+    height: 33px;
+    width: 258px;
+
+    flex: 0 1 258px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 0 10px;
+
+    background-color: #151414;
+
+    border: 1px solid #262626CC;
+    border-radius: 5px;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* DESTAQUE AO CLICAR NA BUSCA */
+
+.mh-search:focus-within {
+    border-color: #5E92DB;
+
+    box-shadow: 0 0 5px #5E92DB55;
+}
+
+/* INPUT */
+
+.mh-search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    color: #FFFFFF;
+
+    font-family: 'Murecho', sans-serif;
+    font-size: 11.5px;
+}
+
+.mh-search input::placeholder {
+    color: #5E92DB;
+    opacity: 1;
+}
+
+/* BOTÃO DA BUSCA */
+
+.mh-search button {
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    border-radius: 4px;
+
+    transition: background-color 0.2s ease;
+}
+
+.mh-search button img {
+    width: 18px;
+    height: 18px;
+
+    object-fit: contain;
+}
+
+.mh-search button:hover {
+    background-color: #263A67;
+}
+
+/* =========================================
+   ÁREA DIREITA
+========================================= */
+
+.mh-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-left: auto;
+
+    flex-shrink: 0;
+}
+
+/* =========================================
+   LOGIN E CADASTRO
+========================================= */
+
+.mh-button-login,
+.mh-button-register {
+    height: 29px;
+
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 3px;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* LOGIN */
+
+.mh-button-login {
+    min-width: 75px;
+
+    background: transparent;
+
+    border: 1px solid #CCCCCCCC;
+}
+
+.mh-button-login:hover {
+    background-color: #151E2D;
+    border-color: #5E92DB;
+
+    transform: translateY(-2px);
+}
+
+/* CADASTRO */
+
+.mh-button-register {
+    min-width: 114px;
+
+    background-color: #1663CE;
+
+    border: 1px solid #1663CE;
+}
+
+.mh-button-register:hover {
+    background-color: #2879E9;
+    border-color: #2879E9;
+
+    transform: translateY(-2px);
+}
+
+/* PÁGINA ATUAL */
+
+.mh-button-login.active,
+.mh-button-register.active {
+    box-shadow: 0 0 0 2px #5E92DB;
+}
+
+/* =========================================
+   PERFIL
+========================================= */
+
+.mh-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+/* AVATAR COM INICIAIS */
+
+.mh-avatar {
+    width: 34px;
+    height: 34px;
+
+    min-width: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: #263A67;
+    color: #FFFFFF;
+
+    font-family: 'Murecho', sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* AVATAR COM FOTO */
+
+.mh-avatar-img {
+    object-fit: cover;
+
+    border: 1px solid #5E92DB;
+
+    box-sizing: border-box;
+}
+
+/* HOVER DO PERFIL */
+
+.mh-profile:hover .mh-avatar {
+    transform: scale(1.1);
+
+    background-color: #4169A5;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .mh-header {
+        gap: 14px;
+    }
+
+    .mh-logo {
+        min-width: auto;
+    }
+
+    .mh-search {
+        width: 210px;
+        flex-basis: 210px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .mh-header {
+        height: auto;
+        min-height: 64px;
+
+        padding: 12px;
+
+        flex-wrap: wrap;
+    }
+
+    .mh-logo {
+        margin-right: auto;
+    }
+
+    .mh-search {
+        order: 5;
+
+        width: 100%;
+        flex-basis: 100%;
+
+        margin: 0;
+    }
+
+    .mh-right {
+        margin-left: 0;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .mh-logo span {
+        display: none;
+    }
+
+    .mh-button-login,
+    .mh-button-register {
+        min-width: auto;
+
+        padding: 0 8px;
+
+        font-size: 11px;
+    }
+
+    .mh-header {
+        gap: 10px;
+    }
+
+}

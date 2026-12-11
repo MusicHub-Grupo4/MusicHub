@@ -1,0 +1,39 @@
+@model MusicHub_2DT.ViewModel.ExplorarViewModel
+@{
+    ViewData["Title"] = "Explorar";
+}
+
+<link rel="stylesheet" href="~/css/explorar.css" asp-append-version="true" />
+
+@* @await Html.PartialAsync("_HeaderAdmin") *@
+
+<main class="explorar">
+    <header class="explorar-banner">
+        <h1 class="explorar-titulo">EXPLORAR</h1>
+    </header>
+
+    <div class="explorar-conteudo">
+        @await Html.PartialAsync("_Carrossel", new MusicHub_2DT.ViewModel.CarrosselViewModel
+        {
+            Titulo = "Músicas novas",
+            Formato = "album",
+            Cartoes = Model.Musicas
+        })
+
+        @await Html.PartialAsync("_Carrossel", new MusicHub_2DT.ViewModel.CarrosselViewModel
+        {
+            Titulo = "Playlists",
+            Formato = "cd",
+            Cartoes = Model.Playlists
+        })
+
+        @await Html.PartialAsync("_Carrossel", new MusicHub_2DT.ViewModel.CarrosselViewModel
+        {
+            Titulo = "Álbuns",
+            Formato = "album",
+            Cartoes = Model.Albuns
+        })
+    </div>
+</main>
+
+<script src="~/js/explorar.js" asp-append-version="true"></script>
