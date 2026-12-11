@@ -1,32 +1,37 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
 
-// Ajuste o namespace para o do seu projeto (e importe-o no _ViewImports.cshtml)
+namespace MusicHub_2DT.ViewModel;
+
 public class PerfilViewModel
 {
+    public const string ImagemPadrao = "~/imgs/Foto perfil.svg";
+    public const string CapaPadrao = "~/imgs/imagem-de-fundo-1.jpg";
+
+    public int IdUsuario { get; set; }
+    public bool EhDono { get; set; }
+    public bool Premium { get; set; }
+
     [Required(ErrorMessage = "Informe o nome.")]
+    [StringLength(120)]
     public string Nome { get; set; } = "";
 
     [Required(ErrorMessage = "Informe o nome de usuário.")]
+    [RegularExpression(@"^[A-Za-z0-9_.]{3,30}$", ErrorMessage = "Use de 3 a 30 letras, números, _ ou .")]
     public string NomeUsuario { get; set; } = "";
 
-    [StringLength(120)]
-    public string? Status { get; set; }
+    [StringLength(120)] public string? Status { get; set; }
+    [StringLength(35)] public string? Sentimento { get; set; }
+    [StringLength(120)] public string? Bio { get; set; }
 
-    [StringLength(35)]
-    public string? Sentimento { get; set; }
-
-    [StringLength(120)]
-    public string? Bio { get; set; }
-
-    // Somente exibição, ex.: j***5@gmail.com
     public string? EmailMascarado { get; set; }
 
-    // Em branco = mantém o e-mail atual
     [EmailAddress(ErrorMessage = "E-mail inválido.")]
+    [StringLength(180)]
     public string? NovoEmail { get; set; }
 
     [Phone(ErrorMessage = "Telefone inválido.")]
+    [StringLength(20)]
     public string? Telefone { get; set; }
 
     public IFormFile? Foto { get; set; }
@@ -50,6 +55,8 @@ public class PerfilViewModel
 
 public class ItemPerfil
 {
+    public int Id { get; set; }
     public string Nome { get; set; } = "";
-    public string CaminhoImagem { get; set; } = "";
+    public string? Subtitulo { get; set; }
+    public string CaminhoImagem { get; set; } = PerfilViewModel.ImagemPadrao;
 }

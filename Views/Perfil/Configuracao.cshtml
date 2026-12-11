@@ -6,9 +6,9 @@
 
     var secoes = new[]
     {
-        (Titulo: "Playlists criadas", Itens: Model.Playlists, Acao: "AdicionarPlaylist", Formato: "redondo"),
-        (Titulo: "Artistas favoritos", Itens: Model.Artistas, Acao: "AdicionarArtista", Formato: "redondo"),
-        (Titulo: "Álbuns favoritos", Itens: Model.Albuns, Acao: "AdicionarAlbum", Formato: "quadrado")
+        (Titulo: "Playlists criadas", Itens: Model.Playlists, Tipo: "playlist", Formato: "redondo"),
+        (Titulo: "Artistas favoritos", Itens: Model.Artistas, Tipo: "artista", Formato: "redondo"),
+        (Titulo: "Álbuns favoritos", Itens: Model.Albuns, Tipo: "album", Formato: "quadrado")
     };
 }
 
@@ -20,9 +20,14 @@
 
     <form asp-controller="Perfil" asp-action="Configuracao" method="post" enctype="multipart/form-data" id="form-perfil">
 
+        @if (TempData["Sucesso"] is string sucesso)
+        {
+            <p class="mensagem-ok">@sucesso</p>
+        }
+
         <!-- CAPA -->
         <header class="capa">
-            <img id="previa-capa" src="@Url.Content(Model.CaminhoCapa ?? "~/imgs/capa-padrao.jpg")" alt="Capa do perfil">
+            <img id="previa-capa" src="@Url.Content(Model.CaminhoCapa ?? "~/imgs/imagem-de-fundo-1.jpg")" alt="Capa do perfil">
             <label for="Capa" class="lapis lapis-capa" title="Alterar capa"><i class="fa-solid fa-pencil"></i></label>
             <input asp-for="Capa" type="file" accept=".jpg,.jpeg,.png,.webp" data-previa="previa-capa" hidden>
         </header>
@@ -31,21 +36,13 @@
 
             <!-- FOTO E BALÃO -->
             <div class="area-foto">
-                <img id="previa-foto" class="foto" src="@Url.Content(Model.CaminhoFoto ?? "~/img/foto-padrao.png")" alt="Foto do usuário">
+                <img id="previa-foto" class="foto" src="@Url.Content(Model.CaminhoFoto ?? "~/imgs/Foto perfil.svg")" alt="Foto do usuário">
                 <label for="Foto" class="lapis lapis-foto" title="Alterar foto"><i class="fa-solid fa-pencil"></i></label>
                 <input asp-for="Foto" type="file" accept=".jpg,.jpeg,.png,.webp" data-previa="previa-foto" hidden>
 
-                <div class="balao">
-                    <div class="balao-texto">
-                        <textarea asp-for="Status" maxlength="120" placeholder="No que está pensando?" aria-label="Status"></textarea>
-                        <span class="contador" data-contador="Status"></span>
-                    </div>
-                    <div class="balao-sentimento">
-                        <strong>Feeling:</strong>
-                        <input asp-for="Sentimento" maxlength="35" aria-label="Sentimento">
-                        <span class="contador" data-contador="Sentimento"></span>
-                    </div>
-                </div>
+                
+                    
+                    
             </div>
 
             <!-- NOME E USUÁRIO -->
@@ -66,6 +63,7 @@
 
             <!-- BIO -->
             <div class="bio">
+                <i class="fa-solid fa-pen-nib"></i>
                 <textarea asp-for="Bio" maxlength="120" placeholder="Escreva sua bio" aria-label="Bio"></textarea>
                 <span class="contador" data-contador="Bio"></span>
             </div>
@@ -75,7 +73,7 @@
                 @if (!string.IsNullOrEmpty(Model.MusicaTitulo))
                 {
                     <div class="tocando">
-                        <img src="@Url.Content(Model.MusicaCapa ?? "~/img/foto-padrao.png")" alt="">
+                        <img src="@Url.Content(Model.MusicaCapa ?? "~/imgs/Foto perfil.svg")" alt="">
                         <div>
                             <span>Está ouvindo:</span>
                             <strong>@Model.MusicaTitulo</strong>
@@ -139,7 +137,7 @@
                             <figcaption>@item.Nome</figcaption>
                         </figure>
                     }
-                    <a asp-controller="Perfil" asp-action="@secao.Acao" class="adicionar">
+                    <a asp-controller="Perfil" asp-action="Escolher" asp-route-tipo="@secao.Tipo" class="adicionar">
                         <span>+</span>
                         Adicionar
                     </a>
