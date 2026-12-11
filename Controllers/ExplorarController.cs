@@ -6,7 +6,6 @@ using MusicHub_2DT.ViewModel;
 
 namespace MusicHub_2DT.Controllers
 {
-    [Authorize]
     public class ExplorarController : Controller
     {
         private readonly AppDbContext _context;
