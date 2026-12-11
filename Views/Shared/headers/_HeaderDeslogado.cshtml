@@ -1,6 +1,87 @@
-        <img src="../../imgs/Logo.svg" alt="MusicHub Logo">
-        <nav class="btns" aria-label="Navegação principal">
-            <a asp-controller="Home" asp-action="Planos"class="btn-planos-head">PLANOS</a>
-            <a asp-controller="Login" asp-action="Index" class="btn-outline">LOGIN</a>
-            <a asp-controller="Usuario" asp-action="Cadastrar" class="btn-primary">CADASTRAR</a>
-        </nav>
+
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    bool inicioAtivo = controller == "Home";
+    bool playlistsAtivo = controller == "Playlist";
+    bool loginAtivo = controller == "Login";
+    bool cadastroAtivo = controller == "Cadastro";
+}
+
+<header class="mh-header mh-deslogado">
+
+    <!-- LOGO -->
+    <a class="mh-logo"
+       asp-controller="Home"
+       asp-action="Index"
+       title="MusicHub - Início">
+
+        <img src="~/img/LogoMusicHub1.png" alt="MusicHub" />
+
+        <span>MusicHub</span>
+    </a>
+
+    <!-- INÍCIO -->
+    <a class="mh-icon @(inicioAtivo ? "active" : "")"
+       asp-controller="Home"
+       asp-action="Index"
+       title="Início">
+
+        <img src="~/img/header/inicio.svg" alt="Início" />
+    </a>
+
+    <!-- BUSCA -->
+    <form class="mh-search"
+          asp-controller="Explorar"
+          asp-action="Index"
+          method="get">
+
+        <input type="search"
+               name="busca"
+               placeholder="Eai? Ta afim de ouvir o que?"
+               aria-label="Buscar músicas" />
+
+        <button type="submit" title="Pesquisar">
+            <img src="~/img/header/busca.svg" alt="Buscar" />
+        </button>
+
+    </form>
+
+    <!-- PLAYLISTS -->
+    <a class="mh-icon @(playlistsAtivo ? "active" : "")"
+       asp-controller="Playlist"
+       asp-action="Index"
+       title="Playlists">
+
+        <img src="~/img/header/playlists.svg" alt="Playlists" />
+    </a>
+
+    <!-- ÁREA DIREITA -->
+    <div class="mh-right">
+
+        <a class="mh-icon mh-settings"
+           asp-controller="Configuracao"
+           asp-action="Index"
+           title="Configurações">
+
+            <img src="~/img/header/configuracoes.svg"
+                 alt="Configurações" />
+        </a>
+
+        <a class="mh-button-login @(loginAtivo ? "active" : "")"
+           asp-controller="Login"
+           asp-action="Index">
+
+            LOGIN
+        </a>
+
+        <a class="mh-button-register @(cadastroAtivo ? "active" : "")"
+           asp-controller="Cadastro"
+           asp-action="Index">
+
+            CADASTRAR
+        </a>
+
+    </div>
+
+</header>

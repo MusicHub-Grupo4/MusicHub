@@ -1,0 +1,102 @@
+@* 
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var nome = User.Identity?.Name ?? "Usuario";
+
+    var partes = nome.Split(
+        ' ',
+        StringSplitOptions.RemoveEmptyEntries
+    );
+
+    var iniciais = partes.Length >= 2
+        ? $"{partes[0][0]}{partes[^1][0]}"
+        : nome.Substring(0, Math.Min(2, nome.Length));
+
+    iniciais = iniciais.ToUpper();
+
+    var fotoPerfil = User.FindFirst("FotoPerfil")?.Value;
+
+    bool inicioAtivo = controller == "Home";
+    bool playlistsAtivo = controller == "Playlist";
+}
+
+<header class="mh-header mh-logado">
+
+    <!-- LOGO -->
+    <a class="mh-logo"
+       asp-controller="Home"
+       asp-action="Index"
+       title="MusicHub - Início">
+
+        <img src="~/img/LogoMusicHub1.png" alt="MusicHub" />
+
+        <span>MusicHub</span>
+    </a>
+
+    <!-- INÍCIO -->
+    <a class="mh-icon @(inicioAtivo ? "active" : "")"
+       asp-controller="Home"
+       asp-action="Index"
+       title="Início">
+
+        <img src="~/img/header/inicio.svg" alt="Início" />
+    </a>
+
+    <!-- BUSCA -->
+    <form class="mh-search"
+          asp-controller="Explorar"
+          asp-action="Index"
+          method="get">
+
+        <input type="search"
+               name="busca"
+               placeholder="Eai? Ta afim de ouvir o que?"
+               aria-label="Buscar músicas" />
+
+        <button type="submit" title="Pesquisar">
+            <img src="~/img/header/busca.svg" alt="Buscar" />
+        </button>
+
+    </form>
+
+    <!-- PLAYLISTS -->
+    <a class="mh-icon @(playlistsAtivo ? "active" : "")"
+       asp-controller="Playlist"
+       asp-action="Index"
+       title="Minhas playlists">
+
+        <img src="~/img/header/playlists.svg" alt="Playlists" />
+    </a>
+
+    <!-- ÁREA DIREITA -->
+    <div class="mh-right">
+
+        <a class="mh-icon mh-settings"
+           asp-controller="Configuracao"
+           asp-action="Index"
+           title="Configurações">
+
+            <img src="~/img/header/configuracoes.svg"
+                 alt="Configurações" />
+        </a>
+
+        <!-- PERFIL -->
+        <div class="mh-profile" title="@nome">
+
+            @if (!string.IsNullOrWhiteSpace(fotoPerfil))
+            {
+                <img class="mh-avatar mh-avatar-img"
+                     src="@fotoPerfil"
+                     alt="Foto de perfil de @nome" />
+            }
+            else
+            {
+                <span class="mh-avatar">@iniciais</span>
+            }
+
+        </div>
+
+    </div>
+
+</header> *@
