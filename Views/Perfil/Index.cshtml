@@ -42,20 +42,6 @@
             {
                 <span class="selo" title="Plano Premium"></span>
             }
-
-            @if (!string.IsNullOrWhiteSpace(Model.Status))
-            {
-                <div class="balao">
-                    <div class="balao-texto">@Model.Status</div>
-
-                    @if (!string.IsNullOrWhiteSpace(Model.Sentimento))
-                    {
-                        <div class="balao-sentimento">
-                            <strong>Feeling:</strong> @Model.Sentimento
-                        </div>
-                    }
-                </div>
-            }
         </div>
 
         <!-- NOME E USUÁRIO -->
@@ -125,6 +111,13 @@
             </div>
         </section>
     }
+
+@if (TempData["Sucesso"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Sucesso"]
+    </div>
+}
 
 </main>
 

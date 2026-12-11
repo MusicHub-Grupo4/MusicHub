@@ -36,13 +36,11 @@
 
             <!-- FOTO E BALÃO -->
             <div class="area-foto">
-                <img id="previa-foto" class="foto" src="@Url.Content(Model.CaminhoFoto ?? "~/imgs/Foto perfil.svg")" alt="Foto do usuário">
+                <img id="previa-foto" class="foto" src="@Url.Content(Model.CaminhoFoto ?? "~/imgs/semFoto.jpg")" alt="Foto do usuário">
                 <label for="Foto" class="lapis lapis-foto" title="Alterar foto"><i class="fa-solid fa-pencil"></i></label>
                 <input asp-for="Foto" type="file" accept=".jpg,.jpeg,.png,.webp" data-previa="previa-foto" hidden>
 
-                
-                    
-                    
+            
             </div>
 
             <!-- NOME E USUÁRIO -->

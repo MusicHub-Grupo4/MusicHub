@@ -138,11 +138,15 @@ public class PerfilController : Controller
             usuario.FotoUrl = await SalvarImagem(model.Foto);
         }
 
-        await _context.SaveChangesAsync();
+       await _context.SaveChangesAsync();
 
-        TempData["Sucesso"] = "Perfil atualizado com sucesso!";
+       TempData["Sucesso"] = "";
 
-        return RedirectToAction(nameof(Configuracao));
+// Troque esta linha:
+// return RedirectToAction(nameof(Configuracao));
+
+// Por esta:
+  return RedirectToAction(nameof(Index));
     }
 
     // =========================================

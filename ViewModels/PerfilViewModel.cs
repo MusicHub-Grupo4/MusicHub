@@ -5,7 +5,7 @@ namespace MusicHub_2DT.ViewModel;
 
 public class PerfilViewModel
 {
-    public const string ImagemPadrao = "~/imgs/Foto perfil.svg";
+    public const string ImagemPadrao = "~/imgs/semFoto.jpg";
     public const string CapaPadrao = "~/imgs/imagem-de-fundo-1.jpg";
 
     public int IdUsuario { get; set; }
