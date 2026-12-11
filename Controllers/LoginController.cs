@@ -102,7 +102,8 @@ public class LoginController : Controller
         {
             new Claim(ClaimTypes.NameIdentifier, usuario.IdUsuario.ToString()),
             new Claim(ClaimTypes.Name, usuario.Nome),
-            new Claim(ClaimTypes.Role, perfil)
+            new Claim(ClaimTypes.Role, perfil),
+            new Claim("FotoUrl", usuario.FotoUrl ?? "")
         };
 
         var identidade = new ClaimsIdentity(

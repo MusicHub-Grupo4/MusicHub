@@ -8,18 +8,16 @@
 
     <link rel="stylesheet" href="~/css/global.css">
   
-    <link rel="stylesheet" href="~/MusicHub_2DT.styles.css" asp-append-version="true" />
+    @* <link rel="stylesheet" href="~/MusicHub_2DT.styles.css" asp-append-version="true" /> *@
 
-    <link rel="stylesheet" href="~/css/barra-superior.css" asp-append-version="true" />
+    @* <link rel="stylesheet" href="~/css/barra-superior.css" asp-append-version="true" /> *@
  
     @* Permite adicionar conteúdos específicos de cada View ao layout *@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body>
-    <header>
-
-        
+    <header> 
         @if (User.IsInRole("Administrador"))
         {
             <partial name="Headers/_HeaderAdmin" />

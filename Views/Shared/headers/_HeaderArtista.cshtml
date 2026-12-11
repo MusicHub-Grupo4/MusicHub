@@ -1,0 +1,17 @@
+@using System.Security.Claims
+@{
+    // Pega os dados do usuário LOGADO (não da lista da tela)
+    var nomeUsuario = User.Identity?.Name ?? "";
+    var foto = User.FindFirst("FotoUrl")?.Value;
+
+    // Caso não tenha foto, gera as iniciais
+    var partesNome = nomeUsuario
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+    var iniciais = partesNome.Length >= 2
+        ? $"{partesNome[0][0]}{partesNome[^1][0]}".ToUpper()
+        : partesNome.Length == 1
+            ? partesNome[0].Substring(0, Math.Min(2, partesNome[0].Length)).ToUpper()
+            : "?";
+}
+
