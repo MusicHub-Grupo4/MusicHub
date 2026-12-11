@@ -16,21 +16,18 @@
 }
 
 <div class="header-logado">
-    <a href="#" class="container-link">
-        <img src="../../imgs/Logo.svg" alt="Logo do site">
+    <a asp-controller="Explorar" asp-action="Index">
+        <img src="../../imgs/Logo.svg" alt="MusicHub Logo">
     </a>
 
     <div class="navegacao">
-        <a href="#" class="container-link">
-            <img src="../../imgs/Inicio.svg" alt="icone de home">
+        <a asp-controller="Explorar" asp-action="Index">
+            <img src="~/imgs/inicio.svg" alt="Início" />
         </a>
         <div class="area-busca">
             <img src="../../imgs/Component.svg" alt="lupa que fica no campo de pesquisa">
             <input type="text" placeholder="Eai? Ta afim de ouvir oque?">
         </div>
-        <a href="#" class="container-link">
-            <img src="../../imgs/bussola.svg" alt="icone de bussula">
-        </a>
         <a href="#" class="container-link">
             <img src="../../imgs/Vector.svg" alt="icone de plalist">
         </a>
@@ -38,7 +35,7 @@
 
     <div class="info">
         <div class="container-botao">
-            <a href="#" class="btn-planos">PLANOS</a>
+            <a asp-controller="Home" asp-action="Planos" class="btn-planos">PLANOS</a>
         </div>
         <a href="#" class="container-link">
             @if (!string.IsNullOrWhiteSpace(foto))

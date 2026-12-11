@@ -95,7 +95,7 @@ public class LoginController : Controller
         {
             2 => "Administrador",
             1 => "Artista",
-            _ => "Usuario"
+            0 => "Usuario"
         };
 
         var claims = new List<Claim>
