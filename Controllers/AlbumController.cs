@@ -16,18 +16,19 @@ public class AlbumController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Album()
     {
-       
-        if(User.IsInRole != null)
-        {
-            return View("Album");
-        }
-
-        return View();
+        var Album = await _context.Album
+        .Include(a => a.IdUsuarioNavigation)
+        .Include(a => a.Art)
 
         
 
+        if(IdAlbum != null)
+        {
+            
+        }
 
+        return View("Album");
     }
 }
