@@ -1,0 +1,477 @@
+
+@model MusicHub_2DT.ViewModels.CadastrarMusicaViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar música";
+}
+
+<style>
+    .cadastro-musica {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        padding: 35px 7% 70px;
+        background-color: #000000;
+        color: white;
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+    }
+
+    .cadastro-musica::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 540px;
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.15) 0%,
+                rgba(0, 0, 0, 0.45) 55%,
+                rgba(0, 0, 0, 0.90) 85%,
+                #000000 100%
+            ),
+            url('/imgs/imagem%20fundo%20cadastro.svg') center top / cover no-repeat;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .cadastro-musica h1 {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        font-size: 32px;
+        margin: 10px 0 35px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .formulario-musica {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+        border: 1px solid #263b5c;
+        border-radius: 10px;
+        background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.45) 0%,
+            rgba(0, 0, 0, 0.88) 380px,
+            #000000 500px
+        );
+    }
+
+    .topo-formulario {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        margin-bottom: 30px;
+    }
+
+    .cadastro-musica h3 {
+        font-size: 17px;
+        margin-bottom: 5px;
+    }
+
+    .cadastro-musica small {
+        display: block;
+        font-size: 11px;
+        color: #aaa;
+        margin-bottom: 10px;
+    }
+
+    .tipos-album label {
+        display: block;
+        margin: 10px 0;
+        font-size: 14px;
+    }
+
+    .cadastro-musica input[type="text"],
+    .cadastro-musica input[type="number"],
+    .cadastro-musica select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #263b5c;
+        border-radius: 5px;
+        background: rgba(5, 5, 5, 0.85);
+        color: white;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    .cadastro-musica input:focus,
+    .cadastro-musica select:focus {
+        border-color: #3978df;
+    }
+
+    .upload-capa {
+        width: 180px;
+        min-height: 150px;
+        border: 1px solid #263b5c;
+        border-radius: 5px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 15px;
+        cursor: pointer;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.35);
+    }
+
+    .upload-capa span {
+        font-size: 42px;
+    }
+
+    .upload-capa p {
+        font-size: 11px;
+        color: #aaa;
+    }
+
+    .upload-capa input {
+        max-width: 150px;
+        font-size: 11px;
+    }
+
+    .secao-formulario {
+        margin-bottom: 25px;
+    }
+
+    .faixa {
+        margin: 15px 0;
+        padding: 15px;
+        border: 1px solid #263b5c;
+        border-radius: 5px;
+    }
+
+    .faixa h4 {
+        margin: 0 0 15px;
+        font-size: 14px;
+    }
+
+    .campo {
+        margin-bottom: 15px;
+    }
+
+    .campo label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .campo input[type="file"] {
+        display: block;
+        max-width: 100%;
+        font-size: 12px;
+        color: #aaa;
+    }
+
+    .botao-adicionar {
+        margin-top: 10px;
+        padding: 7px 12px;
+        border: 1px solid #263b5c;
+        border-radius: 4px;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+    }
+
+    .botao-adicionar:hover {
+        background: #172b48;
+    }
+
+    .acoes {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 45px;
+    }
+
+    .acoes button,
+    .acoes a {
+        width: 130px;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .botao-cancelar {
+        background: transparent;
+        border: 1px solid #777;
+        color: white;
+    }
+
+    .botao-publicar {
+        background: #2861c5;
+        border: none;
+        color: white;
+    }
+
+    .botao-publicar:hover {
+        background: #3978df;
+    }
+
+    .text-danger {
+        color: #ff6b6b;
+        margin-bottom: 15px;
+    }
+
+    @@media (max-width: 600px) {
+        .cadastro-musica {
+            padding: 20px 15px;
+        }
+
+        .topo-formulario {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .formulario-musica {
+            padding: 18px;
+        }
+    }
+</style>
+
+<main class="cadastro-musica">
+
+    <h1>Cadastre seu próximo Sucesso!</h1>
+
+    <form class="formulario-musica"
+          asp-controller="CadastrarMusica"
+          asp-action="Index"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <div class="topo-formulario">
+
+            <section>
+                <h3>Você está cadastrando um:</h3>
+                <small>(Campo obrigatório)</small>
+
+                <div class="tipos-album">
+                    <label>
+                        <input type="radio" name="TipoAlbum" value="Album" required>
+                        Álbum
+                    </label>
+
+                    <label>
+                        <input type="radio" name="TipoAlbum" value="Single">
+                        Single
+                    </label>
+                </div>
+            </section>
+
+            <section>
+                <h3>Faça o Upload da capa:</h3>
+                <small>(Campo obrigatório)</small>
+
+                <label class="upload-capa">
+                    <span>⇧</span>
+                    <p>Selecione a imagem da capa do lançamento.</p>
+                    <input type="file"
+                           name="Capa"
+                           accept="image/png,image/jpeg,image/webp"
+                           required>
+                </label>
+            </section>
+
+        </div>
+
+        <section class="secao-formulario">
+            <h3>O título é:</h3>
+            <small>(Nome do álbum ou da música)</small>
+
+            <input type="text"
+                   name="Titulo"
+                   value="@Model.Titulo"
+                   placeholder="Vai fazer sucesso :)"
+                   required>
+        </section>
+
+        <section class="secao-formulario">
+            <h3>Faixas:</h3>
+            <p>Gêneros carregados: @Model.Generos.Count</p>
+
+            <div id="lista-faixas">
+
+                @for (int i = 0; i < Model.Faixas.Count; i++)
+                {
+                    <div class="faixa">
+                        <h4>Faixa @(i + 1):</h4>
+
+                        <div class="campo campo-nome-faixa">
+                            <label>Nome:</label>
+                            <small>(Campo obrigatório para álbum)</small>
+
+                            <input type="text"
+                                   name="Faixas[@i].Nome"
+                                   value="@Model.Faixas[i].Nome"
+                                   placeholder="Nome da música">
+                        </div>
+
+                        <div class="campo">
+                            <label>Gênero:</label>
+                            <small>(Campo obrigatório)</small>
+
+                            <select name="Faixas[@i].IdGenero" required>
+                                <option value="">Selecione um gênero</option>
+
+                                @foreach (var genero in Model.Generos)
+                                {
+                                    <option value="@genero.IdGenero"
+                                            selected="@(Model.Faixas[i].IdGenero == genero.IdGenero)">
+                                        @genero.Nome
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label>Duração (em segundos):</label>
+                            <small>(Campo obrigatório)</small>
+
+                            <input type="number"
+                                   name="Faixas[@i].DuracaoSegundos"
+                                   value="@(Model.Faixas[i].DuracaoSegundos > 0 ? Model.Faixas[i].DuracaoSegundos.ToString() : "")"
+                                   min="1"
+                                   placeholder="Ex.: 210"
+                                   required>
+                        </div>
+
+                        <div class="campo">
+                            <label>Áudio:</label>
+                            <small>(Campo obrigatório)</small>
+
+                            <input type="file"
+                                   name="Faixas[@i].Audio"
+                                   accept="audio/*"
+                                   required>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <button type="button"
+                    id="botao-adicionar"
+                    class="botao-adicionar"
+                    onclick="adicionarFaixa()">
+                + Adicionar Faixa
+            </button>
+        </section>
+
+        <div class="acoes">
+            <a href="/Home/Index" class="botao-cancelar">
+                Cancelar
+            </a>
+
+            <button type="submit" class="botao-publicar">
+                Publicar
+            </button>
+        </div>
+
+    </form>
+</main>
+
+<template id="opcoes-generos">
+    <option value="">Selecione um gênero</option>
+
+    @foreach (var genero in Model.Generos)
+    {
+        <option value="@genero.IdGenero">@genero.Nome</option>
+    }
+</template>
+
+<script>
+    let contadorFaixas = @Model.Faixas.Count;
+
+    function adicionarFaixa() {
+        const lista = document.getElementById("lista-faixas");
+        const opcoesGeneros = document.getElementById("opcoes-generos").innerHTML;
+
+        const faixa = document.createElement("div");
+        faixa.className = "faixa";
+
+        faixa.innerHTML = `
+            <h4>Faixa ${contadorFaixas + 1}:</h4>
+
+            <div class="campo campo-nome-faixa">
+                <label>Nome:</label>
+                <small>(Campo obrigatório para álbum)</small>
+                <input type="text"
+                       name="Faixas[${contadorFaixas}].Nome"
+                       placeholder="Nome da música">
+            </div>
+
+            <div class="campo">
+                <label>Gênero:</label>
+                <small>(Campo obrigatório)</small>
+                <select name="Faixas[${contadorFaixas}].IdGenero" required>
+                    ${opcoesGeneros}
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Duração (em segundos):</label>
+                <small>(Campo obrigatório)</small>
+                <input type="number"
+                       name="Faixas[${contadorFaixas}].DuracaoSegundos"
+                       min="1"
+                       placeholder="Ex.: 210"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label>Áudio:</label>
+                <small>(Campo obrigatório)</small>
+                <input type="file"
+                       name="Faixas[${contadorFaixas}].Audio"
+                       accept="audio/*"
+                       required>
+            </div>
+        `;
+
+        lista.appendChild(faixa);
+        contadorFaixas++;
+    }
+
+    function atualizarTipo() {
+        const tipo = document.querySelector('input[name="TipoAlbum"]:checked')?.value;
+        const botao = document.getElementById("botao-adicionar");
+        const faixas = document.querySelectorAll(".faixa");
+
+        const single = tipo === "Single";
+
+        botao.style.display = single ? "none" : "inline-block";
+
+        if (single) {
+            faixas.forEach((faixa, indice) => {
+                if (indice > 0) {
+                    faixa.remove();
+                }
+            });
+        }
+
+        document.querySelectorAll(".campo-nome-faixa").forEach(campo => {
+            campo.style.display = single ? "none" : "block";
+            campo.querySelector("input").required = !single;
+        });
+
+        contadorFaixas = document.querySelectorAll(".faixa").length;
+    }
+
+    document.querySelectorAll('input[name="TipoAlbum"]').forEach(radio => {
+        radio.addEventListener("change", atualizarTipo);
+    });
+
+    atualizarTipo();
+</script>
