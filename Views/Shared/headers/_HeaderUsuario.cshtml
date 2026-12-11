@@ -1,0 +1,58 @@
+@using System.Security.Claims
+@{
+    // Pega os dados do usuário LOGADO (não da lista da tela)
+    var nomeUsuario = User.Identity?.Name ?? "";
+    var foto = User.FindFirst("FotoUrl")?.Value;
+
+    // Caso não tenha foto, gera as iniciais
+    var partesNome = nomeUsuario
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+    var iniciais = partesNome.Length >= 2
+        ? $"{partesNome[0][0]}{partesNome[^1][0]}".ToUpper()
+        : partesNome.Length == 1
+            ? partesNome[0].Substring(0, Math.Min(2, partesNome[0].Length)).ToUpper()
+            : "?";
+}
+
+<div class="header-logado">
+    <a href="#" class="container-link">
+        <img src="../../imgs/Logo.svg" alt="Logo do site">
+    </a>
+
+    <div class="navegacao">
+        <a href="#" class="container-link">
+            <img src="../../imgs/Inicio.svg" alt="icone de home">
+        </a>
+        <div class="area-busca">
+            <img src="../../imgs/Component.svg" alt="lupa que fica no campo de pesquisa">
+            <input type="text" placeholder="Eai? Ta afim de ouvir oque?">
+        </div>
+        <a href="#" class="container-link">
+            <img src="../../imgs/bussola.svg" alt="icone de bussula">
+        </a>
+        <a href="#" class="container-link">
+            <img src="../../imgs/Vector.svg" alt="icone de plalist">
+        </a>
+    </div>
+
+    <div class="info">
+        <div class="container-botao">
+            <a href="#" class="btn-planos">PLANOS</a>
+        </div>
+        <a href="#" class="container-link">
+            @if (!string.IsNullOrWhiteSpace(foto))
+            {
+                <img class="foto-perfil" src="@foto" alt="Foto de @nomeUsuario" />
+            }
+            else
+            {
+                <div class="foto-perfil-iniciais">@iniciais</div>
+            }
+        </a>
+        
+        <a href="#" class="container-link">
+            <img src="../../imgs/Config.svg" alt="icone de configuração">
+        </a>
+    </div>
+</div>
