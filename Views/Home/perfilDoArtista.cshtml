@@ -1,0 +1,549 @@
+@model MusicHub_2DT.ViewModels.PerfilDoArtistaViewModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Perfil do Artista";
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MusicHub - Perfil do Artista</title>
+    <link rel="stylesheet" href="~/styles/global.css">
+
+    <style>
+        :root {
+            --margem: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100%;
+            background: #000;
+            color: #fff;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        small {
+            color: #9a9a9a;
+            font-size: 13px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px var(--margem);
+            background: #000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container-link {
+            display: flex;
+            align-items: center;
+        }
+
+        .navegacao {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .area-busca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #1f1f1f;
+            padding: 8px 16px;
+            border-radius: 20px;
+            width: 340px;
+        }
+
+        .area-busca input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .btn-planos {
+            padding: 8px 18px;
+            border: 1px solid #fff;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        /* HERO (BANNER GENÉRICO COM DEGRADÊ SUAVE) */
+.perfil {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+    background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.85) 82%, #000000 100%),
+        radial-gradient(circle at 20% 25%, rgba(59, 79, 214, 0.35), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(120, 40, 140, 0.25), transparent 50%),
+        #0d0e14;
+}
+
+.perfil::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    background: linear-gradient(to bottom, transparent, #000000);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.perfil-conteudo {
+    position: absolute;
+    left: var(--margem);
+    right: var(--margem);
+    bottom: 30px;
+    display: flex;
+    align-items: flex-end;
+    gap: 36px;
+    z-index: 2;
+}
+
+        .avatar {
+            flex: none;
+            width: 230px;
+            height: 230px;
+            border: 4px solid #1a1a1a;
+            border-radius: 50%;
+            background: #1f1f1f center/cover no-repeat;
+        }
+
+        .handle-row {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            font-size: 18px;
+        }
+
+        .handle {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .verified {
+            color: #4c8dff;
+            font-size: 15px;
+        }
+
+        .listeners {
+            margin: 6px 0 14px;
+            color: #cfcfcf;
+            font-size: 15px;
+        }
+
+        .bio {
+            max-width: 620px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .bio a {
+            text-decoration: underline;
+        }
+
+        .redes-sociais {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .btn-seguir {
+            padding: 9px 28px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: #1f1f1f;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .social {
+            font-size: 20px;
+            color: #ddd;
+        }
+
+        /* CONTEÚDO */
+        .content {
+            width: 100%;
+            padding: 20px var(--margem) 80px;
+        }
+
+        .content section {
+            margin-top: 48px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .section-head a {
+            font-size: 14px;
+            color: #9a9a9a;
+            text-decoration: none;
+        }
+
+        /* POPULARES */
+        .tracks {
+            list-style: none;
+        }
+
+        .tracks li {
+            display: grid;
+            grid-template-columns: 40px 64px 1fr 220px 180px 80px;
+            align-items: center;
+            height: 78px;
+            font-size: 17px;
+        }
+
+        .track-num {
+            font-size: 18px;
+        }
+
+        .track-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 4px;
+            background-color: #1f1f1f;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .track-name {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-left: 6px;
+            font-weight: 600;
+        }
+
+        .track-plays {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .track-icons {
+            font-size: 18px;
+            letter-spacing: 22px;
+            color: #ddd;
+            text-align: right;
+        }
+
+        .track-time {
+            text-align: right;
+            color: #ddd;
+        }
+
+        /* ÁREA CENTRAL */
+        .media-sections {
+            width: 95%;
+            max-width: none;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .legenda {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        /* DISCOGRAFIA */
+        .albums {
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .albums .cover {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            background-color: #1f1f1f;
+            background-position: center;
+            background-size: cover;
+        }
+
+        /* SHOWS */
+        .shows {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px 40px;
+        }
+
+        .show {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .show h3 {
+            margin-bottom: 8px;
+            font-size: 22px;
+        }
+
+        .show p {
+            color: #d0d0d0;
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .star {
+            flex: none;
+            width: 110px;
+            height: 110px;
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #3b4fd6;
+            clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .star span {
+            font-size: 13px;
+        }
+
+        .star b {
+            font-size: 26px;
+        }
+
+        /* SOBRE (BANNER GENÉRICO) */
+        .about {
+            width: 90%;
+            height: 340px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+            border-radius: 10px;
+            border: 1px solid #222;
+            background:
+                radial-gradient(circle at 80% 30%, rgba(59, 79, 214, 0.28), transparent 60%),
+                linear-gradient(135deg, #161822 0%, #0d0d10 100%);
+        }
+
+        .about p {
+            max-width: 900px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <section class="perfil">
+            <div class="perfil-conteudo">
+
+                <div class="avatar"
+                     style="background-image: url('@(Model.Artista.FotoUrl ?? "/imgs/foto-perfil-Evanescense.svg")')">
+                </div>
+
+                <div class="hero-info">
+                    <div class="handle-row">
+                        <span class="handle">
+                            &#64;@Model.Artista.Nome
+                            <span class="verified">✔</span>
+                        </span>
+                    </div>
+
+                    <p class="listeners">Perfil de artista</p>
+
+                    <p class="bio">
+                        @Model.Artista.Biografia
+                    </p>
+
+                    <div class="redes-sociais">
+                        <button class="btn-seguir">Seguir</button>
+                        <span class="social">𝕏</span>
+                        <span class="social">♪</span>
+                        <span class="social">P</span>
+                        <span class="social">◎</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <main class="content">
+
+            <section>
+                <h2>Populares</h2>
+
+                <ol class="tracks">
+
+                    @{
+                        int numeroMusica = 1;
+                    }
+
+                    @foreach (var musica in Model.Musicas.OrderBy(m => m.NumeroFaixa ?? int.MaxValue))
+                    {
+                        <li>
+                            <span class="track-num">@numeroMusica</span>
+
+                            <span class="track-thumb"
+                                  style="background-image: url('@(musica.CapaUrl ?? "/imgs/capa-album-fallen.svg")')">
+                            </span>
+
+                            <span class="track-name">
+                                @musica.Titulo
+                                <small>@Model.Artista.Nome</small>
+                            </span>
+
+                            <span class="track-plays"></span>
+
+                            <span class="track-icons">▤ ♡ ⤴</span>
+
+                            <span class="track-time">
+                                @TimeSpan.FromSeconds(musica.DuracaoSegundos).ToString(@"m\:ss")
+                            </span>
+                        </li>
+
+                        numeroMusica++;
+                    }
+
+                </ol>
+            </section>
+
+            <div class="media-sections">
+                <section>
+                    <div class="section-head">
+                        <h2>Discografia</h2>
+                        <a href="#">Ver mais</a>
+                    </div>
+
+                    <div class="grid albums">
+
+                        @foreach (var album in Model.Albuns)
+                        {
+                            <div>
+                                <div class="cover"
+                                     style="background-image: url('@(album.CapaUrl ?? "/imgs/capa-album-fallen.svg")')">
+                                </div>
+
+                                <div class="legenda">
+                                    @album.Nome
+
+                                    <small>
+                                        @(album.DataLancamento?.Year.ToString() ?? "Data não informada")
+                                    </small>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </section>
+            </div>
+
+            <section>
+                <div class="section-head">
+                    <h2>Shows</h2>
+                    <small></small>
+                </div>
+
+                <div class="shows">
+                    <article class="show">
+                        <div class="star"><span>set</span><b>8</b></div>
+                        <div>
+                            <h3>Leeds</h3>
+                            <p>@Model.Artista.Nome, Poppy e K.Flay<br>qui., 8 de set. 18:00<br>Leeds First Direct Bank Arena, Leeds, GB</p>
+                        </div>
+                    </article>
+
+                    <article class="show">
+                        <div class="star"><span>set</span><b>10</b></div>
+                        <div>
+                            <h3>Manchester</h3>
+                            <p>@Model.Artista.Nome, Poppy e K.Flay<br>qui., 10 de set. 18:30<br>Co-op Live</p>
+                        </div>
+                    </article>
+
+                    <article class="show">
+                        <div class="star"><span>set</span><b>11</b></div>
+                        <div>
+                            <h3>Birmingham</h3>
+                            <p>@Model.Artista.Nome, Poppy e K.Flay<br>sex., 11 de set. 18:00<br>Utilita Arena Birmingham</p>
+                        </div>
+                    </article>
+
+                    <article class="show">
+                        <div class="star"><span>set</span><b>13</b></div>
+                        <div>
+                            <h3>London</h3>
+                            <p>@Model.Artista.Nome, Poppy e K.Flay<br>dom., 13 de set. 18:00<br>The O2</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Sobre</h2>
+
+                <div class="about">
+                    <p>
+                        @Model.Artista.Biografia
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>

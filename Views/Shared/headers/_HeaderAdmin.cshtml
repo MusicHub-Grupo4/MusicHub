@@ -1,0 +1,57 @@
+@using System.Security.Claims
+@{
+    // Pega os dados do usuário LOGADO (não da lista da tela)
+    var nomeUsuario = User.Identity?.Name ?? "";
+    var foto = User.FindFirst("FotoUrl")?.Value;
+
+    // Caso não tenha foto, gera as iniciais
+    var partesNome = nomeUsuario
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+    var iniciais = partesNome.Length >= 2
+        ? $"{partesNome[0][0]}{partesNome[^1][0]}".ToUpper()
+        : partesNome.Length == 1
+            ? partesNome[0].Substring(0, Math.Min(2, partesNome[0].Length)).ToUpper()
+            : "?";
+}
+
+
+<a asp-controller="Explorar" asp-action="Index">
+    <img src="../../imgs/Logo.svg" alt="MusicHub Logo">
+</a>
+
+
+<nav class="barra-centro">
+    <a asp-controller="Explorar" asp-action="Index">
+        <img src="~/imgs/inicio.svg" alt="Início" />
+    </a>
+
+    <div class="barra-busca">
+        <img src="~/imgs/icone-lupa.svg" alt="" />
+        <input type="text" placeholder="Eai? Ta afim de ouvir oque?" />
+    </div>
+
+    <a href="#"><img src="~/imgs/icone-playlists.svg" alt="Biblioteca" /></a>
+
+    @if (User.IsInRole("Administrador"))
+    {
+        <a asp-controller="Usuario" asp-action="Listagem">
+            <img src="~/imgs/usuarios.svg" alt="Usuários" />
+        </a>
+    }
+</nav>
+
+<div class="barra-direita">
+    <a href="#" class="container-link">
+        @if (!string.IsNullOrWhiteSpace(foto))
+        {
+            <img class="foto-perfil" src="@foto" alt="Foto de @nomeUsuario" />
+        }
+        else
+        {
+            <div class="foto-perfil-iniciais">@iniciais</div>
+        }
+    </a>
+
+    <a href="#"><img src="~/imgs/config.svg" alt="Configurações" /></a>
+</div>

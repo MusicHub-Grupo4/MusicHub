@@ -32,7 +32,12 @@ public class LoginController : Controller
     {
         if (User.Identity?.IsAuthenticated == true)
         {
-            return RedirectToAction("Index", "Home");
+            if (User.IsInRole("Administrador"))
+            {
+                return RedirectToAction("Listagem", "Usuario");
+            }
+
+            return RedirectToAction("Index", "Plano");
         }
 
         // Guarda a página que o usuário tentou abrir antes de logar
@@ -90,14 +95,15 @@ public class LoginController : Controller
         {
             2 => "Administrador",
             1 => "Artista",
-            _ => "Usuario"
+            0 => "Usuario"
         };
 
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.NameIdentifier, usuario.IdUsuario.ToString()),
             new Claim(ClaimTypes.Name, usuario.Nome),
-            new Claim(ClaimTypes.Role, perfil)
+            new Claim(ClaimTypes.Role, perfil),
+            new Claim("FotoUrl", usuario.FotoUrl ?? "")
         };
 
         var identidade = new ClaimsIdentity(
@@ -107,13 +113,13 @@ public class LoginController : Controller
             CookieAuthenticationDefaults.AuthenticationScheme,
             new ClaimsPrincipal(identidade));
 
-        // Volta para a página que ele queria; senão, vai para a Home
-        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+        // Redireciona conforme o perfil do usuário
+        if (perfil == "Administrador")
         {
-            return LocalRedirect(returnUrl);
+            return RedirectToAction("Listagem", "Usuario");
         }
 
-        return RedirectToAction("Index", "Home");
+         return RedirectToAction("Index", "Explorar");
     }
 
     // =========================================
