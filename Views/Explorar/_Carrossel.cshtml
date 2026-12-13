@@ -10,14 +10,15 @@
     else
     {
         <div class="carrossel" data-carrossel>
-            <button type="button" class="carrossel-seta carrossel-seta--esq" aria-label="Anterior" data-seta="-1">&#8249;</button>
+            <button type="button" class="carrossel-seta carrossel-seta--esq" aria-label="Anterior"
+                    data-seta="-1">&#8249;</button>
 
             <ul class="carrossel-pista" tabindex="0">
                 @foreach (var item in Model.Cartoes)
                 {
                     <li class="cartao cartao--@Model.Formato">
                         @* TROCAR: href="#" pelo link da tela de detalhes quando ela existir *@
-                        <a href="#" data-id="@item.Id">
+                        <a asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-id="@item.Id">
                             <span class="cartao-capa">
                                 <img src="@(string.IsNullOrWhiteSpace(item.ImagemUrl) ? "/img/capa-padrao.png" : item.ImagemUrl)"
                                      alt="" loading="lazy" />
@@ -32,7 +33,8 @@
                 }
             </ul>
 
-            <button type="button" class="carrossel-seta carrossel-seta--dir" aria-label="Próximo" data-seta="1">&#8250;</button>
+            <button type="button" class="carrossel-seta carrossel-seta--dir" aria-label="Próximo"
+                    data-seta="1">&#8250;</button>
         </div>
     }
 </section>

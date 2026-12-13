@@ -17,6 +17,8 @@
         {
             Titulo = "Músicas novas",
             Formato = "album",
+            Controller = "null",
+            Action = "null",
             Cartoes = Model.Musicas
         })
 
@@ -24,6 +26,8 @@
         {
             Titulo = "Playlists",
             Formato = "cd",
+            Controller = "null",
+            Action = "null",
             Cartoes = Model.Playlists
         })
 
@@ -31,7 +35,18 @@
         {
             Titulo = "Álbuns",
             Formato = "album",
+            Controller = "null",
+            Action = "null",
             Cartoes = Model.Albuns
+        })
+
+        @await Html.PartialAsync("_Carrossel", new MusicHub_2DT.ViewModel.CarrosselViewModel
+        {
+            Titulo = "Artistas",
+            Formato = "artista",
+            Controller = "PerfilDoArtista",
+            Action = "Index",
+            Cartoes = Model.Artistas
         })
     </div>
 </main>

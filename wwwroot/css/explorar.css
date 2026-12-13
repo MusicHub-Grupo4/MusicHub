@@ -137,6 +137,15 @@
 .cartao--album .cartao-capa { border-radius: 10px; }
 .cartao--album a:hover .cartao-capa { outline: 2px solid var(--mh-azul); }
 
+/* foto artista */
+.cartao--artista .cartao-capa {
+    border-radius: 50%;
+    border: 3px solid #fff;
+}
+
+.cartao--artista .cartao-titulo { text-align: center; font-size: 20px; font-weight: 600; }
+.cartao--artista a:hover .cartao-capa { border-color: var(--mh-azul); }
+
 /* playlist: "cd" redondo com furo no meio */
 .cartao--cd .cartao-capa {
     border-radius: 50%;
