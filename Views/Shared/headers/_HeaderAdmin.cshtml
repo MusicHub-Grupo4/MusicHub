@@ -22,13 +22,15 @@
 
 
 <nav class="barra-centro">
-    <a asp-controller="Explorar" asp-action="Index">
-        <img src="~/imgs/inicio.svg" alt="Início" />
-    </a>
+    <nav class="barra-centro">
+        <a asp-controller="Explorar" asp-action="Index">
+            <img src="~/imgs/inicio.svg" alt="Início" />
+        </a>
 
-    <div class="barra-busca">
-        <img src="~/imgs/icone-lupa.svg" alt="" />
-        <input type="text" placeholder="Eai? Ta afim de ouvir oque?" />
+    <form asp-controller="Explorar" asp-action="Pesquisar" method="get" class="barra-busca">
+        <input type="text" name="termo" value="@Context.Request.Query["termo"]" placeholder="Eai? Ta afim de ouvir oque"
+               required />
+    </form>
     </div>
 
     @* <a href="#"><img src="~/imgs/icone-playlists.svg" alt="Biblioteca" /></a> *@

@@ -1,0 +1,89 @@
+@model MusicHub_2DT.ViewModels.PesquisaViewModel
+@using MusicHub_2DT.ViewModel
+
+@{
+    ViewData["Title"] = $"Pesquisa: {Model.TermoPesquisado}";
+
+    var cartoesMusicas = Model.Musicas.Select(m => new CartaoViewModel
+    {
+        Id = m.IdMusica,
+        Titulo = m.Titulo,
+        Subtitulo = m.Album != null ? $"{m.IdUsuarioNavigation.Nome} • {m.Album.Nome}" : m.IdUsuarioNavigation.Nome,
+        ImagemUrl = !string.IsNullOrEmpty(m.CapaUrl) ? m.CapaUrl : m.Album?.CapaUrl
+    }).ToList();
+
+    var cartoesAlbuns = Model.Albuns.Select(a => new CartaoViewModel
+    {
+        Id = a.IdAlbum,
+        Titulo = a.Nome,
+        Subtitulo = a.IdUsuarioNavigation.Nome,
+        ImagemUrl = a.CapaUrl
+    }).ToList();
+
+    var cartoesArtistas = Model.Artistas.Select(u => new CartaoViewModel
+    {
+        Id = u.IdUsuario,
+        Titulo = u.Nome,
+        ImagemUrl = u.FotoUrl
+    }).ToList();
+}
+
+<link rel="stylesheet" href="~/css/explorar.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/Pesquisar.css" asp-append-version="true" />
+
+<main class="explorar">
+    <header class="explorar-banner">
+        <h1 class="explorar-titulo">RESULTADOS PARA <span class="pesquisa-termo">"@Model.TermoPesquisado"</span></h1>
+    </header>
+
+    <div class="explorar-conteudo">
+        @if (!cartoesMusicas.Any() && !cartoesAlbuns.Any() && !cartoesArtistas.Any())
+        {
+            <section class="secao">
+                <p class="secao-vazia">
+                    Nenhum artista, música ou álbum encontrado para <strong>"@Model.TermoPesquisado"</strong>.
+                </p>
+            </section>
+        }
+        else
+        {
+            @if (cartoesArtistas.Any())
+            {
+                @await Html.PartialAsync("_Carrossel", new CarrosselViewModel
+                {
+                    Titulo = "Artistas",
+                    Formato = "artista",
+                    Controller = "PerfilDoArtista",
+                    Action = "Index",
+                    Cartoes = cartoesArtistas
+                })
+            }
+            
+            @if (cartoesMusicas.Any())
+            {
+                @await Html.PartialAsync("_Carrossel", new CarrosselViewModel
+                {
+                    Titulo = "Músicas",
+                    Formato = "album",
+                    Controller = "null",
+                    Action = "null",
+                    Cartoes = cartoesMusicas
+                })
+            }
+
+            @if (cartoesAlbuns.Any())
+            {
+                @await Html.PartialAsync("_Carrossel", new CarrosselViewModel
+                {
+                    Titulo = "Álbuns",
+                    Formato = "album",
+                    Controller = "null",
+                    Action = "null",
+                    Cartoes = cartoesAlbuns
+                })
+            }
+        }
+    </div>
+</main>
+
+<script src="~/js/explorar.js" asp-append-version="true"></script>
