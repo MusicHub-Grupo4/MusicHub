@@ -51,6 +51,19 @@ namespace MusicHub_2DT.Controllers
                         Titulo = a.Nome,
                         ImagemUrl = a.CapaUrl
                     })
+                    .ToListAsync(),
+
+
+                    Artistas = await _context.Usuario
+                    .Where(a => a.NivelAcesso == 1)
+                    .OrderByDescending(a => a.IdUsuario)
+                    .Take(12)
+                    .Select(a => new CartaoViewModel
+                    {
+                        Id = a.IdUsuario,
+                        Titulo = a.Nome,
+                        ImagemUrl = a.FotoUrl
+                    })
                     .ToListAsync()
             };
 

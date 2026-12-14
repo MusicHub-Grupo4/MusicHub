@@ -15,9 +15,11 @@ public class HomeController : Controller
                 return RedirectToAction("Listagem", "Usuario");
             }
 
-            return RedirectToAction("Index", "Plano");
+            // Tanto Artista quanto Usuario comum seguem para a mesma tela padrão
+            return RedirectToAction("Index", "Explorar");
         }
 
+        // Visitante deslogado vê a Home pública
         return View();
     }
     public IActionResult Planos()

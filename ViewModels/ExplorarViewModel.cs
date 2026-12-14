@@ -15,6 +15,7 @@ namespace MusicHub_2DT.ViewModel
         public List<CartaoViewModel> Musicas { get; set; } = new();
         public List<CartaoViewModel> Playlists { get; set; } = new();
         public List<CartaoViewModel> Albuns { get; set; } = new();
+        public List<CartaoViewModel> Artistas { get; set; } = new();
     }
 
     // Dados de uma faixa (carrossel) — usado pela partial _Carrossel
@@ -22,6 +23,9 @@ namespace MusicHub_2DT.ViewModel
     {
         public string Titulo { get; set; } = "";
         public string Formato { get; set; } = "album"; // "album" (quadrado) ou "cd" (redondo)
+
+        public string? Controller { get; set; }
+        public string? Action { get; set; }
         public List<CartaoViewModel> Cartoes { get; set; } = new();
     }
 }
