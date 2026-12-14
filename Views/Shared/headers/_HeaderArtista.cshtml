@@ -1,13 +1,14 @@
+
 @using System.Security.Claims
-@using System.Security.Claims
+
 @{
-    // Pega os dados do usuário LOGADO (não da lista da tela)
     var nomeUsuario = User.Identity?.Name ?? "";
     var foto = User.FindFirst("FotoUrl")?.Value;
 
-    // Caso não tenha foto, gera as iniciais
-    var partesNome = nomeUsuario
-        .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    var partesNome = nomeUsuario.Split(
+        ' ',
+        StringSplitOptions.RemoveEmptyEntries
+    );
 
     var iniciais = partesNome.Length >= 2
         ? $"{partesNome[0][0]}{partesNome[^1][0]}".ToUpper()
@@ -16,53 +17,67 @@
             : "?";
 }
 
+<div class="barra-superior">
 
-<a asp-controller="Explorar" asp-action="Index">
-    <img src="../../imgs/Logo.svg" alt="MusicHub Logo">
-</a>
+    <a asp-controller="Explorar"
+       asp-action="Index"
+       class="barra-logo">
+        <img src="~/imgs/Logo.svg" alt="MusicHub Logo">
+    </a>
 
-
-<nav class="barra-centro">
     <nav class="barra-centro">
+
         <a asp-controller="Explorar" asp-action="Index">
             <img src="~/imgs/inicio.svg" alt="Início" />
         </a>
 
-    <form asp-controller="Explorar" asp-action="Pesquisar" method="get" class="barra-busca">
-        <input type="text" name="termo" value="@Context.Request.Query["termo"]" placeholder="Eai? Ta afim de ouvir oque"
-               required />
-    </form>
+        <form asp-controller="Explorar"
+              asp-action="Pesquisar"
+              method="get"
+              class="barra-busca">
+
+            <input type="text"
+                   name="termo"
+                   value="@Context.Request.Query["termo"]"
+                   placeholder="Eai? Ta afim de ouvir o que"
+                   required />
+        </form>
+
+    </nav>
+
+    <div class="barra-direita">
+
+        <a asp-controller="Perfil"
+           asp-action="Index"
+           class="container-link"
+           title="Meu perfil">
+
+            @if (!string.IsNullOrWhiteSpace(foto))
+            {
+                <img class="foto-perfil"
+                     src="@foto"
+                     alt="Foto de @nomeUsuario" />
+            }
+            else
+            {
+                <div class="foto-perfil-iniciais">@iniciais</div>
+            }
+
+        </a>
+
+        <a asp-controller="Perfil"
+           asp-action="Configuracao"
+           title="Configurações">
+            <img src="~/imgs/ConfiguracaoIcon.svg"
+                 alt="Configurações" />
+        </a>
+
+        <form asp-controller="Login" asp-action="Sair" method="post">
+            <button type="submit" class="botao-sair">
+                Sair
+            </button>
+        </form>
+
     </div>
 
-    @* <a href="#"><img src="~/imgs/icone-playlists.svg" alt="Biblioteca" /></a> *@
-
-    @* @if (User.IsInRole("Administrador"))
-    {
-        <a asp-controller="Usuario" asp-action="Listagem">
-            <img src="~/imgs/usuarios.svg" alt="Usuários" />
-        </a>
-    } *@
-</nav>
-
-<div class="barra-direita">
-    <a asp-controller="Perfil" asp-action="Index" class="container-link" title="Meu perfil">
-    @if (!string.IsNullOrWhiteSpace(foto))
-    {
-        <img class="foto-perfil" src="@foto" alt="Foto de @nomeUsuario" />
-    }
-    else
-    {
-        <div class="foto-perfil-iniciais">@iniciais</div>
-    }
-</a>
-
-    <a asp-controller="Perfil" asp-action="Configuracao" title="Configurações">
-        <img src="~/imgs/ConfiguracaoIcon.svg" alt="Configurações" />
-    </a>
-
-    <form asp-controller="Login" asp-action="Sair" method="post">
-        <button type="submit" class="botao-sair">
-            Sair
-        </button>
-    </form>
 </div>
