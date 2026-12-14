@@ -1,0 +1,143 @@
+.player-musichub {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 90px;
+    background: #101827;
+    border-top: 1px solid #26364d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 28px;
+    box-sizing: border-box;
+    z-index: 9999;
+    color: white;
+    gap: 25px;
+    font-family: Arial, sans-serif;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 25%;
+    min-width: 0;
+}
+
+.player-info img {
+    width: 55px;
+    height: 55px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.player-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+}
+
+.player-texto strong,
+.player-texto span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.player-texto span {
+    color: #9caac0;
+    font-size: 13px;
+}
+
+.player-controles {
+    flex: 1;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-botoes {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.player-botoes button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.player-botoes button:hover {
+    color: #60a5fa;
+}
+
+#btnPlay {
+    background: #60a5fa;
+    color: #101827;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+}
+
+.player-progresso {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: #b8c4d5;
+}
+
+.player-progresso input {
+    flex: 1;
+    cursor: pointer;
+    accent-color: #60a5fa;
+}
+
+.player-volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 18%;
+    justify-content: flex-end;
+}
+
+.player-volume input {
+    width: 90px;
+    accent-color: #60a5fa;
+}
+
+body {
+    padding-bottom: 110px;
+}
+
+@media (max-width: 650px) {
+    .player-musichub {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .player-info {
+        width: 40%;
+    }
+
+    .player-info img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .player-volume {
+        display: none;
+    }
+
+    .player-controles {
+        min-width: 0;
+    }
+}

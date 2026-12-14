@@ -1,23 +1,27 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/imgs/musichub-icone.svg" asp-append-version="true" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - MusicHub_2DT</title>
 
-    <link rel="stylesheet" href="~/css/global.css">
-  
-    @* <link rel="stylesheet" href="~/MusicHub_2DT.styles.css" asp-append-version="true" /> *@
+    <link rel="stylesheet" href="~/css/global.css" />
 
-    @* <link rel="stylesheet" href="~/css/barra-superior.css" asp-append-version="true" /> *@
- 
-    @* Permite adicionar conteúdos específicos de cada View ao layout *@
+    @* CSS do player: somente nas telas autorizadas *@
+    @if (ViewData["MostrarPlayer"] as bool? == true)
+    {
+        <link rel="stylesheet" href="~/css/player.css" asp-append-version="true" />
+    }
+
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body>
-    <header> 
+
+    <header>
         @if (User.IsInRole("Administrador"))
         {
             <partial name="Headers/_HeaderAdmin" />
@@ -35,10 +39,74 @@
             <partial name="Headers/_HeaderDeslogado" />
         }
     </header>
-    
+
     @RenderBody()
 
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
+    @* PLAYER GLOBAL DO MUSICHUB *@
+    @if (ViewData["MostrarPlayer"] as bool? == true)
+    {
+        <div class="player-musichub" id="playerMusicHub">
 
+            <audio id="audioMusicHub"></audio>
+
+            <div class="player-info">
+                <img id="playerCapa"
+                     src="/imgs/capa-padrao.png"
+                     alt="Capa da música">
+
+                <div class="player-texto">
+                    <strong id="playerTitulo">Nenhuma música selecionada</strong>
+                    <span id="playerArtista">MusicHub</span>
+                </div>
+            </div>
+
+            <div class="player-controles">
+
+                <div class="player-botoes">
+                    <button type="button" id="btnAnterior" title="Anterior">⏮</button>
+
+                    <button type="button" id="btnPlay" title="Reproduzir">
+                        <span id="iconePlay">▶</span>
+                    </button>
+
+                    <button type="button" id="btnProxima" title="Próxima">⏭</button>
+                </div>
+
+                <div class="player-progresso">
+                    <span id="tempoAtual">0:00</span>
+
+                    <input type="range"
+                           id="barraProgresso"
+                           min="0"
+                           max="100"
+                           value="0">
+
+                    <span id="duracaoMusica">0:00</span>
+                </div>
+
+            </div>
+
+            <div class="player-volume">
+                <span>🔊</span>
+
+                <input type="range"
+                       id="controleVolume"
+                       min="0"
+                       max="1"
+                       step="0.01"
+                       value="0.7">
+            </div>
+
+        </div>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    @* JAVASCRIPT DO PLAYER: somente nas telas autorizadas *@
+    @if (ViewData["MostrarPlayer"] as bool? == true)
+    {
+        <script src="~/js/player.js" asp-append-version="true"></script>
+    }
+
+</body>
 </html>

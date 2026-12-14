@@ -1,3 +1,4 @@
+
 @model MusicHub_2DT.ViewModel.CarrosselViewModel
 
 <section class="secao">
@@ -10,30 +11,72 @@
     else
     {
         <div class="carrossel" data-carrossel>
-            <button type="button" class="carrossel-seta carrossel-seta--esq" aria-label="Anterior"
+            <button type="button"
+                    class="carrossel-seta carrossel-seta--esq"
+                    aria-label="Anterior"
                     data-seta="-1">&#8249;</button>
 
             <ul class="carrossel-pista" tabindex="0">
                 @foreach (var item in Model.Cartoes)
                 {
                     <li class="cartao cartao--@Model.Formato">
-                        @* TROCAR: href="#" pelo link da tela de detalhes quando ela existir *@
-                        <a asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-id="@item.Id">
-                            <span class="cartao-capa">
-                                <img src="@(string.IsNullOrWhiteSpace(item.ImagemUrl) ? "/imgs/capa-padrao.png" : item.ImagemUrl)"
-                                     alt="" loading="lazy" />
-                            </span>
-                            <span class="cartao-titulo">@item.Titulo</span>
-                            @if (!string.IsNullOrWhiteSpace(item.Subtitulo))
-                            {
-                                <span class="cartao-sub">@item.Subtitulo</span>
-                            }
-                        </a>
+
+                        @if (Model.Formato == "musica")
+                        {
+                            <button type="button"
+                                    class="cartao-musica"
+                                    data-audio-url="@item.ArquivoAudioUrl"
+                                    data-titulo="@item.Titulo"
+                                    data-artista="@item.Subtitulo"
+                                    data-capa="@item.ImagemUrl">
+
+                                <span class="cartao-capa">
+                                    <img src="@(string.IsNullOrWhiteSpace(item.ImagemUrl)
+                                        ? "/imgs/capa-padrao.png"
+                                        : item.ImagemUrl)"
+                                         alt=""
+                                         loading="lazy" />
+
+                                    <span class="cartao-play">▶</span>
+                                </span>
+
+                                <span class="cartao-titulo">@item.Titulo</span>
+
+                                @if (!string.IsNullOrWhiteSpace(item.Subtitulo))
+                                {
+                                    <span class="cartao-sub">@item.Subtitulo</span>
+                                }
+                            </button>
+                        }
+                        else
+                        {
+                            <a asp-controller="@Model.Controller"
+                               asp-action="@Model.Action"
+                               asp-route-id="@item.Id">
+
+                                <span class="cartao-capa">
+                                    <img src="@(string.IsNullOrWhiteSpace(item.ImagemUrl)
+                                        ? "/imgs/capa-padrao.png"
+                                        : item.ImagemUrl)"
+                                         alt=""
+                                         loading="lazy" />
+                                </span>
+
+                                <span class="cartao-titulo">@item.Titulo</span>
+
+                                @if (!string.IsNullOrWhiteSpace(item.Subtitulo))
+                                {
+                                    <span class="cartao-sub">@item.Subtitulo</span>
+                                }
+                            </a>
+                        }
                     </li>
                 }
             </ul>
 
-            <button type="button" class="carrossel-seta carrossel-seta--dir" aria-label="Próximo"
+            <button type="button"
+                    class="carrossel-seta carrossel-seta--dir"
+                    aria-label="Próximo"
                     data-seta="1">&#8250;</button>
         </div>
     }

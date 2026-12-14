@@ -245,3 +245,44 @@
     border-color: #5e92db;
     box-shadow: 0 5px 18px rgba(94, 146, 219, 0.35);
 }
+
+
+.cartao-musica {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.cartao-musica .cartao-capa {
+    position: relative;
+    display: block;
+}
+
+.cartao-play {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #60a5fa;
+    color: #101827;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: 0.2s ease;
+}
+
+.cartao-musica:hover .cartao-play {
+    opacity: 1;
+    transform: translateY(0);
+}
