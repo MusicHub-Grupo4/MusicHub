@@ -1,6 +1,6 @@
 
-@{
-    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+@* @{ *@
+    @* var controller = ViewContext.RouteData.Values["controller"]?.ToString();
 
     bool inicioAtivo = controller == "Home";
     bool playlistsAtivo = controller == "Playlist";
@@ -82,14 +82,14 @@
             CADASTRAR
         </a>
 
-    </div>
+    </div> *@
 
-</header>
-        @* <a asp-controller="Home" asp-action="Index">
+@* </header> *@
+        <a asp-controller="Home" asp-action="Index">
         <img src="../../imgs/Logo.svg" alt="MusicHub Logo">
         </a>
         <nav class="btns" aria-label="Navegação principal">
             <a asp-controller="Home" asp-action="Planos"class="btn-planos-head">PLANOS</a>
             <a asp-controller="Login" asp-action="Index" class="btn-outline">LOGIN</a>
             <a asp-controller="Usuario" asp-action="Cadastrar" class="btn-primary">CADASTRAR</a>
-        </nav> *@
+        </nav>

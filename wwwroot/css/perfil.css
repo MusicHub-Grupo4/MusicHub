@@ -1,0 +1,142 @@
+/* PERFIL PÚBLICO (complementa o configuracao.css) */
+
+/* =========================================
+   AÇÕES NA CAPA E SELO PREMIUM
+   ========================================= */
+
+.perfil-publico .acoes-capa {
+    position: absolute;
+    right: 25px;
+    bottom: 15px;
+    display: flex;
+    gap: 12px;
+}
+
+.perfil-publico .acoes-capa .lapis {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1em;
+    text-decoration: none;
+}
+
+.perfil-publico .selo {
+    position: absolute;
+    right: 6%;
+    bottom: 6%;
+    width: 15%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--destaque);
+}
+
+/* =========================================
+   BIO E MÚSICA
+   ========================================= */
+
+.perfil-publico .bio {
+    grid-column: 1;
+    height: auto;
+    padding: 0;
+    background: none;
+    color: #ddd;
+    font-size: 1.3em;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.perfil-publico .musica-redes {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* =========================================
+   LISTAS DE PLAYLISTS
+   ========================================= */
+
+.perfil-publico .itens {
+    flex-wrap: nowrap;
+    gap: 22px;
+    padding-bottom: 10px;
+    overflow-x: auto;
+}
+
+.perfil-publico .item {
+    flex: none;
+    width: 110px;
+    color: #fff;
+    font-size: 0.85em;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.perfil-publico .item img {
+    display: block;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background-color: #1a1a1a;
+    object-fit: cover;
+}
+
+.perfil-publico .item span,
+.perfil-publico .item small {
+    display: block;
+}
+
+.perfil-publico .item small {
+    margin-top: 3px;
+    color: #ccc;
+    font-size: 0.8em;
+    font-weight: 400;
+}
+
+/* =========================================
+   TELA DE ESCOLHA DE PLAYLISTS
+   ========================================= */
+
+.escolher {
+    padding-top: 40px;
+}
+
+.escolher .itens {
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.escolher .itens .item {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Esconde o checkbox padrão */
+.escolher .itens .item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Bolinha indicadora (Vermelho = desmarcado | Azul = marcado) */
+.escolher .itens .item .indicador-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #e63946;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    z-index: 2;
+}
+
+.escolher .itens .item input[type="checkbox"]:checked + .indicador-check {
+    background-color: #1e90ff;
+}
+
+.escolher .itens .item:hover .indicador-check {
+    transform: scale(1.12);
+}

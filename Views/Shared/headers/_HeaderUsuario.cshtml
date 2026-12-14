@@ -16,28 +16,35 @@
 }
 
 
-    <a asp-controller="Explorar" asp-action="Index">
-        <img src="../../imgs/Logo.svg" alt="MusicHub Logo">
-    </a>
+<a asp-controller="Explorar" asp-action="Index">
+    <img src="../../imgs/Logo.svg" alt="MusicHub Logo">
+</a>
 
-    <div class="navegacao">
+<div class="navegacao">
+    
+    <nav class="barra-centro">
         <a asp-controller="Explorar" asp-action="Index">
             <img src="~/imgs/inicio.svg" alt="Início" />
         </a>
-        <div class="area-busca">
-            <img src="../../imgs/Component.svg" alt="lupa que fica no campo de pesquisa">
-            <input type="text" placeholder="Eai? Ta afim de ouvir oque?">
+
+        <div class="barra-busca">
+            <img src="~/imgs/icone-lupa.svg" alt="" />
+            <input type="text" placeholder="Eai? Ta afim de ouvir oque?" />
         </div>
-        <a href="#" class="container-link">
-            <img src="../../imgs/Vector.svg" alt="icone de plalist">
-        </a>
+        @* <a href="#" class="container-link">
+        <img src="../../imgs/Vector.svg" alt="icone de plalist">
+    </a> *@
     </div>
 
-    <div class="info">
-        <div class="container-botao">
-            <a asp-controller="Home" asp-action="Planos" class="btn-planos">PLANOS</a>
-        </div>
-        <a href="#" class="container-link">
+    <div class="barra-direita">
+        @if (User.HasClaim("IdPlano", "0"))
+        {
+            <div class="container-botao">
+                <a asp-controller="Home" asp-action="Planos" class="btn-planos">PLANOS</a>
+            </div>
+        }
+        
+        <a asp-controller="Perfil" asp-action="Index" class="container-link" title="Meu perfil">
             @if (!string.IsNullOrWhiteSpace(foto))
             {
                 <img class="foto-perfil" src="@foto" alt="Foto de @nomeUsuario" />
@@ -48,7 +55,13 @@
             }
         </a>
         
-        <a href="#" class="container-link">
-            <img src="../../imgs/Config.svg" alt="icone de configuração">
+        <a asp-controller="Perfil" asp-action="Configuracao" title="Configurações">
+            <img src="~/imgs/ConfiguracaoIcon.svg" alt="Configurações" />
         </a>
+
+        <form asp-controller="Login" asp-action="Sair" method="post">
+            <button type="submit" class="botao-sair">
+                Sair
+            </button>
+        </form>
     </div>

@@ -6,24 +6,37 @@
     --mh-gap: 40px;
 }
 
+/* Fundo geral da página */
 .explorar {
-    background: #000;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.80)
+        ),
+        url('/imgs/fundo-explorar.png') center center / cover no-repeat fixed;
+
     color: #fff;
     min-height: 100vh;
-    padding-bottom: 120px;  /* espaço para a barra do player */
+    padding-bottom: 120px;
 }
 
-/* ---------- Banner ---------- */
+/* Banner superior */
+
+/* Banner com degradê preto para transparente */
 .explorar-banner {
     position: relative;
     height: 240px;
     padding: 0 97px;
     display: flex;
     align-items: center;
-    background:
-        linear-gradient(to bottom, rgba(0,0,0,.2), #000),
-        url('/img/explorar-banner.png') center / cover no-repeat,
-        #0b1a33;
+
+    background: linear-gradient(
+        to bottom,
+        #000 0%,
+        rgba(0, 0, 0, 0.85) 35%,
+        rgba(0, 0, 0, 0.45) 70%,
+        transparent 100%
+    );
 }
 
 .explorar-titulo {
@@ -31,6 +44,14 @@
     font-size: 50px;
     font-weight: 700;
 }
+
+
+.explorar-titulo {
+    margin: 0;
+    font-size: 50px;
+    font-weight: 700;
+}
+
 
 /* ---------- Seções ---------- */
 .explorar-conteudo {
@@ -175,4 +196,52 @@
 
 @media (prefers-reduced-motion: reduce) {
     .carrossel-pista { scroll-behavior: auto; }
+}
+
+
+
+/* =====================================
+   HOVER DAS CAPAS - SEM CORTES
+===================================== */
+
+.cartao-capa {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Remove a ampliação das imagens */
+.cartao-capa img {
+    transition: none;
+    transform: none;
+}
+
+/* Efeito suave sem aumentar a capa */
+.cartao a:hover .cartao-capa {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 18px rgba(94, 146, 219, 0.30);
+}
+
+/* Título fica azul */
+.cartao-titulo {
+    transition: color 0.25s ease;
+}
+
+.cartao a:hover .cartao-titulo {
+    color: #5e92db;
+}
+
+/* CDs */
+.cartao--cd a:hover .cartao-capa {
+    transform: translateY(-4px);
+    border-color: #5e92db;
+    box-shadow: 0 5px 18px rgba(94, 146, 219, 0.35);
+}
+
+/* Artistas */
+.cartao--artista a:hover .cartao-capa {
+    transform: translateY(-4px);
+    border-color: #5e92db;
+    box-shadow: 0 5px 18px rgba(94, 146, 219, 0.35);
 }
