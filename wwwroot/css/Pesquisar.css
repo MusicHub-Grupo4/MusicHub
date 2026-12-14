@@ -1,0 +1,22 @@
+.pesquisa-termo {
+    color: var(--mh-azul);
+}
+
+.explorar-banner .explorar-titulo {
+    font-size: 42px;
+    line-height: 1.2;
+}
+
+.secao-vazia {
+    font-size: 18px;
+    padding: 20px 24px;
+    background: rgba(21, 20, 20, 0.75);
+    border-left: 4px solid var(--mh-azul);
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .explorar-banner .explorar-titulo {
+        font-size: 28px;
+    }
+}
