@@ -119,7 +119,7 @@ public class LoginController : Controller
             return RedirectToAction("Listagem", "Usuario");
         }
 
-        return RedirectToAction("Index", "Plano");
+         return RedirectToAction("Index", "Explorar");
     }
 
     // =========================================
