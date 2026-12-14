@@ -19,7 +19,8 @@
 <main>
   <h1><span>Alterar sua senha</span></h1>
 
-  <form class="card" id="form" asp-controller="Conta" asp-action="MudarSenha" method="post" novalidate>
+  <form class="card" id="form" asp-controller="Perfil" asp-action="AlterarSenha" method="post" novalidate>
+    @Html.AntiForgeryToken()
     <div class="field" id="f-atual">
       <label for="atual">Insira sua senha</label>
       <div class="control">
