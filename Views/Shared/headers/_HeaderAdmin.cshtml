@@ -31,7 +31,7 @@
         <input type="text" placeholder="Eai? Ta afim de ouvir oque?" />
     </div>
 
-    <a href="#"><img src="~/imgs/icone-playlists.svg" alt="Biblioteca" /></a>
+    @* <a href="#"><img src="~/imgs/icone-playlists.svg" alt="Biblioteca" /></a> *@
 
     @if (User.IsInRole("Administrador"))
     {
@@ -53,5 +53,11 @@
         }
     </a>
 
-    <a href="#"><img src="~/imgs/config.svg" alt="Configurações" /></a>
+    <a href="#"><img src="~/imgs/ConfiguracaoIcon.svg" alt="Configurações" /></a>
+
+    <form asp-controller="Login" asp-action="Sair" method="post">
+        <button type="submit" class="botao-sair">
+            Sair
+        </button>
+    </form>
 </div>

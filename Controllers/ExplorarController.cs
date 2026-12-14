@@ -38,7 +38,8 @@ namespace MusicHub_2DT.Controllers
                     .Select(p => new CartaoViewModel
                     {
                         Id = p.IdPlaylist,
-                        Titulo = p.Nome
+                        Titulo = p.Nome,
+                        ImagemUrl = p.CapaUrl
                     })
                     .ToListAsync(),
 
