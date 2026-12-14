@@ -27,14 +27,13 @@
             <img src="~/imgs/inicio.svg" alt="Início" />
         </a>
 
-        <div class="barra-busca">
-            <img src="~/imgs/icone-lupa.svg" alt="" />
-            <input type="text" placeholder="Eai? Ta afim de ouvir oque?" />
-        </div>
-        @* <a href="#" class="container-link">
-        <img src="../../imgs/Vector.svg" alt="icone de plalist">
-    </a> *@
+    <form asp-controller="Explorar" asp-action="Pesquisar" method="get" class="barra-busca">
+        <input type="text" name="termo" value="@Context.Request.Query["termo"]" placeholder="Eai? Ta afim de ouvir oque"
+               required />
+    </form>
     </div>
+
+
 
     <div class="barra-direita">
         @if (User.HasClaim("IdPlano", "0"))
