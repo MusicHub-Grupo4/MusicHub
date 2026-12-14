@@ -2,13 +2,6 @@
 
 @{
     ViewData["Title"] = Model.Nome;
-
-    var secoes = new[]
-    {
-        (Titulo: "Playlist criadas", Tipo: "playlist", Itens: Model.Playlists, Formato: "redondo"),
-        (Titulo: "Artistas favoritos", Tipo: "artista", Itens: Model.Artistas, Formato: "redondo"),
-        (Titulo: "Álbuns favoritos", Tipo: "album", Itens: Model.Albuns, Formato: "quadrado")
-    };
 }
 
 @section Styles {
@@ -18,25 +11,42 @@
 
 <main class="perfil perfil-publico">
 
+
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="mensagem-ok" id="alerta-sucesso">@sucesso</p>
+    }
+
     <!-- CAPA -->
     <header class="capa">
         <img src="@Url.Content(Model.CaminhoCapa ?? PerfilViewModel.CapaPadrao)" alt="Capa do perfil">
 
         <div class="acoes-capa">
-            <button type="button" class="lapis" id="compartilhar" title="Copiar link do perfil"><i class="fa-solid fa-share-nodes"></i></button>
+            <button type="button" class="lapis" id="compartilhar" title="Copiar link do perfil">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
 
             @if (Model.EhDono)
             {
-                <a asp-controller="Perfil" asp-action="Configuracao" class="lapis" title="Editar perfil"><i class="fa-solid fa-ellipsis"></i></a>
+                <a asp-controller="Perfil" asp-action="Configuracao" class="lapis" title="Editar perfil">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </a>
             }
         </div>
     </header>
 
     <section class="identidade">
 
-        <!-- FOTO E BALÃO -->
+        <!-- FOTO OU INICIAIS -->
         <div class="area-foto">
-            <img class="foto" src="@Url.Content(Model.CaminhoFoto ?? PerfilViewModel.ImagemPadrao)" alt="Foto de @Model.Nome">
+            @if (Model.TemFoto)
+            {
+                <img class="foto" src="@Url.Content(Model.CaminhoFoto!)" alt="Foto de @Model.Nome">
+            }
+            else
+            {
+                <div class="foto foto-iniciais">@Model.Iniciais</div>
+            }
 
             @if (Model.Premium)
             {
@@ -44,26 +54,20 @@
             }
         </div>
 
-        <!-- NOME E USUÁRIO -->
+        <!-- NOME -->
         <div class="nomes">
             <h1 class="linha-nome nome">@Model.Nome</h1>
-
-            @if (!string.IsNullOrEmpty(Model.NomeUsuario))
-            {
-                <p class="linha-nome arroba">@@@Model.NomeUsuario</p>
-            }
         </div>
 
         <!-- BIO -->
         <div class="bio">@Model.Bio</div>
 
-        <!-- MÚSICA E REDES -->
+        <!-- MÚSICA -->
         <div class="musica-redes">
-
             @if (!string.IsNullOrEmpty(Model.MusicaTitulo))
             {
                 <div class="tocando">
-                    <img src="@Url.Content(Model.MusicaCapa ?? PerfilViewModel.ImagemPadrao)" alt="">
+                    <img src="@Url.Content(Model.MusicaCapa ?? "~/imgs/Foto perfil.svg")" alt="">
                     <div>
                         <span>Está ouvindo:</span>
                         <strong>@Model.MusicaTitulo</strong>
@@ -71,53 +75,26 @@
                     </div>
                 </div>
             }
-
-            @if (new[] { Model.LinkX, Model.LinkTikTok, Model.LinkPinterest, Model.LinkInstagram }.Any(l => !string.IsNullOrEmpty(l)))
-            {
-                <nav class="redes" aria-label="Redes sociais">
-                    @if (!string.IsNullOrEmpty(Model.LinkX)) { <a href="@Model.LinkX" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a> }
-                    @if (!string.IsNullOrEmpty(Model.LinkTikTok)) { <a href="@Model.LinkTikTok" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a> }
-                    @if (!string.IsNullOrEmpty(Model.LinkPinterest)) { <a href="@Model.LinkPinterest" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a> }
-                    @if (!string.IsNullOrEmpty(Model.LinkInstagram)) { <a href="@Model.LinkInstagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a> }
-                </nav>
-            }
         </div>
+
     </section>
 
-    <!-- PLAYLISTS, ARTISTAS E ÁLBUNS -->
-    @foreach (var secao in secoes)
+    <!-- PLAYLISTS CRIADAS -->
+    @if (Model.Playlists.Count > 0)
     {
-        if (secao.Itens.Count == 0)
-        {
-            continue;
-        }
-
-        <section class="colecao @secao.Formato">
-            <h2>@secao.Titulo</h2>
-
+        <section class="colecao redondo">
+            <h2>Playlists criadas</h2>
             <div class="itens">
-                @foreach (var item in secao.Itens)
+                @foreach (var item in Model.Playlists)
                 {
-                    <a class="item" href="@(secao.Tipo == "artista" ? Url.Action("Index", "Perfil", new { id = item.Id }) : null)">
+                    <figure>
                         <img src="@Url.Content(item.CaminhoImagem)" alt="">
-                        <span>@item.Nome</span>
-
-                        @if (!string.IsNullOrEmpty(item.Subtitulo))
-                        {
-                            <small>@item.Subtitulo</small>
-                        }
-                    </a>
+                        <figcaption>@item.Nome</figcaption>
+                    </figure>
                 }
             </div>
         </section>
     }
-
-@if (TempData["Sucesso"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["Sucesso"]
-    </div>
-}
 
 </main>
 
@@ -131,5 +108,14 @@
                 prompt('Copie o link do perfil:', location.href);
             }
         });
+
+        const alerta = document.getElementById('alerta-sucesso');
+if (alerta) {
+    setTimeout(() => {
+        alerta.style.transition = 'opacity 0.5s ease';
+        alerta.style.opacity = '0';
+        setTimeout(() => alerta.remove(), 500);
+    }, 4000);
+}
     </script>
 }

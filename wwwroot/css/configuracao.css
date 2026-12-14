@@ -2,7 +2,9 @@
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
 
 
-/* PÁGINA */
+/* =========================================
+   PÁGINA
+   ========================================= */
 
 body:has(.perfil) {
     background-color: #000;
@@ -48,12 +50,14 @@ body:has(.perfil) {
 }
 
 
-/* CAPA */
+/* =========================================
+   CAPA
+   ========================================= */
 
 .capa {
     position: relative;
     height: clamp(320px, 36vw, 540px);
-    background-color: var(--preto);
+    background-color: #000;
 }
 
 .capa > img {
@@ -64,7 +68,9 @@ body:has(.perfil) {
 }
 
 
-/* BOTÕES DE LÁPIS */
+/* =========================================
+   BOTÕES DE LÁPIS
+   ========================================= */
 
 .lapis {
     display: inline-flex;
@@ -86,26 +92,19 @@ body:has(.perfil) {
     background-color: var(--destaque);
 }
 
-.lapis-capa,
 .lapis-foto {
     position: absolute;
+    right: 6%;
+    bottom: 3%;
     width: 55px;
     height: 55px;
     font-size: 1.4em;
 }
 
-.lapis-capa {
-    right: 25px;
-    bottom: 15px;
-}
 
-.lapis-foto {
-    right: 6%;
-    bottom: 3%;
-}
-
-
-/* IDENTIDADE (foto, nome, bio e música) */
+/* =========================================
+   IDENTIDADE (foto/iniciais, nome, bio e música)
+   ========================================= */
 
 .identidade {
     display: grid;
@@ -113,9 +112,6 @@ body:has(.perfil) {
     gap: 30px 50px;
     padding: 0 60px;
 }
-
-
-/* FOTO */
 
 .perfil .area-foto {
     position: relative;
@@ -134,18 +130,19 @@ body:has(.perfil) {
     object-fit: cover;
 }
 
-
-
-.contador {
-    position: absolute;
-    right: 12px;
-    bottom: 5px;
-    color: #777;
-    font-size: 12px;
+.area-foto .foto.foto-iniciais {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--destaque);
+    color: #ffffff;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    user-select: none;
 }
 
-
-/* NOME E USUÁRIO */
+/* NOME */
 
 .nomes {
     padding-top: 15px;
@@ -171,11 +168,6 @@ body:has(.perfil) {
     font-size: 3em;
 }
 
-.arroba {
-    font-size: 2.2em;
-}
-
-
 /* BIO */
 
 .bio {
@@ -196,11 +188,14 @@ body:has(.perfil) {
 }
 
 .bio .contador {
+    position: absolute;
+    right: 12px;
+    bottom: 5px;
+    color: #777;
     font-size: 12px;
 }
 
-
-/* MÚSICA E REDES SOCIAIS */
+/* MÚSICA */
 
 .musica-redes {
     display: flex;
@@ -233,18 +228,10 @@ body:has(.perfil) {
     display: block;
 }
 
-.redes {
-    display: flex;
-    gap: 20px;
-    font-size: 2.4em;
-}
 
-.redes a {
-    color: #ccc;
-}
-
-
-/* INFORMAÇÕES PESSOAIS E SENHA */
+/* =========================================
+   INFORMAÇÕES PESSOAIS E SENHA
+   ========================================= */
 
 .dados,
 .senha {
@@ -294,7 +281,9 @@ body:has(.perfil) {
 }
 
 
-/* BOTÕES */
+/* =========================================
+   BOTÕES E MENSAGENS
+   ========================================= */
 
 .perfil .botao {
     display: inline-block;
@@ -317,12 +306,20 @@ body:has(.perfil) {
     z-index: 2;
 }
 
-.perfil .salvar[hidden] {
-    display: none;
+.perfil .mensagem-erro {
+    color: #ff6b6b;
+}
+
+.perfil .mensagem-ok {
+    padding: 12px 60px;
+    background-color: #12361f;
+    color: #6fdc8c;
 }
 
 
-/* PLAYLISTS, ARTISTAS E ÁLBUNS */
+/* =========================================
+   PLAYLISTS CRIADAS
+   ========================================= */
 
 .colecao {
     margin-top: 60px;
@@ -360,20 +357,12 @@ body:has(.perfil) {
     font-weight: 300;
 }
 
-.quadrado img,
-.quadrado .adicionar span {
-    border-radius: 10px;
-}
 
-.perfil .mensagem-erro {
-    color: #ff6b6b;
-}
-
-
-/* TELAS MENORES */
+/* =========================================
+   TELAS MENORES
+   ========================================= */
 
 @media (max-width: 850px) {
-
     .identidade {
         grid-template-columns: minmax(0, 1fr);
         padding: 0 20px;
@@ -392,18 +381,6 @@ body:has(.perfil) {
         bottom: auto;
     }
 
-    .balao {
-        position: relative;
-        bottom: auto;
-        left: 0;
-        width: 100%;
-        margin-top: 15px;
-    }
-
-    .balao::after {
-        display: none;
-    }
-
     .dados,
     .senha,
     .colecao {
@@ -411,11 +388,14 @@ body:has(.perfil) {
     }
 }
 
-
-/* MENSAGEM DE SUCESSO */
-
 .perfil .mensagem-ok {
-    padding: 12px 60px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 14px 60px;
+    border-bottom: 1px solid #1f5c35;
     background-color: #12361f;
     color: #6fdc8c;
+    font-weight: 600;
 }

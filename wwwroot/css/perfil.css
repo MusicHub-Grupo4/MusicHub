@@ -1,6 +1,8 @@
 /* PERFIL PÚBLICO (complementa o configuracao.css) */
 
-/* AÇÕES NA CAPA */
+/* =========================================
+   AÇÕES NA CAPA E SELO PREMIUM
+   ========================================= */
 
 .perfil-publico .acoes-capa {
     position: absolute;
@@ -17,9 +19,6 @@
     text-decoration: none;
 }
 
-
-/* SELO PREMIUM (bolinha azul na foto) */
-
 .perfil-publico .selo {
     position: absolute;
     right: 6%;
@@ -30,30 +29,9 @@
     background-color: var(--destaque);
 }
 
-
-/* BALÃO (texto fixo, não editável) */
-
-.perfil-publico .balao-texto {
-    height: auto;
-    min-height: 90px;
-    padding: 12px 14px;
-    font-size: 1.2em;
-    font-weight: 600;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.perfil-publico .balao-sentimento {
-    padding: 6px 14px;
-    font-size: 1.1em;
-}
-
-
-/* NOME, BIO E MÚSICA */
-
-.perfil-publico .arroba {
-    color: #9a9a9a;
-}
+/* =========================================
+   BIO E MÚSICA
+   ========================================= */
 
 .perfil-publico .bio {
     grid-column: 1;
@@ -71,8 +49,9 @@
     grid-row: 2;
 }
 
-
-/* LISTAS EM LINHA COM ROLAGEM HORIZONTAL */
+/* =========================================
+   LISTAS DE PLAYLISTS
+   ========================================= */
 
 .perfil-publico .itens {
     flex-wrap: nowrap;
@@ -101,10 +80,6 @@
     object-fit: cover;
 }
 
-.perfil-publico .quadrado .item img {
-    border-radius: 8px;
-}
-
 .perfil-publico .item span,
 .perfil-publico .item small {
     display: block;
@@ -117,8 +92,9 @@
     font-weight: 400;
 }
 
-
-/* TELA DE ESCOLHA (adicionar favoritos) */
+/* =========================================
+   TELA DE ESCOLHA DE PLAYLISTS
+   ========================================= */
 
 .escolher {
     padding-top: 40px;
@@ -129,11 +105,38 @@
     margin-bottom: 30px;
 }
 
-.item-botao {
-    padding: 0;
-    border: none;
-    background: none;
-    color: inherit;
-    font: inherit;
+.escolher .itens .item {
+    position: relative;
     cursor: pointer;
+    user-select: none;
+}
+
+/* Esconde o checkbox padrão */
+.escolher .itens .item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Bolinha indicadora (Vermelho = desmarcado | Azul = marcado) */
+.escolher .itens .item .indicador-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #e63946;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    z-index: 2;
+}
+
+.escolher .itens .item input[type="checkbox"]:checked + .indicador-check {
+    background-color: #1e90ff;
+}
+
+.escolher .itens .item:hover .indicador-check {
+    transform: scale(1.12);
 }

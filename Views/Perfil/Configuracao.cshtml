@@ -3,13 +3,6 @@
 @{
     ViewData["Title"] = "Configurações do perfil";
     ViewData["BodyClass"] = "pagina-perfil";
-
-    var secoes = new[]
-    {
-        (Titulo: "Playlists criadas", Itens: Model.Playlists, Tipo: "playlist", Formato: "redondo"),
-        (Titulo: "Artistas favoritos", Itens: Model.Artistas, Tipo: "artista", Formato: "redondo"),
-        (Titulo: "Álbuns favoritos", Itens: Model.Albuns, Tipo: "album", Formato: "quadrado")
-    };
 }
 
 @section Styles {
@@ -18,7 +11,8 @@
 
 <main class="perfil">
 
-    <form asp-controller="Perfil" asp-action="Configuracao" method="post" enctype="multipart/form-data" id="form-perfil">
+    <form asp-controller="Perfil" asp-action="Configuracao" method="post" enctype="multipart/form-data"
+          id="form-perfil">
 
         @if (TempData["Sucesso"] is string sucesso)
         {
@@ -27,36 +21,36 @@
 
         <!-- CAPA -->
         <header class="capa">
-            <img id="previa-capa" src="@Url.Content(Model.CaminhoCapa ?? "~/imgs/imagem-de-fundo-1.jpg")" alt="Capa do perfil">
-            <label for="Capa" class="lapis lapis-capa" title="Alterar capa"><i class="fa-solid fa-pencil"></i></label>
-            <input asp-for="Capa" type="file" accept=".jpg,.jpeg,.png,.webp" data-previa="previa-capa" hidden>
+            <img id="previa-capa" src="~/imgs/imagem-de-fundo-1.jpg" alt="Capa do perfil">
         </header>
 
         <section class="identidade">
 
-            <!-- FOTO E BALÃO -->
+            <!-- FOTO OU INICIAIS -->
             <div class="area-foto">
-                <img id="previa-foto" class="foto" src="@Url.Content(Model.CaminhoFoto ?? "~/imgs/semFoto.jpg")" alt="Foto do usuário">
-                <label for="Foto" class="lapis lapis-foto" title="Alterar foto"><i class="fa-solid fa-pencil"></i></label>
-                <input asp-for="Foto" type="file" accept=".jpg,.jpeg,.png,.webp" data-previa="previa-foto" hidden>
+                <img id="previa-foto" class="foto" src="@(Model.TemFoto ? Url.Content(Model.CaminhoFoto!) : "")"
+                     alt="Foto do usuário" style="@(Model.TemFoto ? "" : "display: none;")">
 
-            
+                @if (!Model.TemFoto)
+                {
+                    <div id="foto-iniciais" class="foto foto-iniciais">@Model.Iniciais</div>
+                }
+
+                <label for="Foto" class="lapis lapis-foto" title="Alterar foto">
+                    <i class="fa-solid fa-pencil"></i>
+                </label>
+                <input asp-for="Foto" type="file" accept=".jpg,.jpeg,.png,.webp" data-previa="previa-foto" hidden>
             </div>
 
-            <!-- NOME E USUÁRIO -->
+            <!-- NOME -->
             <div class="nomes">
                 <div class="linha-nome nome">
                     <input asp-for="Nome" readonly aria-label="Nome">
-                    <button type="button" class="lapis" data-editar="Nome" aria-label="Editar nome"><i class="fa-solid fa-pencil"></i></button>
+                    <button type="button" class="lapis" data-editar="Nome" aria-label="Editar nome">
+                        <i class="fa-solid fa-pencil"></i>
+                    </button>
                 </div>
                 <span asp-validation-for="Nome" class="mensagem-erro"></span>
-
-                <div class="linha-nome arroba">
-                    <span>@@</span>
-                    <input asp-for="NomeUsuario" readonly aria-label="Nome de usuário">
-                    <button type="button" class="lapis" data-editar="NomeUsuario" aria-label="Editar usuário"><i class="fa-solid fa-pencil"></i></button>
-                </div>
-                <span asp-validation-for="NomeUsuario" class="mensagem-erro"></span>
             </div>
 
             <!-- BIO -->
@@ -66,7 +60,7 @@
                 <span class="contador" data-contador="Bio"></span>
             </div>
 
-            <!-- MÚSICA E REDES -->
+            <!-- MÚSICA -->
             <div class="musica-redes">
                 @if (!string.IsNullOrEmpty(Model.MusicaTitulo))
                 {
@@ -79,14 +73,8 @@
                         </div>
                     </div>
                 }
-
-                <nav class="redes" aria-label="Redes sociais">
-                    <a href="@(Model.LinkX ?? "#")" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="@(Model.LinkTikTok ?? "#")" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                    <a href="@(Model.LinkPinterest ?? "#")" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
-                    <a href="@(Model.LinkInstagram ?? "#")" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                </nav>
             </div>
+
         </section>
 
         <!-- INFORMAÇÕES PESSOAIS -->
@@ -98,7 +86,9 @@
                     <label asp-for="NovoEmail">Email</label>
                     <div>
                         <input asp-for="NovoEmail" type="email" placeholder="@Model.EmailMascarado" readonly>
-                        <button type="button" class="lapis azul" data-editar="NovoEmail" aria-label="Editar email"><i class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="lapis azul" data-editar="NovoEmail" aria-label="Editar email">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
                     </div>
                     <span asp-validation-for="NovoEmail" class="mensagem-erro"></span>
                 </div>
@@ -107,7 +97,9 @@
                     <label asp-for="Telefone">Telefone</label>
                     <div>
                         <input asp-for="Telefone" type="tel" placeholder="Adicionar" readonly>
-                        <button type="button" class="lapis azul" data-editar="Telefone" aria-label="Editar telefone"><i class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="lapis azul" data-editar="Telefone" aria-label="Editar telefone">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
                     </div>
                     <span asp-validation-for="Telefone" class="mensagem-erro"></span>
                 </div>
@@ -118,75 +110,84 @@
         <section class="senha">
             <h2>Senha</h2>
             <h3>Altere sua senha</h3>
-            <p>Para sua segurança, recomendamos enfaticamente que escolha uma senha única, que não seja usada para nenhuma outra conta on-line.</p>
-            <a asp-controller="Perfil" asp-action="AlterarSenha" class="botao">Alterar senha</a>
-        </section>
+            <p>Para sua segurança, recomendamos enfaticamente que escolha uma senha única, que não seja usada para
+                nenhuma outra conta on-line.</p>
+                <a asp-controller="Perfil" asp-action="AlterarSenha" class="botao">Alterar senha</a>
+            </section>
 
-        <!-- PLAYLISTS, ARTISTAS E ÁLBUNS -->
-        @foreach (var secao in secoes)
-        {
-            <section class="colecao @secao.Formato">
-                <h2>@secao.Titulo</h2>
+            <!-- PLAYLISTS CRIADAS -->
+            <section class="colecao redondo">
+                <h2>Playlists criadas</h2>
                 <div class="itens">
-                    @foreach (var item in secao.Itens)
+                    @foreach (var item in Model.Playlists)
                     {
                         <figure>
                             <img src="@Url.Content(item.CaminhoImagem)" alt="">
                             <figcaption>@item.Nome</figcaption>
                         </figure>
                     }
-                    <a asp-controller="Perfil" asp-action="Escolher" asp-route-tipo="@secao.Tipo" class="adicionar">
+                    <a asp-controller="Perfil" asp-action="Escolher" class="adicionar">
                         <span>+</span>
-                        Adicionar
+                        Editar playlists
                     </a>
                 </div>
             </section>
-        }
 
-        <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
 
-        <button type="submit" class="botao salvar" id="salvar" hidden>Salvar alterações</button>
+            <button type="submit" class="botao salvar" id="salvar">Salvar alterações</button>
 
-    </form>
+        </form>
 
-</main>
+    </main>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script>
-        const form = document.getElementById('form-perfil');
-        const mostrarSalvar = () => document.getElementById('salvar').hidden = false;
-        form.addEventListener('input', mostrarSalvar);
-        form.addEventListener('change', mostrarSalvar);
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+        <script>
+            // Lápis libera o campo para edição
+            document.querySelectorAll('[data-editar]').forEach(botao =>
+                botao.addEventListener('click', () => {
+                    const campo = document.getElementById(botao.dataset.editar);
+                    campo.readOnly = false;
+                    campo.focus();
+                }));
 
-        // Lápis libera o campo para edição
-        document.querySelectorAll('[data-editar]').forEach(botao =>
-            botao.addEventListener('click', () => {
-                const campo = document.getElementById(botao.dataset.editar);
-                campo.readOnly = false;
-                campo.focus();
-            }));
+            // Contadores de caracteres
+            document.querySelectorAll('[data-contador]').forEach(contador => {
+                const campo = document.getElementById(contador.dataset.contador);
+                const atualizar = () => contador.textContent = `${campo.value.length}/${campo.maxLength}`;
+                campo.addEventListener('input', atualizar);
+                atualizar();
+            });
 
-        // Contadores de caracteres
-        document.querySelectorAll('[data-contador]').forEach(contador => {
-            const campo = document.getElementById(contador.dataset.contador);
-            const atualizar = () => contador.textContent = `${campo.value.length}/${campo.maxLength}`;
-            campo.addEventListener('input', atualizar);
-            atualizar();
-        });
+            // Nome com largura dinâmica do texto
+            document.querySelectorAll('.linha-nome input').forEach(campo => {
+                const ajustar = () => campo.size = Math.max(campo.value.length, 3);
+                campo.addEventListener('input', ajustar);
+                ajustar();
+            });
 
-        // Nome e usuário com largura do texto
-        document.querySelectorAll('.linha-nome input').forEach(campo => {
-            const ajustar = () => campo.size = Math.max(campo.value.length, 3);
-            campo.addEventListener('input', ajustar);
-            ajustar();
-        });
+            // Prévia da foto (oculta as iniciais ao selecionar imagem)
+            document.querySelectorAll('[data-previa]').forEach(entrada =>
+                entrada.addEventListener('change', () => {
+                    if (!entrada.files[0]) return;
+                    const previa = document.getElementById(entrada.dataset.previa);
+                    previa.src = URL.createObjectURL(entrada.files[0]);
+                    previa.hidden = false;
 
-        // Prévia da foto e da capa
-        document.querySelectorAll('[data-previa]').forEach(entrada =>
-            entrada.addEventListener('change', () => {
-                if (entrada.files[0])
-                    document.getElementById(entrada.dataset.previa).src = URL.createObjectURL(entrada.files[0]);
-            }));
-    </script>
-}
+                    const iniciais = document.getElementById('foto-iniciais');
+                    if (iniciais) iniciais.hidden = true;
+                }));
+
+            document.querySelectorAll('[data-previa]').forEach(entrada =>
+                entrada.addEventListener('change', () => {
+                    if (!entrada.files[0]) return;
+                    const previa = document.getElementById(entrada.dataset.previa);
+                    previa.src = URL.createObjectURL(entrada.files[0]);
+                    previa.style.display = 'block';
+
+                    const iniciais = document.getElementById('foto-iniciais');
+                    if (iniciais) iniciais.style.display = 'none';
+                }));
+        </script>
+    }

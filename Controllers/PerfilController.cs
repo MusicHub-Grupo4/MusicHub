@@ -1,4 +1,6 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -29,7 +31,7 @@ public class PerfilController : Controller
     }
 
     // =========================================
-    // VER PERFIL  (/Perfil  ou  /Perfil/Index/5)
+    // VER PERFIL (/Perfil ou /Perfil/Index/5)
     // =========================================
 
     [HttpGet]
@@ -40,20 +42,13 @@ public class PerfilController : Controller
         int? alvo = id ?? idLogado;
 
         if (alvo == null)
-        {
             return RedirectToAction("Index", "Login");
-        }
 
-        bool dono = alvo == idLogado;
-        var model = await MontarPerfil(alvo.Value, apenasPublicas: !dono);
-
+        var model = await MontarPerfil(alvo.Value);
         if (model == null)
-        {
             return NotFound("Perfil não encontrado.");
-        }
 
-        model.EhDono = dono;
-
+        model.EhDono = alvo == idLogado;
         return View(model);
     }
 
@@ -66,12 +61,9 @@ public class PerfilController : Controller
     {
         int? idLogado = ObterIdLogado();
         if (idLogado == null)
-        {
             return RedirectToAction("Index", "Login");
-        }
 
-        var model = await MontarPerfil(idLogado.Value, apenasPublicas: false);
-
+        var model = await MontarPerfil(idLogado.Value);
         return model == null ? NotFound("Usuário não encontrado.") : View(model);
     }
 
@@ -85,22 +77,16 @@ public class PerfilController : Controller
     {
         int? idLogado = ObterIdLogado();
         if (idLogado == null)
-        {
             return RedirectToAction("Index", "Login");
-        }
 
         var usuario = await _context.Usuario
             .FirstOrDefaultAsync(u => u.IdUsuario == idLogado.Value);
 
         if (usuario == null)
-        {
             return NotFound("Usuário não encontrado.");
-        }
 
         if (model.Foto != null && !ImagemValida(model.Foto))
-        {
             ModelState.AddModelError(nameof(model.Foto), "Use uma imagem JPG, PNG ou WEBP de até 5 MB.");
-        }
 
         if (!string.IsNullOrWhiteSpace(model.NovoEmail) &&
             await _context.Usuario.AnyAsync(u => u.Email == model.NovoEmail.Trim() && u.IdUsuario != usuario.IdUsuario))
@@ -110,74 +96,147 @@ public class PerfilController : Controller
 
         if (!ModelState.IsValid)
         {
-            var atual = await MontarPerfil(usuario.IdUsuario, apenasPublicas: false);
-
+            var atual = await MontarPerfil(usuario.IdUsuario);
             if (atual != null)
             {
                 model.EmailMascarado = atual.EmailMascarado;
                 model.CaminhoFoto = atual.CaminhoFoto;
                 model.Playlists = atual.Playlists;
-                model.Artistas = atual.Artistas;
-                model.Albuns = atual.Albuns;
             }
-
             return View(model);
         }
 
-        // Atualiza apenas as colunas que realmente existem na tabela Usuario
         usuario.Nome = model.Nome.Trim();
         usuario.Biografia = Limpar(model.Bio);
 
         if (!string.IsNullOrWhiteSpace(model.NovoEmail))
-        {
             usuario.Email = model.NovoEmail.Trim();
-        }
 
         if (model.Foto != null)
-        {
             usuario.FotoUrl = await SalvarImagem(model.Foto);
+
+        await _context.SaveChangesAsync();
+        await AtualizarClaimsUsuario(usuario.Nome, usuario.FotoUrl);
+
+        TempData["Sucesso"] = "Perfil atualizado com sucesso!";
+        return RedirectToAction(nameof(Index));
+    }
+
+    // =========================================
+    // ESCOLHER PLAYLISTS DO PERFIL - GET
+    // =========================================
+
+    [HttpGet]
+    public async Task<IActionResult> Escolher()
+    {
+        int? idLogado = ObterIdLogado();
+        if (idLogado == null)
+            return RedirectToAction("Index", "Login");
+
+        var playlists = await _context.Playlist
+            .AsNoTracking()
+            .Where(p => p.IdUsuario == idLogado.Value)
+            .OrderByDescending(p => p.DataCriacao)
+            .Select(p => new ItemPerfil
+            {
+                Id = p.IdPlaylist,
+                Nome = p.Nome,
+                Subtitulo = p.PlaylistMusica.Count == 1
+                    ? "1 música"
+                    : $"{p.PlaylistMusica.Count} músicas",
+                CaminhoImagem = string.IsNullOrWhiteSpace(p.CapaUrl)
+                    ? PerfilViewModel.CapaPlaylistPadrao
+                    : p.CapaUrl,
+                Selecionado = p.Publica
+            })
+            .ToListAsync();
+
+        return View(playlists);
+    }
+
+    // =========================================
+    // SALVAR PLAYLISTS DO PERFIL - POST
+    // =========================================
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SalvarPlaylists(List<int>? playlistsSelecionadas)
+    {
+        int? idLogado = ObterIdLogado();
+        if (idLogado == null)
+            return RedirectToAction("Index", "Login");
+
+        playlistsSelecionadas ??= new List<int>();
+
+        var playlistsUsuario = await _context.Playlist
+            .Where(p => p.IdUsuario == idLogado.Value)
+            .ToListAsync();
+
+        foreach (var playlist in playlistsUsuario)
+        {
+            playlist.Publica = playlistsSelecionadas.Contains(playlist.IdPlaylist);
         }
 
-       await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync();
 
-       TempData["Sucesso"] = "";
-
-// Troque esta linha:
-// return RedirectToAction(nameof(Configuracao));
-
-// Por esta:
-  return RedirectToAction(nameof(Index));
+        TempData["Sucesso"] = "Playlists do perfil atualizadas!";
+        return RedirectToAction(nameof(Configuracao));
     }
 
     // =========================================
     // MÉTODOS AUXILIARES
     // =========================================
 
-    private async Task<PerfilViewModel?> MontarPerfil(int id, bool apenasPublicas)
+    private async Task<PerfilViewModel?> MontarPerfil(int id)
     {
         var u = await _context.Usuario.AsNoTracking()
             .FirstOrDefaultAsync(x => x.IdUsuario == id && x.Ativo);
 
         if (u == null)
-        {
             return null;
-        }
 
-        string padrao = PerfilViewModel.ImagemPadrao;
+        var playlists = await _context.Playlist
+            .AsNoTracking()
+            .Where(p => p.IdUsuario == id && p.Publica)
+            .OrderByDescending(p => p.DataCriacao)
+            .Select(p => new ItemPerfil
+            {
+                Id = p.IdPlaylist,
+                Nome = p.Nome,
+                CaminhoImagem = string.IsNullOrWhiteSpace(p.CapaUrl)
+                    ? PerfilViewModel.CapaPlaylistPadrao
+                    : p.CapaUrl
+            })
+            .ToListAsync();
 
         return new PerfilViewModel
         {
             IdUsuario = u.IdUsuario,
             Premium = u.IdPlano == 1,
             Nome = u.Nome,
-            NomeUsuario = u.Nome, // Usa o próprio Nome para manter compatibilidade com a View
             Bio = u.Biografia,
             EmailMascarado = MascararEmail(u.Email),
             CaminhoFoto = u.FotoUrl,
-
-      // Lista vazia para não consultar a tabela Playlist inexistente no banco local
-        Playlists = new List<ItemPerfil>()
+            Playlists = playlists
         };
+    }
+
+    private async Task AtualizarClaimsUsuario(string nome, string? fotoUrl)
+    {
+        if (User.Identity is not ClaimsIdentity identity) return;
+
+        var claimNome = identity.FindFirst(ClaimTypes.Name);
+        if (claimNome != null) identity.RemoveClaim(claimNome);
+        identity.AddClaim(new Claim(ClaimTypes.Name, nome));
+
+        var claimFoto = identity.FindFirst("FotoUrl");
+        if (claimFoto != null) identity.RemoveClaim(claimFoto);
+        if (!string.IsNullOrWhiteSpace(fotoUrl))
+            identity.AddClaim(new Claim("FotoUrl", fotoUrl));
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            new ClaimsPrincipal(identity));
     }
 
     private static string? Limpar(string? texto)

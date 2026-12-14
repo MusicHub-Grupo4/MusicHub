@@ -5,8 +5,8 @@ namespace MusicHub_2DT.ViewModel;
 
 public class PerfilViewModel
 {
-    public const string ImagemPadrao = "~/imgs/semFoto.jpg";
     public const string CapaPadrao = "~/imgs/imagem-de-fundo-1.jpg";
+    public const string CapaPlaylistPadrao = "~/imgs/playlist-padrao.jpg"; // Caso tenha capa padrão para playlist
 
     public int IdUsuario { get; set; }
     public bool EhDono { get; set; }
@@ -16,13 +16,8 @@ public class PerfilViewModel
     [StringLength(120)]
     public string Nome { get; set; } = "";
 
-    [Required(ErrorMessage = "Informe o nome de usuário.")]
-    [RegularExpression(@"^[A-Za-z0-9_.]{3,30}$", ErrorMessage = "Use de 3 a 30 letras, números, _ ou .")]
-    public string NomeUsuario { get; set; } = "";
-
-    [StringLength(120)] public string? Status { get; set; }
-    [StringLength(35)] public string? Sentimento { get; set; }
-    [StringLength(120)] public string? Bio { get; set; }
+    [StringLength(120)]
+    public string? Bio { get; set; }
 
     public string? EmailMascarado { get; set; }
 
@@ -35,7 +30,6 @@ public class PerfilViewModel
     public string? Telefone { get; set; }
 
     public IFormFile? Foto { get; set; }
-    public IFormFile? Capa { get; set; }
     public string? CaminhoFoto { get; set; }
     public string? CaminhoCapa { get; set; }
 
@@ -43,14 +37,23 @@ public class PerfilViewModel
     public string? MusicaArtista { get; set; }
     public string? MusicaCapa { get; set; }
 
-    public string? LinkX { get; set; }
-    public string? LinkTikTok { get; set; }
-    public string? LinkPinterest { get; set; }
-    public string? LinkInstagram { get; set; }
-
     public List<ItemPerfil> Playlists { get; set; } = new();
-    public List<ItemPerfil> Artistas { get; set; } = new();
-    public List<ItemPerfil> Albuns { get; set; } = new();
+
+    public bool TemFoto =>
+        !string.IsNullOrWhiteSpace(CaminhoFoto) &&
+        !CaminhoFoto.Contains("semFoto.jpg", StringComparison.OrdinalIgnoreCase);
+
+    public string Iniciais
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(Nome)) return "?";
+            var partes = Nome.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return partes.Length >= 2
+                ? $"{partes[0][0]}{partes[^1][0]}".ToUpper()
+                : partes[0][..Math.Min(2, partes[0].Length)].ToUpper();
+        }
+    }
 }
 
 public class ItemPerfil
@@ -58,5 +61,6 @@ public class ItemPerfil
     public int Id { get; set; }
     public string Nome { get; set; } = "";
     public string? Subtitulo { get; set; }
-    public string CaminhoImagem { get; set; } = PerfilViewModel.ImagemPadrao;
+    public string CaminhoImagem { get; set; } = PerfilViewModel.CapaPlaylistPadrao;
+    public bool Selecionado { get; set; }
 }
