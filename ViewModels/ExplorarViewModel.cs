@@ -1,3 +1,4 @@
+
 namespace MusicHub_2DT.ViewModel
 {
     // Um cartão genérico: serve para música, álbum ou playlist
@@ -7,6 +8,9 @@ namespace MusicHub_2DT.ViewModel
         public string Titulo { get; set; } = "";
         public string? Subtitulo { get; set; }
         public string? ImagemUrl { get; set; }
+
+        // Endereço do arquivo de áudio
+        public string? ArquivoAudioUrl { get; set; }
     }
 
     // Dados da tela inteira
@@ -18,14 +22,15 @@ namespace MusicHub_2DT.ViewModel
         public List<CartaoViewModel> Artistas { get; set; } = new();
     }
 
-    // Dados de uma faixa (carrossel) — usado pela partial _Carrossel
+    // Dados do carrossel
     public class CarrosselViewModel
     {
         public string Titulo { get; set; } = "";
-        public string Formato { get; set; } = "album"; // "album" (quadrado) ou "cd" (redondo)
+        public string Formato { get; set; } = "album";
 
         public string? Controller { get; set; }
         public string? Action { get; set; }
+
         public List<CartaoViewModel> Cartoes { get; set; } = new();
     }
 }

@@ -21,16 +21,17 @@ namespace MusicHub_2DT.Controllers
             var vm = new ExplorarViewModel
             {
                 Musicas = await _context.Musica
-                    .OrderByDescending(m => m.IdMusica)
-                    .Take(12)
-                    .Select(m => new CartaoViewModel
-                    {
-                        Id = m.IdMusica,
-                        Titulo = m.Titulo,
-                        Subtitulo = m.Album != null ? m.Album.Nome : "Single",
-                        ImagemUrl = m.Album != null ? m.Album.CapaUrl : null
-                    })
-                    .ToListAsync(),
+    .OrderByDescending(m => m.IdMusica)
+    .Take(12)
+    .Select(m => new CartaoViewModel
+    {
+        Id = m.IdMusica,
+        Titulo = m.Titulo,
+        Subtitulo = m.IdUsuarioNavigation.Nome,
+        ImagemUrl = m.CapaUrl,
+        ArquivoAudioUrl = m.ArquivoAudioUrl
+    })
+    .ToListAsync(),
 
                 Playlists = await _context.Playlist
                     .OrderByDescending(p => p.IdPlaylist)
@@ -55,7 +56,7 @@ namespace MusicHub_2DT.Controllers
                     .ToListAsync(),
 
 
-                    Artistas = await _context.Usuario
+                Artistas = await _context.Usuario
                     .Where(a => a.NivelAcesso == 1)
                     .OrderByDescending(a => a.IdUsuario)
                     .Take(12)
