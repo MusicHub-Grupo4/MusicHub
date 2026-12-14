@@ -45,18 +45,20 @@
 </nav>
 
 <div class="barra-direita">
-    <a href="#" class="container-link">
-        @if (!string.IsNullOrWhiteSpace(foto))
-        {
-            <img class="foto-perfil" src="@foto" alt="Foto de @nomeUsuario" />
-        }
-        else
-        {
-            <div class="foto-perfil-iniciais">@iniciais</div>
-        }
-    </a>
+    <a asp-controller="Perfil" asp-action="Index" class="container-link" title="Meu perfil">
+    @if (!string.IsNullOrWhiteSpace(foto))
+    {
+        <img class="foto-perfil" src="@foto" alt="Foto de @nomeUsuario" />
+    }
+    else
+    {
+        <div class="foto-perfil-iniciais">@iniciais</div>
+    }
+</a>
 
-    <a href="#"><img src="~/imgs/ConfiguracaoIcon.svg" alt="Configurações" /></a>
+    <a asp-controller="Perfil" asp-action="Configuracao" title="Configurações">
+        <img src="~/imgs/ConfiguracaoIcon.svg" alt="Configurações" />
+    </a>
 
     <form asp-controller="Login" asp-action="Sair" method="post">
         <button type="submit" class="botao-sair">
