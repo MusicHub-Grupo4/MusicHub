@@ -1,0 +1,87 @@
+
+@using System.Security.Claims
+
+@{
+    var nomeUsuario = User.Identity?.Name ?? "";
+    var foto = User.FindFirst("FotoUrl")?.Value;
+
+    var partesNome = nomeUsuario.Split(
+        ' ',
+        StringSplitOptions.RemoveEmptyEntries
+    );
+
+    var iniciais = partesNome.Length >= 2
+        ? $"{partesNome[0][0]}{partesNome[^1][0]}".ToUpper()
+        : partesNome.Length == 1
+            ? partesNome[0].Substring(0, Math.Min(2, partesNome[0].Length)).ToUpper()
+            : "?";
+}
+
+<div class="barra-superior">
+
+    <a asp-controller="Explorar"
+       asp-action="Index"
+       class="barra-logo">
+        <img src="~/imgs/Logo.svg" alt="MusicHub Logo">
+    </a>
+
+    <nav class="barra-centro">
+
+        <a asp-controller="Explorar" asp-action="Index">
+            <img src="~/imgs/inicio.svg" alt="Início">
+        </a>
+
+        <form asp-controller="Explorar"
+              asp-action="Pesquisar"
+              method="get"
+              class="barra-busca">
+
+            <input type="text"
+                   name="termo"
+                   value="@Context.Request.Query["termo"]"
+                   placeholder="Eai? Ta afim de ouvir o que"
+                   required>
+        </form>
+
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-controller="Usuario" asp-action="Listagem">
+                <img src="~/imgs/usuarios.svg" alt="Usuários">
+            </a>
+        }
+
+    </nav>
+
+    <div class="barra-direita">
+
+        <a asp-controller="Perfil"
+           asp-action="Index"
+           class="container-link"
+           title="Meu perfil">
+
+            @if (!string.IsNullOrWhiteSpace(foto))
+            {
+                <img class="foto-perfil"
+                     src="@foto"
+                     alt="Foto de @nomeUsuario">
+            }
+            else
+            {
+                <div class="foto-perfil-iniciais">@iniciais</div>
+            }
+
+        </a>
+
+        <a asp-controller="Perfil"
+           asp-action="Configuracao"
+           title="Configurações">
+            <img src="~/imgs/ConfiguracaoIcon.svg" alt="Configurações">
+        </a>
+
+        <form asp-controller="Login" asp-action="Sair" method="post">
+            <button type="submit" class="botao-sair">Sair</button>
+        </form>
+
+    </div>
+
+</div>

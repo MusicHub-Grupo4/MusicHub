@@ -1,0 +1,76 @@
+@model IEnumerable<MusicHub_2DT.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<link rel="stylesheet" href="~/css/usuarios.css" asp-append-version="true" />
+
+<main class="usuarios">
+    <h1 class="usuarios-titulo">Usuários</h1>
+
+    @if (TempData["Sucesso"] != null)
+    {
+        <div class="aviso aviso-sucesso">@TempData["Sucesso"]</div>
+    }
+
+    @if (TempData["Erro"] != null)
+    {
+        <div class="aviso aviso-erro">@TempData["Erro"]</div>
+    }
+
+    <form class="usuarios-busca" method="get" asp-action="Listagem">
+        <input type="text" name="busca" value="@ViewBag.Busca" placeholder="Buscar por nome ou e-mail" />
+        <button type="submit">Buscar</button>
+    </form>
+
+    @foreach (var usuario in Model)
+    {
+
+        var foto = usuario.FotoUrl;
+
+        //caso nao tenha foto, recebe iniciais
+        var partesNome = (usuario.Nome ?? "")
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var iniciais = partesNome.Length >= 2
+            ? $"{partesNome[0][0]}{partesNome[^1][0]}".ToUpper()
+            : partesNome.Length == 1
+                ? partesNome[0].Substring(0, Math.Min(2, partesNome[0].Length)).ToUpper()
+                : "?";
+
+        var nivel = usuario.NivelAcesso switch { 2 => "Administrador", 1 => "Artista", _ => "Usuário" };
+        var plano = usuario.IdPlano == 1 ? "Premium" : "Free";
+        var ativo = usuario.Ativo == true;
+
+        <div class="usuario-card">
+            @if (!string.IsNullOrWhiteSpace(foto))
+            {
+                <img class="usuario-foto" src="@foto" alt="Foto de @usuario.Nome" />
+            }
+            else
+            {
+                <div class="usuario-iniciais">
+                    @iniciais
+                </div>
+            }
+
+            <div class="usuario-info">
+                <span class="usuario-nome">@usuario.Nome</span>
+                <span class="usuario-email">@usuario.Email</span>
+            </div>
+
+            <span class="usuario-tag">@nivel</span>
+            <span class="usuario-tag">@plano</span>
+            <span class="usuario-tag @(ativo ? "tag-ativo" : "tag-inativo")">@(ativo ? "Ativo" : "Inativo")</span>
+
+            <a class="usuario-editar" asp-action="Editar" asp-route-id="@usuario.IdUsuario">Editar</a>
+
+            @if (ativo)
+            {
+                <form method="post" asp-action="Excluir" asp-route-id="@usuario.IdUsuario">
+                    <button type="submit" class="usuario-desativar">Desativar</button>
+                </form>
+            }
+        </div>
+    }
+</main>

@@ -1,0 +1,121 @@
+@model PerfilViewModel
+
+@{
+    ViewData["Title"] = Model.Nome;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/configuracao.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/perfil.css" asp-append-version="true">
+}
+
+<main class="perfil perfil-publico">
+
+
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="mensagem-ok" id="alerta-sucesso">@sucesso</p>
+    }
+
+    <!-- CAPA -->
+    <header class="capa">
+        <img src="@Url.Content(Model.CaminhoCapa ?? PerfilViewModel.CapaPadrao)" alt="Capa do perfil">
+
+        <div class="acoes-capa">
+            <button type="button" class="lapis" id="compartilhar" title="Copiar link do perfil">
+                <i class="fa-solid fa-share-nodes"></i>
+            </button>
+
+            @if (Model.EhDono)
+            {
+                <a asp-controller="Perfil" asp-action="Configuracao" class="lapis" title="Editar perfil">
+                    <i class="fa-solid fa-ellipsis"></i>
+                </a>
+            }
+        </div>
+    </header>
+
+    <section class="identidade">
+
+        <!-- FOTO OU INICIAIS -->
+        <div class="area-foto">
+            @if (Model.TemFoto)
+            {
+                <img class="foto" src="@Url.Content(Model.CaminhoFoto!)" alt="Foto de @Model.Nome">
+            }
+            else
+            {
+                <div class="foto foto-iniciais">@Model.Iniciais</div>
+            }
+
+            @if (Model.Premium)
+            {
+                <span class="selo" title="Plano Premium"></span>
+            }
+        </div>
+
+        <!-- NOME -->
+        <div class="nomes">
+            <h1 class="linha-nome nome">@Model.Nome</h1>
+        </div>
+
+        <!-- BIO -->
+        <div class="bio">@Model.Bio</div>
+
+        <!-- MÚSICA -->
+        <div class="musica-redes">
+            @if (!string.IsNullOrEmpty(Model.MusicaTitulo))
+            {
+                <div class="tocando">
+                    <img src="@Url.Content(Model.MusicaCapa ?? "~/imgs/Foto perfil.svg")" alt="">
+                    <div>
+                        <span>Está ouvindo:</span>
+                        <strong>@Model.MusicaTitulo</strong>
+                        <span>@Model.MusicaArtista</span>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </section>
+
+    <!-- PLAYLISTS CRIADAS -->
+    @if (Model.Playlists.Count > 0)
+    {
+        <section class="colecao redondo">
+            <h2>Playlists criadas</h2>
+            <div class="itens">
+                @foreach (var item in Model.Playlists)
+                {
+                    <figure>
+                        <img src="@Url.Content(item.CaminhoImagem)" alt="">
+                        <figcaption>@item.Nome</figcaption>
+                    </figure>
+                }
+            </div>
+        </section>
+    }
+
+</main>
+
+@section Scripts {
+    <script>
+        document.getElementById('compartilhar').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(location.href);
+                alert('Link do perfil copiado!');
+            } catch {
+                prompt('Copie o link do perfil:', location.href);
+            }
+        });
+
+        const alerta = document.getElementById('alerta-sucesso');
+if (alerta) {
+    setTimeout(() => {
+        alerta.style.transition = 'opacity 0.5s ease';
+        alerta.style.opacity = '0';
+        setTimeout(() => alerta.remove(), 500);
+    }, 4000);
+}
+    </script>
+}

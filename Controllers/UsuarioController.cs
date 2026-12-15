@@ -27,7 +27,7 @@ public class UsuarioController : Controller
     // =========================================
 
     [HttpGet]
-    public async Task<IActionResult> Index(
+    public async Task<IActionResult> Listagem(
         string? busca,
         byte? nivelAcesso,
         int? idPlano,
@@ -73,10 +73,10 @@ public class UsuarioController : Controller
             .OrderBy(u => u.Nome)
             .ToListAsync();
 
-        return View(usuarios);
+        return View("Index",usuarios);
     }
 
-        // =========================================
+    // =========================================
     // CADASTRAR USUARIO - GET
     // =========================================
 
@@ -145,7 +145,7 @@ public class UsuarioController : Controller
         // Administrador volta para a lista; visitante vai para o login
         if (User.IsInRole("Administrador"))
         {
-            return RedirectToAction("Index");
+            return RedirectToAction("Listagem");
         }
 
         return RedirectToAction("Index", "Login");
@@ -154,6 +154,20 @@ public class UsuarioController : Controller
     // =========================================
     // EDITAR USUARIO - POST
     // =========================================
+
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var usuario = await _context.Usuario.FindAsync(id);
+
+        if (usuario == null)
+        {
+            return NotFound("Usuário não encontrado.");
+        }
+
+        return View(usuario);
+    }
+
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -215,7 +229,7 @@ public class UsuarioController : Controller
 
         TempData["Sucesso"] = "Usuário atualizado com sucesso!";
 
-        return RedirectToAction("Index");
+        return RedirectToAction("Listagem");
     }
 
     // =========================================
@@ -242,7 +256,7 @@ public class UsuarioController : Controller
         {
             TempData["Erro"] = "Você não pode desativar sua própria conta.";
 
-            return RedirectToAction("Index");
+            return RedirectToAction("Listagem");
         }
 
         // Exclusão lógica
@@ -252,6 +266,6 @@ public class UsuarioController : Controller
 
         TempData["Sucesso"] = "Usuário desativado com sucesso!";
 
-        return RedirectToAction("Index");
+        return RedirectToAction("Listagem");
     }
 }
