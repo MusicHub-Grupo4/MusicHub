@@ -1,0 +1,138 @@
+@model MusicHub_2DT.Models.Usuario
+
+@{
+    ViewData["Title"] = "Editar Usuário";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/editar.css">
+}
+
+<main class="admin-edit-page">
+
+    <div class="admin-header">
+        <h1>Editar Usuário</h1>
+        <a asp-action="Listagem" class="btn-voltar">← Voltar para listagem</a>
+    </div>
+
+    <div class="edit-card">
+        <div class="perfil-preview">
+            <img id="previewFoto"
+                 src="@(string.IsNullOrWhiteSpace(Model.FotoUrl) ? "/imgs/avatar-padrao.png" : Model.FotoUrl)"
+                 alt="Foto de @Model.Nome" />
+
+            <div class="perfil-preview-info">
+                <h3>@Model.Nome</h3>
+                <span>ID #@Model.IdUsuario • Cadastrado em @Model.DataCadastro.ToString("dd/MM/yyyy")</span>
+            </div>
+        </div>
+
+        <form asp-action="Editar" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="IdUsuario" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom: 14px;"></div>
+
+            <div class="form-grid">
+
+                <!-- Nível de Acesso (Principal) -->
+                <div class="form-group nivel-destaque">
+                    <label asp-for="NivelAcesso">Tipo de Conta (Nível de Acesso)</label>
+                    <select asp-for="NivelAcesso">
+                        <option value="0">0 - Ouvinte (Usuário Comum)</option>
+                        <option value="1">1 - Artista</option>
+                        <option value="2">2 - Administrador</option>
+                    </select>
+                    <span class="hint">Define as permissões e recursos disponíveis para esta conta no sistema.</span>
+                    <span asp-validation-for="NivelAcesso" class="text-danger"></span>
+                </div>
+
+                <!-- Nome -->
+                <div class="form-group">
+                    <label asp-for="Nome">Nome / Nome Artístico</label>
+                    <input asp-for="Nome" required />
+                    <span asp-validation-for="Nome" class="text-danger"></span>
+                </div>
+
+                <!-- E-mail -->
+                <div class="form-group">
+                    <label asp-for="Email">E-mail</label>
+                    <input asp-for="Email" type="email" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <!-- Nova Senha -->
+                <div class="form-group">
+                    <label asp-for="Senha">Nova Senha</label>
+                    <input asp-for="Senha" type="password" autocomplete="new-password" placeholder="Deixe em branco para manter a atual" />
+                    <span class="hint">Preencha apenas se desejar redefinir a senha do usuário.</span>
+                    <span asp-validation-for="Senha" class="text-danger"></span>
+                </div>
+
+                <!-- Data de Nascimento -->
+                <div class="form-group">
+                    <label asp-for="DataNascimento">Data de Nascimento</label>
+                    <input asp-for="DataNascimento" type="date" />
+                    <span asp-validation-for="DataNascimento" class="text-danger"></span>
+                </div>
+
+                <!-- Plano -->
+                <div class="form-group">
+                    <label asp-for="IdPlano">Plano de Assinatura</label>
+                    <select asp-for="IdPlano">
+                        @if (ViewBag.Planos != null)
+                        {
+                            foreach (var plano in ViewBag.Planos)
+                            {
+                                <option value="@plano.IdPlano">@plano.Nome</option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="0">Free</option>
+                            <option value="1">Premium</option>
+                        }
+                    </select>
+                    <span asp-validation-for="IdPlano" class="text-danger"></span>
+                </div>
+
+                <!-- Foto URL -->
+                <div class="form-group">
+                    <label asp-for="FotoUrl">URL da Foto de Perfil</label>
+                    <input asp-for="FotoUrl" id="inputFotoUrl" placeholder="/imgs/usuario.png" />
+                    <span asp-validation-for="FotoUrl" class="text-danger"></span>
+                </div>
+
+                <!-- Biografia -->
+                <div class="form-group full">
+                    <label asp-for="Biografia">Biografia (Perfil / Artista)</label>
+                    <textarea asp-for="Biografia" rows="4" placeholder="Descrição ou biografia exibida no perfil..."></textarea>
+                    <span asp-validation-for="Biografia" class="text-danger"></span>
+                </div>
+
+                <!-- Status da Conta -->
+                <div class="form-group full">
+                    <label class="checkbox-ativo">
+                        <input asp-for="Ativo" type="checkbox" />
+                        <span>Conta Ativa (desmarque para suspender/desativar o acesso do usuário)</span>
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <a asp-action="Listagem" class="btn-voltar">Cancelar</a>
+                <button type="submit" class="btn-salvar">Salvar Alterações</button>
+            </div>
+        </form>
+    </div>
+
+</main>
+
+<script>
+    // Atualiza o preview da imagem automaticamente ao alterar a URL da foto
+    document.getElementById("inputFotoUrl")?.addEventListener("input", (e) => {
+        const preview = document.getElementById("previewFoto");
+        preview.src = e.target.value.trim() || "/imgs/avatar-padrao.png";
+    });
+</script>
