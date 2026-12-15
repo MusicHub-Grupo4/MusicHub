@@ -57,6 +57,7 @@ header {
     padding: 10px 20px;
 }
 
+
 /* =========================================
    5. HEADER DESLOGADO (VISITANTE)
    ========================================= */
@@ -135,4 +136,253 @@ body:has(.header-logado) > section:first-of-type {
 
 .area-busca input:focus {
     outline: none;
+}
+
+/* header adm */
+
+
+
+
+.barra-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.barra-logo img { width: 40px; height: 30px; object-fit: contain; }
+
+.barra-centro { display: flex; align-items: center; gap: 20px; }
+.barra-centro a img, .barra-direita a img { width: 30px; height: 30px; display: block; }
+
+.barra-busca { position: relative; width: 260px; height: 35px; }
+
+.barra-busca input {
+    width: 100%;
+    height: 100%;
+    background: #151414;
+    border: 1px solid rgba(38, 38, 38, 0.8);
+    border-radius: 10px;
+    padding: 0 12px 0 40px;
+    color: #fff;
+    font: 700 12px 'Murecho', sans-serif;
+}
+
+.barra-busca input::placeholder { color: #5e92db; }
+.barra-busca input:focus { outline: 1px solid #5e92db; }
+
+.barra-busca img {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+}
+
+.barra-direita { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+.foto-perfil { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+
+.foto-perfil {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.foto-perfil-iniciais {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #2859b8; /* Ajuste para a cor padrão do seu tema */
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+
+/* =====================================
+   HOVER DOS ÍCONES DO HEADER
+===================================== */
+
+.barra-centro > a,
+.barra-direita > a {
+    transition: transform 0.25s ease;
+}
+
+.barra-centro > a img,
+.barra-direita > a img {
+    transition:
+        filter 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Efeito ao passar o mouse */
+.barra-centro > a:hover img,
+.barra-direita > a:hover img {
+    transform: scale(1.12);
+    filter: brightness(1.4)
+            drop-shadow(0 0 5px rgba(94, 146, 219, 0.65));
+}
+
+/* Pequeno movimento */
+.barra-centro > a:hover,
+.barra-direita > a:hover {
+    transform: translateY(-2px);
+}
+
+/* Perfil */
+.barra-direita .container-link:hover .foto-perfil,
+.barra-direita .container-link:hover .foto-perfil-iniciais {
+    box-shadow: 0 0 12px rgba(94, 146, 219, 0.65);
+}
+
+
+/* =====================================
+   HOVER PADRÃO DOS BOTÕES
+===================================== */
+
+button,
+input[type="submit"],
+input[type="button"],
+.btn,
+a.btn {
+    transition:
+        background-color 0.25s ease,
+        filter 0.25s ease,
+        transform 0.2s ease;
+}
+
+/* Escurece ao passar o mouse */
+button:hover:not(:disabled),
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover,
+a.btn:hover {
+    filter: brightness(0.85);
+}
+
+/* Botões desabilitados */
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =====================================
+   BOTÃO SAIR - HEADER
+===================================== */
+
+.barra-direita form {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.barra-direita form .botao-sair {
+    background-color: #5e92db !important;
+    color: #ffffff !important;
+
+    border: none !important;
+    border-radius: 8px;
+
+    padding: 9px 16px;
+    margin: 0;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background-color 0.25s ease,
+                transform 0.2s ease;
+
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.barra-direita form .botao-sair:hover {
+    background-color: #4775b0 !important;
+}
+
+.barra-direita form .botao-sair:active {
+    transform: scale(0.96);
+}
+
+
+/* =========================================
+   HEADER MUSICHUB - ALINHAMENTO
+========================================= */
+
+header {
+    width: 100%;
+}
+
+.barra-superior {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    min-height: 70px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.barra-logo {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+.barra-logo img {
+    display: block;
+    max-height: 45px;
+    width: auto;
+}
+
+.barra-centro {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.barra-centro > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.barra-centro > a img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.barra-busca {
+    display: flex;
+    align-items: center;
+}
+
+.barra-direita {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.barra-direita > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

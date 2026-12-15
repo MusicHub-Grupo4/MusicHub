@@ -1,0 +1,65 @@
+
+@model alterarSenha.Models.MudarSenhaViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Alterar senha";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MusicHub · @ViewData["Title"]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/mudar-senha.css" asp-append-version="true">
+</head>
+<body>
+
+<main>
+  <h1><span>Alterar sua senha</span></h1>
+
+  <form class="card" id="form" asp-controller="Perfil" asp-action="AlterarSenha" method="post" novalidate>
+    @Html.AntiForgeryToken()
+    <div class="field" id="f-atual">
+      <label for="atual">Insira sua senha</label>
+      <div class="control">
+        <input id="atual" asp-for="SenhaAtual" type="password" placeholder="1234@@" autocomplete="current-password">
+        <button type="button" class="eye" aria-label="Mostrar senha" aria-pressed="false" data-for="atual"></button>
+      </div>
+      <span asp-validation-for="SenhaAtual" class="field-error"></span>
+      <button type="button" class="forgot" id="forgot">Esqueceu? Clique aqui para enviarmos um e-mail de confirmação ;)</button>
+    </div>
+
+    <div class="field" id="f-nova">
+      <label for="nova">Insira sua nova senha</label>
+      <div class="control">
+        <input id="nova" asp-for="NovaSenha" type="password" placeholder="1234@@" autocomplete="new-password">
+        <button type="button" class="eye" aria-label="Mostrar senha" aria-pressed="false" data-for="nova"></button>
+      </div>
+      <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span asp-validation-for="NovaSenha" class="field-error"></span>
+      <p class="hint" id="h-nova">Use 8+ caracteres, com letras, números e símbolo.</p>
+    </div>
+
+    <div class="field" id="f-conf" style="margin-bottom:0">
+      <label for="conf">Confirme sua senha</label>
+      <div class="control">
+        <input id="conf" asp-for="ConfirmarSenha" type="password" placeholder="1234@@" autocomplete="new-password">
+        <button type="button" class="eye" aria-label="Mostrar senha" aria-pressed="false" data-for="conf"></button>
+      </div>
+      <span asp-validation-for="ConfirmarSenha" class="field-error"></span>
+      <p class="hint" id="h-conf"></p>
+    </div>
+
+    <button class="submit" type="submit">Alterar senha</button>
+    <p class="toast" id="toast" role="status">@TempData["Mensagem"]</p>
+  </form>
+
+  <div class="eq" aria-hidden="true" id="eq"></div>
+</main>
+
+
+<script src="~/js/mudar-senha.js" asp-append-version="true"></script>
+</body>
+</html>

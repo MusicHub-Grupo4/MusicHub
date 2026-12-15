@@ -1,0 +1,196 @@
+body {
+        background-color: var(--preto, #000000);
+        color: var(--branco, #FFFFFF);
+        font-family: 'Murecho', sans-serif;
+    }
+
+    .admin-edit-page {
+        max-width: 840px;
+        margin: 0 auto 80px;
+        padding: 95px 24px 0; /* Compensa a .header-logado fixa de 70px */
+        color: var(--branco, #FFFFFF);
+        font-family: 'Murecho', sans-serif;
+    }
+
+    .admin-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(38, 38, 38, 0.9);
+    }
+
+    .admin-header h1 {
+        font-size: 1.75em;
+        font-weight: 700;
+        color: var(--branco, #FFFFFF);
+    }
+
+    .btn-voltar {
+        padding: 9px 18px;
+        border-radius: 8px;
+        background-color: #151414;
+        border: 1px solid rgba(38, 38, 38, 0.9);
+        color: var(--azul-claro, #5E92DB);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-voltar:hover {
+        background-color: #1f1e1e;
+        color: var(--branco, #FFFFFF);
+    }
+
+    .edit-card {
+        background-color: #0d0d0d;
+        border: 1px solid rgba(38, 38, 38, 0.9);
+        border-radius: 12px;
+        padding: 28px;
+    }
+
+    .perfil-preview {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(38, 38, 38, 0.9);
+    }
+
+    .perfil-preview img {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        background-color: #2859b8;
+        border: 2px solid var(--azul-claro, #5E92DB);
+    }
+
+    .perfil-preview-info h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: var(--branco, #FFFFFF);
+    }
+
+    .perfil-preview-info span {
+        font-size: 13px;
+        color: #9a9a9a;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .form-group.full,
+    .nivel-destaque {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #e0e0e0;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        background-color: #151414;
+        border: 1px solid rgba(38, 38, 38, 0.9);
+        border-radius: 10px;
+        padding: 11px 14px;
+        color: var(--branco, #FFFFFF);
+        font-size: 14px;
+        font-family: 'Murecho', sans-serif;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+        color: #6b7280;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: var(--azul-claro, #5E92DB);
+        box-shadow: 0 0 0 1px var(--azul-claro, #5E92DB);
+    }
+
+    .checkbox-ativo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+        cursor: pointer;
+    }
+
+    .checkbox-ativo input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--azul-escuro, #1663CE);
+        cursor: pointer;
+    }
+
+    .text-danger {
+        color: #f87171;
+        font-size: 12px;
+    }
+
+    .hint {
+        color: #8c8c8c;
+        font-size: 12px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(38, 38, 38, 0.9);
+    }
+
+    .btn-salvar {
+        background-color: var(--azul-escuro, #1663CE);
+        color: var(--branco, #FFFFFF);
+        border: none;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-family: 'Murecho', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-salvar:hover {
+        background-color: var(--azul-claro, #5E92DB);
+    }
+
+    .btn-salvar:active {
+        transform: scale(0.97);
+    }
+
+    @media (max-width: 650px) {
+        .admin-edit-page {
+            padding-top: 85px;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }

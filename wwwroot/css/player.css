@@ -1,0 +1,194 @@
+.player-musichub {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: #000000;
+    border-top: 1px solid #18181b;
+    display: none; /* Oculto por padrão até que uma música comece a tocar */
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+    box-sizing: border-box;
+    z-index: 9999;
+    color: #ffffff;
+    gap: 24px;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.player-musichub.ativo {
+    display: flex; /* Exibido assim que o áudio iniciar */
+}
+
+/* Só adiciona margem no final da página quando o player estiver visível */
+body.player-visivel {
+    padding-bottom: 100px;
+}
+
+/* Esquerda: Capa circular + Textos */
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 26%;
+    min-width: 0;
+}
+
+.player-info img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.player-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+}
+
+.player-texto strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.player-texto span {
+    color: #b3b3b3;
+    font-size: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Centro: Botões e barra reta */
+.player-controles {
+    flex: 1;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-botoes {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.player-botoes button {
+    background: none;
+    border: none;
+    color: #e5e7eb;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.player-botoes button:hover {
+    color: #ffffff;
+}
+
+#btnPlay {
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    font-size: 16px;
+}
+
+#btnPlay:hover {
+    background: #3b82f6;
+    transform: scale(1.05);
+}
+
+.player-progresso {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Mantém os spans no DOM para o JS não dar erro, mas oculta visualmente */
+.tempo-oculto {
+    display: none;
+}
+
+/* Estilização das barras finas (progresso e volume) sem bolinha */
+.player-progresso input[type="range"],
+.player-volume input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 0;
+    outline: none;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.player-progresso input[type="range"]::-webkit-slider-thumb,
+.player-volume input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0;
+    height: 0;
+    box-shadow: -600px 0 0 600px #2563eb;
+}
+
+.player-progresso input[type="range"]::-moz-range-thumb,
+.player-volume input[type="range"]::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    border: none;
+    box-shadow: -600px 0 0 600px #2563eb;
+}
+
+/* Direita: Volume */
+.player-volume {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 22%;
+    justify-content: flex-end;
+    color: #e5e7eb;
+}
+
+.player-volume input[type="range"] {
+    width: 95px;
+    background: #27272a;
+}
+
+@media (max-width: 650px) {
+    .player-musichub {
+        padding: 0 14px;
+        gap: 12px;
+    }
+
+    .player-info {
+        width: 45%;
+    }
+
+    .player-info img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .player-volume {
+        display: none;
+    }
+
+    .player-controles {
+        min-width: 0;
+    }
+}

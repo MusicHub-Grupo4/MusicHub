@@ -3,20 +3,26 @@
 
 <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/imgs/musichub-icone.svg" asp-append-version="true" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - MusicHub_2DT</title>
 
-    <link rel="stylesheet" href="~/css/global.css">
-  
-    <link rel="stylesheet" href="~/MusicHub_2DT.styles.css" asp-append-version="true" />
- 
-    @* Permite adicionar conteúdos específicos de cada View ao layout *@
+    <link rel="stylesheet" href="~/css/global.css" />
+
+    @* CSS do player: somente nas telas autorizadas *@
+    @if (ViewData["MostrarPlayer"] as bool? == true)
+    {
+        <link rel="stylesheet" href="~/css/player.css" asp-append-version="true" />
+    }
+
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
 <body>
+
     <header>
-        @if (User.IsInRole("Admin"))
+        @if (User.IsInRole("Administrador"))
         {
             <partial name="Headers/_HeaderAdmin" />
         }
@@ -24,19 +30,93 @@
         {
             <partial name="Headers/_HeaderArtista" />
         }
-        else if (User.IsInRole("Ouvinte"))
+        else if (User.IsInRole("Usuario"))
         {
-            <partial name="Headers/_HeaderOuvinte" />
+            <partial name="Headers/_HeaderUsuario" />
         }
         else
         {
             <partial name="Headers/_HeaderDeslogado" />
         }
     </header>
-    
+
     @RenderBody()
 
+    @* PLAYER GLOBAL DO MUSICHUB *@
+    @if (ViewData["MostrarPlayer"] as bool? == true)
+    {
+        <div class="player-musichub" id="playerMusicHub">
+
+            <audio id="audioMusicHub"></audio>
+
+            <!-- Esquerda: Capa redonda + Título e Artista -->
+            <div class="player-info">
+                <img id="playerCapa" src="/imgs/capa-padrao.png" alt="Capa da música">
+
+                <div class="player-texto">
+                    <strong id="playerTitulo">Nenhuma música selecionada</strong>
+                    <span id="playerArtista">MusicHub</span>
+                </div>
+            </div>
+
+            <!-- Centro: Controles minimalistas + Barra de progresso reta -->
+            <div class="player-controles">
+
+                <div class="player-botoes">
+                    <button type="button" id="btnAnterior" title="Anterior">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="5" x2="5" y2="19"></line>
+                            <polygon points="19 5 9 12 19 19 19 5"></polygon>
+                        </svg>
+                    </button>
+
+                    <button type="button" id="btnPlay" title="Reproduzir">
+                        <span id="iconePlay">▶</span>
+                    </button>
+
+                    <button type="button" id="btnProxima" title="Próxima">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 5 15 12 5 19 5 5"></polygon>
+                            <line x1="19" y1="5" x2="19" y2="19"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="player-progresso">
+                    <span id="tempoAtual" class="tempo-oculto">0:00</span>
+
+                    <input type="range" id="barraProgresso" min="0" max="100" value="0">
+
+                    <span id="duracaoMusica" class="tempo-oculto">0:00</span>
+                </div>
+
+            </div>
+
+            <!-- Direita: Ícone de volume branco + Slider fino azul -->
+            <div class="player-volume">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+
+                <input type="range" id="controleVolume" min="0" max="1" step="0.01" value="0.7">
+            </div>
+
+        </div>
+    }
+
     @await RenderSectionAsync("Scripts", required: false)
+
+    @* JAVASCRIPT DO PLAYER: somente nas telas autorizadas *@
+    @if (ViewData["MostrarPlayer"] as bool? == true)
+    {
+        <script src="~/js/player.js" asp-append-version="true"></script>
+    }
+
 </body>
 
 </html>
