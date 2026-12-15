@@ -1,6 +1,6 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="/imgs/musichub-icone.svg" asp-append-version="true" />
@@ -49,10 +49,9 @@
 
             <audio id="audioMusicHub"></audio>
 
+            <!-- Esquerda: Capa redonda + Título e Artista -->
             <div class="player-info">
-                <img id="playerCapa"
-                     src="/imgs/capa-padrao.png"
-                     alt="Capa da música">
+                <img id="playerCapa" src="/imgs/capa-padrao.png" alt="Capa da música">
 
                 <div class="player-texto">
                     <strong id="playerTitulo">Nenhuma música selecionada</strong>
@@ -60,41 +59,51 @@
                 </div>
             </div>
 
+            <!-- Centro: Controles minimalistas + Barra de progresso reta -->
             <div class="player-controles">
 
                 <div class="player-botoes">
-                    <button type="button" id="btnAnterior" title="Anterior">⏮</button>
+                    <button type="button" id="btnAnterior" title="Anterior">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="5" x2="5" y2="19"></line>
+                            <polygon points="19 5 9 12 19 19 19 5"></polygon>
+                        </svg>
+                    </button>
 
                     <button type="button" id="btnPlay" title="Reproduzir">
                         <span id="iconePlay">▶</span>
                     </button>
 
-                    <button type="button" id="btnProxima" title="Próxima">⏭</button>
+                    <button type="button" id="btnProxima" title="Próxima">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 5 15 12 5 19 5 5"></polygon>
+                            <line x1="19" y1="5" x2="19" y2="19"></line>
+                        </svg>
+                    </button>
                 </div>
 
                 <div class="player-progresso">
-                    <span id="tempoAtual">0:00</span>
+                    <span id="tempoAtual" class="tempo-oculto">0:00</span>
 
-                    <input type="range"
-                           id="barraProgresso"
-                           min="0"
-                           max="100"
-                           value="0">
+                    <input type="range" id="barraProgresso" min="0" max="100" value="0">
 
-                    <span id="duracaoMusica">0:00</span>
+                    <span id="duracaoMusica" class="tempo-oculto">0:00</span>
                 </div>
 
             </div>
 
+            <!-- Direita: Ícone de volume branco + Slider fino azul -->
             <div class="player-volume">
-                <span>🔊</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
 
-                <input type="range"
-                       id="controleVolume"
-                       min="0"
-                       max="1"
-                       step="0.01"
-                       value="0.7">
+                <input type="range" id="controleVolume" min="0" max="1" step="0.01" value="0.7">
             </div>
 
         </div>
@@ -109,4 +118,5 @@
     }
 
 </body>
+
 </html>

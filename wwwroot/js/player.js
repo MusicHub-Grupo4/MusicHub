@@ -1,6 +1,6 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
+    const playerContainer = document.getElementById("playerMusicHub");
     const audio = document.getElementById("audioMusicHub");
     const btnPlay = document.getElementById("btnPlay");
     const btnAnterior = document.getElementById("btnAnterior");
@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const tempoAtual = document.getElementById("tempoAtual");
     const duracao = document.getElementById("duracaoMusica");
     const volume = document.getElementById("controleVolume");
+
+    if (!audio || !playerContainer) return;
 
     let fila = [];
     let indiceAtual = -1;
@@ -37,11 +39,17 @@ document.addEventListener("DOMContentLoaded", () => {
             .replace(/^\/+/, "/");
     }
 
+    function destacarFaixaAtiva() {
+        const tracks = document.querySelectorAll(".track");
+        tracks.forEach((t, idx) => {
+            t.classList.toggle("active", idx === indiceAtual);
+        });
+    }
+
     async function reproduzir(index) {
         if (index < 0 || index >= fila.length) return;
 
         indiceAtual = index;
-
         const musica = fila[indiceAtual];
 
         audio.src = normalizarUrl(musica.audio);
@@ -50,9 +58,10 @@ document.addEventListener("DOMContentLoaded", () => {
         artista.textContent = musica.artista;
         capa.src = musica.capa || "/imgs/capa-padrao.png";
 
+        destacarFaixaAtiva();
+
         try {
             await audio.play();
-            btnPlay.textContent = "⏸";
         } catch (erro) {
             btnPlay.textContent = "▶";
             console.error("Não foi possível reproduzir a música:", erro);
@@ -61,7 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Play e pause
     btnPlay.addEventListener("click", async () => {
-
         if (!audio.src) {
             if (fila.length > 0) {
                 await reproduzir(0);
@@ -80,8 +88,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // Confirmação de que a música está tocando: exibe a barra e atualiza o botão
     audio.addEventListener("play", () => {
         btnPlay.textContent = "⏸";
+        playerContainer.classList.add("ativo");
+        document.body.classList.add("player-visivel");
     });
 
     audio.addEventListener("pause", () => {
@@ -136,30 +147,21 @@ document.addEventListener("DOMContentLoaded", () => {
         audio.volume = Number(volume.value);
     });
 
-    // Clique em qualquer botão de reprodução de música
+    // Clique em qualquer faixa ou botão de música da página
     document.addEventListener("click", (event) => {
-
         const botao = event.target.closest("[data-audio-url]");
-
         if (!botao) return;
 
-        const musica = {
-            audio: botao.dataset.audioUrl,
-            titulo: botao.dataset.titulo || "Música sem título",
-            artista: botao.dataset.artista || "Artista desconhecido",
-            capa: botao.dataset.capa || "/imgs/capa-padrao.png"
-        };
+        const elementos = Array.from(document.querySelectorAll("[data-audio-url]"));
 
-        // Monta a fila com as músicas disponíveis na página
-        fila = Array.from(document.querySelectorAll("[data-audio-url]"))
-            .map(item => ({
-                audio: item.dataset.audioUrl,
-                titulo: item.dataset.titulo || "Música sem título",
-                artista: item.dataset.artista || "Artista desconhecido",
-                capa: item.dataset.capa || "/imgs/capa-padrao.png"
-            }));
+        fila = elementos.map(item => ({
+            audio: item.dataset.audioUrl,
+            titulo: item.dataset.titulo || "Música sem título",
+            artista: item.dataset.artista || "Artista desconhecido",
+            capa: item.dataset.capa || "/imgs/capa-padrao.png"
+        }));
 
-        const indice = fila.findIndex(item => item.audio === musica.audio);
+        const indice = elementos.indexOf(botao);
 
         reproduzir(indice);
     });

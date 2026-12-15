@@ -469,22 +469,22 @@
 
                     <div class="grid albums">
 
-                        @foreach (var album in Model.Albuns)
-                        {
-                            <div>
-                                <div class="cover"
-                                     style="background-image: url('@(album.CapaUrl ?? "/imgs/capa-album-fallen.svg")')">
-                                </div>
+                       @foreach (var album in Model.Albuns)
+    {
+        <a asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum" class="album-link">
+            <div class="cover"
+                 style="background-image: url('@(album.CapaUrl ?? "/imgs/capa-album-fallen.svg")')">
+            </div>
 
-                                <div class="legenda">
-                                    @album.Nome
+            <div class="legenda">
+                @album.Nome
 
-                                    <small>
-                                        @(album.DataLancamento?.Year.ToString() ?? "Data não informada")
-                                    </small>
-                                </div>
-                            </div>
-                        }
+                <small>
+                    @(album.DataLancamento?.Year.ToString() ?? "Data não informada")
+                </small>
+            </div>
+        </a>
+    }
 
                     </div>
                 </section>
