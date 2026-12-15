@@ -1,0 +1,152 @@
+@model MusicHub_2DT.ViewModels.AlbumViewModel
+
+@{
+    ViewData["Title"] = Model.Album.Nome;
+    ViewData["BodyClass"] = "Album";
+    ViewData["MostrarPlayer"] = true;
+
+    var totalSegundos = Model.Musicas.Sum(m => m.DuracaoSegundos);
+    var tempoTotal = TimeSpan.FromSeconds(totalSegundos);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/album.css" asp-append-version="true" />
+}
+
+<!-- Ícones (sprite SVG) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3" />
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z" />
+    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v9M8 12.5l4 4 4-4" />
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="2.5" />
+        <circle cx="6" cy="12" r="2.5" />
+        <circle cx="18" cy="19" r="2.5" />
+        <path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6" />
+    </symbol>
+    <symbol id="i-lyrics" viewBox="0 0 24 24">
+        <rect x="5" y="3" width="14" height="18" rx="2" />
+        <path d="M9 8h6M9 12h6M9 16h6" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none" />
+    </symbol>
+</svg>
+
+<main class="page">
+
+    <!-- Cabeçalho do álbum -->
+    <div class="capa Album">
+        <img class="cover" src="@(Model.Album.CapaUrl ?? "/imgs/capa-album-Fallen.svg")"
+             alt="capa album @Model.Album.Nome">
+
+        <h2>@Model.Album.Nome</h2>
+
+        <div class="artista">
+            <img src="@(Model.Artista.FotoUrl ?? "/imgs/Ellipse%204.svg")" alt="@Model.Artista.Nome">
+
+            <h4>
+                <b>@Model.Artista.Nome</b>
+                • @(Model.Album.DataLancamento?.Year.ToString() ?? "Ano não informado")
+                • @Model.Musicas.Count @(Model.Musicas.Count == 1 ? "música" : "músicas"),
+                @($"{(int)tempoTotal.TotalMinutes}min {tempoTotal.Seconds:D2}s")
+            </h4>
+        </div>
+
+        <div class="actions">
+            <button class="play" aria-label="Reproduzir"><svg class="ic">
+                <use href="#i-play" />
+            </svg></button>
+            <button class="ghost" aria-label="Aleatório"><svg class="ic">
+                <use href="#i-shuffle" />
+            </svg></button>
+            <button class="ghost" aria-label="Curtir"><svg class="ic">
+                <use href="#i-heart" />
+            </svg></button>
+            <button class="ghost" aria-label="Baixar"><svg class="ic">
+                <use href="#i-down" />
+            </svg></button>
+            <button class="ghost" aria-label="Compartilhar"><svg class="ic">
+                <use href="#i-share" />
+            </svg></button>
+            <button class="ghost" aria-label="Letras"><svg class="ic">
+                <use href="#i-lyrics" />
+            </svg></button>
+        </div>
+    </div>
+
+    <!-- Lista de faixas -->
+    <ol class="tracks">
+        @{
+            int numeroMusica = 1;
+        }
+
+        @foreach (var musica in Model.Musicas.OrderBy(m => m.NumeroFaixa ?? int.MaxValue))
+        {
+            <li class="track">
+                <span class="n">@numeroMusica</span>
+
+                <img class="covere" src="@(musica.CapaUrl ?? Model.Album.CapaUrl ?? "/imgs/capa-album-Fallen.svg")"
+                     alt="Capa de @musica.Titulo">
+
+                <div class="info">
+                    <b>@musica.Titulo</b>
+                    <small>@Model.Artista.Nome</small>
+                </div>
+
+                <div class="tools">
+                    <button aria-label="Letra"><svg class="ic">
+                        <use href="#i-lyrics" />
+                    </svg></button>
+                    <button aria-label="Curtir"><svg class="ic">
+                        <use href="#i-heart" />
+                    </svg></button>
+                    <button aria-label="Compartilhar"><svg class="ic">
+                        <use href="#i-share" />
+                    </svg></button>
+                </div>
+
+                <time>@TimeSpan.FromSeconds(musica.DuracaoSegundos).ToString(@"m\:ss")</time>
+            </li>
+
+            numeroMusica++;
+        }
+    </ol>
+
+    <!-- Créditos -->
+    <footer class="credits">
+        <p>@(Model.Album.DataLancamento?.ToString("d 'de' MMMM 'de' yyyy") ?? "Data de lançamento não informada")</p>
+        <p>@(Model.Album.Descricao ?? $"© {Model.Album.DataLancamento?.Year ?? DateTime.Now.Year} {Model.Artista.Nome}")
+        </p>
+    </footer>
+
+    <!-- Mais do artista -->
+    <section class="more">
+        <div class="more-head">
+            <h3>Mais de @Model.Artista.Nome</h3>
+            <a asp-controller="PerfilDoArtista" asp-action="Index" asp-route-id="@Model.Artista.IdUsuario">Ver
+                discografia</a>
+            </div>
+
+            <ul class="cards">
+                @foreach (var album in Model.OutrosAlbuns)
+                {
+                    <li>
+                        <a class="card" asp-controller="Album" asp-action="Index" asp-route-id="@album.IdAlbum">
+                            <img src="@(album.CapaUrl ?? "/imgs/capa-album-Fallen.svg")" alt="@album.Nome">
+                            <b>@album.Nome</b>
+                            <small>@(album.DataLancamento?.Year.ToString() ?? "Data não informada")</small>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
+
+    </main>

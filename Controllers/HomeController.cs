@@ -22,6 +22,12 @@ public class HomeController : Controller
         // Visitante deslogado vê a Home pública
         return View();
     }
+
+    public IActionResult Album()
+    {
+        return View();
+    }
+    
     public IActionResult Planos()
     {
         return View();
