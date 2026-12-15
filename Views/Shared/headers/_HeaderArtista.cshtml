@@ -1,4 +1,3 @@
-
 @using System.Security.Claims
 
 @{
@@ -19,9 +18,7 @@
 
 <div class="barra-superior">
 
-    <a asp-controller="Explorar"
-       asp-action="Index"
-       class="barra-logo">
+    <a asp-controller="Explorar" asp-action="Index" class="barra-logo">
         <img src="~/imgs/Logo.svg" alt="MusicHub Logo">
     </a>
 
@@ -31,32 +28,25 @@
             <img src="~/imgs/inicio.svg" alt="Início" />
         </a>
 
-        <form asp-controller="Explorar"
-              asp-action="Pesquisar"
-              method="get"
-              class="barra-busca">
+        <form asp-controller="Explorar" asp-action="Pesquisar" method="get" class="barra-busca">
 
-            <input type="text"
-                   name="termo"
-                   value="@Context.Request.Query["termo"]"
-                   placeholder="Eai? Ta afim de ouvir o que"
-                   required />
+            <input type="text" name="termo" value="@Context.Request.Query["termo"]"
+                   placeholder="Eai? Ta afim de ouvir o que" required />
         </form>
+
+        <a asp-controller="CadastrarMusica" asp-action="Index">
+            <img src="~/imgs/header/icone-cadastrarmusica.svg" alt="Cadastrar Música">
+        </a>
 
     </nav>
 
     <div class="barra-direita">
 
-        <a asp-controller="Perfil"
-           asp-action="Index"
-           class="container-link"
-           title="Meu perfil">
+        <a asp-controller="Perfil" asp-action="Index" class="container-link" title="Meu perfil">
 
             @if (!string.IsNullOrWhiteSpace(foto))
             {
-                <img class="foto-perfil"
-                     src="@foto"
-                     alt="Foto de @nomeUsuario" />
+                <img class="foto-perfil" src="@foto" alt="Foto de @nomeUsuario" />
             }
             else
             {
@@ -65,11 +55,8 @@
 
         </a>
 
-        <a asp-controller="Perfil"
-           asp-action="Configuracao"
-           title="Configurações">
-            <img src="~/imgs/ConfiguracaoIcon.svg"
-                 alt="Configurações" />
+        <a asp-controller="Perfil" asp-action="Configuracao" title="Configurações">
+            <img src="~/imgs/ConfiguracaoIcon.svg" alt="Configurações" />
         </a>
 
         <form asp-controller="Login" asp-action="Sair" method="post">
