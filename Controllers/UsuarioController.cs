@@ -156,81 +156,76 @@ public class UsuarioController : Controller
     // =========================================
 
     [HttpGet]
-    public async Task<IActionResult> Editar(int id)
+   [HttpGet]
+public async Task<IActionResult> Editar(int id)
+{
+    var usuario = await _context.Usuario.FindAsync(id);
+
+    if (usuario == null)
     {
-        var usuario = await _context.Usuario.FindAsync(id);
-
-        if (usuario == null)
-        {
-            return NotFound("Usuário não encontrado.");
-        }
-
-        return View(usuario);
+        return NotFound("Usuário não encontrado.");
     }
 
+    // Evita que o hash atual seja enviado para o campo de senha da tela
+    usuario.Senha = string.Empty;
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Editar(
-        [Bind("IdUsuario,Nome,Email,Senha,DataNascimento,NivelAcesso,IdPlano,Biografia,FotoUrl,Ativo")]
-        Usuario model)
+    return View(usuario);
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Editar(
+    [Bind("IdUsuario,Nome,Email,Senha,DataNascimento,NivelAcesso,IdPlano,Biografia,FotoUrl,Ativo")]
+    Usuario model)
+{
+    ModelState.Remove("IdPlanoNavigation");
+    ModelState.Remove("Senha"); // Permite salvar sem digitar uma nova senha
+
+    if (!ModelState.IsValid)
     {
-        ModelState.Remove("IdPlanoNavigation");
-
-        if (!ModelState.IsValid)
-        {
-            return View(model);
-        }
-
-        // Busca o usuário original no banco
-        var usuario = await _context.Usuario
-            .FirstOrDefaultAsync(u => u.IdUsuario == model.IdUsuario);
-
-        if (usuario == null)
-        {
-            return NotFound("Usuário não encontrado.");
-        }
-
-        // Verifica se o e-mail já pertence a outro usuário
-        bool emailExiste = await _context.Usuario
-            .AnyAsync(u =>
-                u.Email == model.Email &&
-                u.IdUsuario != model.IdUsuario);
-
-        if (emailExiste)
-        {
-            ModelState.AddModelError(
-                "Email",
-                "Este e-mail já está cadastrado.");
-
-            return View(model);
-        }
-
-        // Atualiza os dados
-        usuario.Nome = model.Nome;
-        usuario.Email = model.Email;
-        usuario.DataNascimento = model.DataNascimento;
-        usuario.NivelAcesso = model.NivelAcesso;
-        usuario.IdPlano = model.IdPlano;
-        usuario.Biografia = model.Biografia;
-        usuario.FotoUrl = model.FotoUrl;
-        usuario.Ativo = model.Ativo;
-
-        // Só altera a senha se uma nova senha for informada
-        if (!string.IsNullOrWhiteSpace(model.Senha))
-        {
-            usuario.Senha = _passwordHasher.HashPassword(
-                usuario,
-                model.Senha
-            );
-        }
-
-        await _context.SaveChangesAsync();
-
-        TempData["Sucesso"] = "Usuário atualizado com sucesso!";
-
-        return RedirectToAction("Listagem");
+        return View(model);
     }
+
+    var usuario = await _context.Usuario
+        .FirstOrDefaultAsync(u => u.IdUsuario == model.IdUsuario);
+
+    if (usuario == null)
+    {
+        return NotFound("Usuário não encontrado.");
+    }
+
+    bool emailExiste = await _context.Usuario
+        .AnyAsync(u =>
+            u.Email == model.Email &&
+            u.IdUsuario != model.IdUsuario);
+
+    if (emailExiste)
+    {
+        ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+        return View(model);
+    }
+
+    usuario.Nome = model.Nome;
+    usuario.Email = model.Email;
+    usuario.DataNascimento = model.DataNascimento;
+    usuario.NivelAcesso = model.NivelAcesso;
+    usuario.IdPlano = model.IdPlano;
+    usuario.Biografia = model.Biografia;
+    usuario.FotoUrl = model.FotoUrl;
+    usuario.Ativo = model.Ativo;
+
+    // Só altera a senha se uma nova senha foi digitada
+    if (!string.IsNullOrWhiteSpace(model.Senha))
+    {
+        usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
+    }
+
+    await _context.SaveChangesAsync();
+
+    TempData["Sucesso"] = "Usuário atualizado com sucesso!";
+
+    return RedirectToAction("Listagem");
+}
 
     // =========================================
     // EXCLUIR USUARIO
