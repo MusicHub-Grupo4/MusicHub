@@ -30,7 +30,7 @@ public class CadastrarMusicaController : Controller
 
         await CarregarGeneros(model);
 
-        return View("~/Views/Home/cadastrar-musica.cshtml", model);
+        return View("~/Views/Usuario/cadastrar-musica.cshtml", model);
     }
 
     [HttpPost]
@@ -83,7 +83,7 @@ public class CadastrarMusicaController : Controller
         if (!ModelState.IsValid)
         {
             await CarregarGeneros(model);
-            return View("~/Views/Home/cadastrar-musica.cshtml", model);
+            return View("~/Views/Usuario/cadastrar-musica.cshtml", model);
         }
 
         var capaUrl = await SalvarArquivoAsync(model.Capa!, "capas");

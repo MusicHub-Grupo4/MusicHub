@@ -1,0 +1,180 @@
+@model MusicHub_2DT.ViewModels.CadastrarMusicaViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar música";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cadastrar-musica.css">
+}
+
+<main class="cadastro-musica">
+
+    <h1>Cadastre seu próximo Sucesso!</h1>
+
+    <form class="formulario-musica"
+          asp-controller="CadastrarMusica"
+          asp-action="Index"
+          method="post"
+          enctype="multipart/form-data">
+
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <div class="topo-formulario">
+
+            <section>
+                <h3>Você está cadastrando um:</h3>
+                <small>(Campo obrigatório)</small>
+
+                <div class="tipos-album">
+                    <label>
+                        <input type="radio"
+                               name="TipoAlbum"
+                               value="Album"
+                               checked="@(Model.TipoAlbum == "Album")"
+                               required>
+                        Álbum
+                    </label>
+
+                    <label>
+                        <input type="radio"
+                               name="TipoAlbum"
+                               value="Single"
+                               checked="@(Model.TipoAlbum == "Single")">
+                        Single
+                    </label>
+                </div>
+            </section>
+
+            <section>
+                <h3>Faça o Upload da capa:</h3>
+                <small>(Campo obrigatório)</small>
+
+                <label class="upload-capa">
+                    <span id="iconeCapa">⇧</span>
+                    <img id="previewCapa" alt="Prévia da capa">
+                    <p id="textoCapa">Selecione a imagem da capa do lançamento.</p>
+                    <input type="file"
+                           id="inputCapa"
+                           name="Capa"
+                           accept="image/png,image/jpeg,image/webp"
+                           required>
+                </label>
+            </section>
+
+        </div>
+
+        <section class="secao-formulario">
+            <h3>O título é:</h3>
+            <small>(Nome do álbum ou da música)</small>
+
+            <input type="text"
+                   name="Titulo"
+                   value="@Model.Titulo"
+                   placeholder="Vai fazer sucesso :)"
+                   required>
+        </section>
+
+        <section class="secao-formulario">
+            <h3>Faixas:</h3>
+
+            <div id="lista-faixas">
+
+                @for (int i = 0; i < Model.Faixas.Count; i++)
+                {
+                    <div class="faixa">
+                        <div class="faixa-topo">
+                            <h4>Faixa @(i + 1):</h4>
+                            @if (i > 0)
+                            {
+                                <button type="button" class="btn-remover-faixa" onclick="removerFaixa(this)">Remover</button>
+                            }
+                        </div>
+
+                        <div class="campo campo-nome-faixa">
+                            <label>Nome:</label>
+                            <small>(Campo obrigatório para álbum)</small>
+
+                            <input type="text"
+                                   name="Faixas[@i].Nome"
+                                   value="@Model.Faixas[i].Nome"
+                                   placeholder="Nome da música">
+                        </div>
+
+                        <div class="campo">
+                            <label>Gênero:</label>
+                            <small>(Campo obrigatório)</small>
+
+                            <select name="Faixas[@i].IdGenero" required>
+                                <option value="">Selecione um gênero</option>
+
+                                @foreach (var genero in Model.Generos)
+                                {
+                                    <option value="@genero.IdGenero"
+                                            selected="@(Model.Faixas[i].IdGenero == genero.IdGenero)">
+                                        @genero.Nome
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label>Áudio:</label>
+                            <small>(Campo obrigatório — a duração será calculada automaticamente)</small>
+
+                            <input type="file"
+                                   name="Faixas[@i].Audio"
+                                   accept="audio/*"
+                                   onchange="calcularDuracao(this)"
+                                   required>
+                        </div>
+
+                        <div class="campo">
+                            <label>Duração (em segundos):</label>
+                            <small>(Campo obrigatório)</small>
+
+                            <input type="number"
+                                   name="Faixas[@i].DuracaoSegundos"
+                                   value="@(Model.Faixas[i].DuracaoSegundos > 0 ? Model.Faixas[i].DuracaoSegundos.ToString() : "")"
+                                   min="1"
+                                   placeholder="Ex.: 210"
+                                   required>
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <button type="button"
+                    id="botao-adicionar"
+                    class="botao-adicionar"
+                    onclick="adicionarFaixa()">
+                + Adicionar Faixa
+            </button>
+        </section>
+
+        <div class="acoes">
+            <a asp-controller="Home" asp-action="Index" class="botao-cancelar">
+                Cancelar
+            </a>
+
+            <button type="submit" class="botao-publicar">
+                Publicar
+            </button>
+        </div>
+
+    </form>
+</main>
+
+<template id="opcoes-generos">
+    <option value="">Selecione um gênero</option>
+
+    @foreach (var genero in Model.Generos)
+    {
+        <option value="@genero.IdGenero">@genero.Nome</option>
+    }
+</template>
+
+<script src="~/js/cadastrar-musica.js" asp-append-version="true"></script>

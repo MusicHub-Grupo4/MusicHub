@@ -1,0 +1,271 @@
+.cadastro-musica {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        padding: 95px 7% 70px;
+        background-color: #000000;
+        color: white;
+        font-family: 'Murecho', Arial, sans-serif;
+        overflow-x: hidden;
+    }
+
+    .cadastro-musica::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 540px;
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.15) 0%,
+                rgba(0, 0, 0, 0.45) 55%,
+                rgba(0, 0, 0, 0.90) 85%,
+                #000000 100%
+            ),
+            url('/imgs/imagem%20fundo%20cadastro.svg') center top / cover no-repeat;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .cadastro-musica h1 {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        font-size: 32px;
+        margin: 10px 0 35px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .formulario-musica {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+        border: 1px solid #263b5c;
+        border-radius: 10px;
+        background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.45) 0%,
+            rgba(0, 0, 0, 0.88) 380px,
+            #000000 500px
+        );
+    }
+
+    .topo-formulario {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        margin-bottom: 30px;
+    }
+
+    .cadastro-musica h3 {
+        font-size: 17px;
+        margin-bottom: 5px;
+    }
+
+    .cadastro-musica small {
+        display: block;
+        font-size: 11px;
+        color: #aaa;
+        margin-bottom: 10px;
+    }
+
+    .tipos-album label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .cadastro-musica input[type="text"],
+    .cadastro-musica input[type="number"],
+    .cadastro-musica select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #263b5c;
+        border-radius: 5px;
+        background: rgba(5, 5, 5, 0.85);
+        color: white;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    .cadastro-musica input:focus,
+    .cadastro-musica select:focus {
+        border-color: #3978df;
+    }
+
+    .upload-capa {
+        width: 190px;
+        min-height: 165px;
+        border: 1px solid #263b5c;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 15px;
+        cursor: pointer;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.35);
+        transition: border-color 0.2s ease;
+    }
+
+    .upload-capa:hover {
+        border-color: #3978df;
+    }
+
+    .upload-capa span {
+        font-size: 42px;
+    }
+
+    .upload-capa p {
+        font-size: 11px;
+        color: #aaa;
+    }
+
+    .upload-capa img {
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 6px;
+        display: none;
+    }
+
+    .upload-capa input {
+        max-width: 155px;
+        font-size: 11px;
+    }
+
+    .secao-formulario {
+        margin-bottom: 25px;
+    }
+
+    .faixa {
+        margin: 15px 0;
+        padding: 18px;
+        border: 1px solid #263b5c;
+        border-radius: 6px;
+        background: rgba(10, 14, 22, 0.45);
+    }
+
+    .faixa-topo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+    }
+
+    .faixa-topo h4 {
+        margin: 0;
+        font-size: 15px;
+        color: #5e92db;
+    }
+
+    .btn-remover-faixa {
+        background: transparent;
+        border: 1px solid #7f1d1d;
+        color: #f87171;
+        border-radius: 4px;
+        padding: 4px 10px;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .btn-remover-faixa:hover {
+        background: #7f1d1d;
+        color: #ffffff;
+    }
+
+    .campo {
+        margin-bottom: 15px;
+    }
+
+    .campo label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .campo input[type="file"] {
+        display: block;
+        max-width: 100%;
+        font-size: 12px;
+        color: #aaa;
+    }
+
+    .botao-adicionar {
+        margin-top: 10px;
+        padding: 8px 14px;
+        border: 1px solid #263b5c;
+        border-radius: 5px;
+        background: transparent;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .botao-adicionar:hover {
+        background: #172b48;
+    }
+
+    .acoes {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 45px;
+    }
+
+    .acoes button,
+    .acoes a {
+        width: 135px;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .botao-cancelar {
+        background: transparent;
+        border: 1px solid #777;
+        color: white;
+    }
+
+    .botao-publicar {
+        background: #2861c5;
+        border: none;
+        color: white;
+    }
+
+    .botao-publicar:hover {
+        background: #3978df;
+    }
+
+    .text-danger {
+        color: #ff6b6b;
+        margin-bottom: 15px;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 600px) {
+        .cadastro-musica {
+            padding: 85px 15px 40px;
+        }
+
+        .topo-formulario {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .formulario-musica {
+            padding: 18px;
+        }
+    }
